@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: blob:; connect-src https://api.github.com">
 <title>World Wiki</title>
 <style>
 :root{--bg:#f6f3ec;--fg:#1b1b1b;--line:#1b1b1b;--accent:#3b4cca}
@@ -10,14 +10,24 @@ nav{border-right:2px solid var(--line);padding:16px}main{padding:16px 32px;max-w
 input,textarea,button{font:inherit;color:inherit;background:transparent;border:2px solid var(--line);padding:6px 10px}
 input,textarea{width:100%;margin-bottom:8px}textarea{min-height:65vh;font-family:ui-monospace,monospace}
 button{cursor:pointer;margin:0 4px 8px 0}a{color:var(--accent)}#list a{display:block}a.missing{opacity:.6;text-decoration-style:dashed}
+#bar{display:flex;flex-wrap:wrap}#rich{border:2px solid var(--line);padding:0 12px;min-height:65vh;margin-bottom:8px}
+#view img,#rich img{max-width:100%}blockquote{border-left:3px solid var(--line);margin-left:0;padding-left:12px}
+#list small{display:block;opacity:.7;margin-bottom:6px}
+select,option{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);padding:4px}
+dialog{background:var(--bg);color:var(--fg);border:2px solid var(--line);width:min(720px,94vw)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}#grid button{margin:0;overflow:hidden;overflow-wrap:anywhere;font-size:13px}#grid img{width:100%;height:100px;object-fit:contain;display:block}
+#list h3{margin:12px 0 2px;font-size:13px;text-transform:uppercase}
 #status{font-size:14px;min-height:1.6em}[hidden]{display:none!important}
 @media(max-width:700px){body{display:block}nav{border-right:0;border-bottom:2px solid var(--line)}}
 </style></head><body>
-<nav><button id="new">+ Page</button><button id="setup">Settings</button><input id="search" placeholder="Search titles"><div id="list"></div></nav>
+<nav><button id="new">+ Page</button><button id="setup">Settings</button><input id="search" placeholder="Search pages"><div id="list"></div></nav>
 <main><div id="status"></div>
 <form id="config" hidden><h2>Connect</h2><p>You only need to do this once on this browser.</p><p><a href="https://github.com/settings/personal-access-tokens/new?name=Retrograde+wiki&target_name=retrograde-wikia&contents=write&expires_in=366" target="_blank" rel="noopener noreferrer">1. Create your key</a>. Under Repository access, choose “Only select repositories” and pick retrograde-worldbuilding. Then generate and copy it.</p><p>2. Paste it here.</p><input id="token" type="password" placeholder="Your key" required><button>Connect</button></form>
-<section id="page" hidden><h1 id="title"></h1><button id="edit">Edit</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><button id="trash">Move to trash</button><div id="view"></div><textarea id="text" hidden></textarea></section>
+<section id="page" hidden><h1 id="title"></h1><p><label id="catrow">Category <select id="cat"><option value="">None</option><option value="companies">Companies</option><option value="characters">Characters</option><option value="zones">Zones</option></select></label><span id="catname"></span></p><button id="edit">Edit</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><button id="trash">Move to trash</button><div id="bar" hidden><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><button id="wl">Link page</button><button id="img">Image</button><button id="imgurl">Image link</button><button id="raw">Markdown</button></div>
+<div id="view"></div><div id="rich" contenteditable="true" hidden></div><textarea id="text" hidden></textarea></section>
 </main>
+<dialog id="picker"><h2 id="where"></h2><button id="up">← Back</button><button id="add">Upload here</button><button id="folder">New folder</button><button id="close">Close</button><p id="pmsg"></p><div id="grid"></div></dialog>
+<input id="file" type="file" accept="image/*" hidden>
 <script>
 const $=id=>document.getElementById(id);
 let cfg={},pages=[],cur=null,sha=null,editing=false,original='';
@@ -32,22 +42,15 @@ async function api(p,method='GET',body){
   if(!r.ok){const e=new Error((await r.json().catch(()=>({}))).message||r.statusText);e.status=r.status;throw e}
   return r.json();
 }
-async function loadList(){
-  await api('');
-  try{pages=(await api('/contents/pages')).filter(f=>f.name.endsWith('.md')).map(f=>f.name.slice(0,-3))}
-  catch(e){if(e.status!==404)throw e;pages=[]}
-  drawList();
-}
-function drawList(){
-  const q=$('search').value.toLowerCase();
-  $('list').replaceChildren(...pages.filter(n=>n.toLowerCase().includes(q)).map(n=>{const a=document.createElement('a');a.href='#'+encodeURIComponent(n);a.textContent=n;return a}));
-}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imgTag=(alt,src)=>/^https:\/\//.test(src)?`<img alt="${esc(alt)}" src="${esc(src)}">`:`<img alt="${esc(alt)}" data-path="${esc(src)}">`;
 function inline(s){
-  return s.split(/(\[\[[^\]]+\]\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|`[^`]+`)/).map((part,i)=>{
+  return s.split(/(\\[\\`*\[\]#>.!-]|!\[[^\]]*\]\([^\s)]+\)|\[\[[^\]]+\]\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|`[^`]+`)/).map((part,i)=>{
     if(i%2){
       let m;
-      if(m=part.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/)){const n=m[1].trim();return `<a ${pages.includes(n)?'':'class="missing"'} href="#${encodeURIComponent(n)}">${esc(m[2]||n)}</a>`}
+      if(part[0]==='\\')return esc(part[1]);
+      if(m=part.match(/^!\[([^\]]*)\]\((.+)\)$/))return imgTag(m[1],m[2]);
+      if(m=part.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/)){const n=m[1].trim();return `<a data-wiki="${esc(n)}" ${pages.includes(n)?'':'class="missing"'} href="#${encodeURIComponent(n)}">${esc(m[2]||n)}</a>`}
       if(m=part.match(/^\[([^\]]+)\]\((.+)\)$/))return `<a href="${esc(m[2])}" target="_blank" rel="noopener noreferrer">${esc(m[1])}</a>`;
       return '<code>'+esc(part.slice(1,-1))+'</code>';
     }
@@ -55,30 +58,209 @@ function inline(s){
   }).join('');
 }
 function md(src){
-  let out='',list=false;
+  let out='',list='';
+  const close=()=>{if(list){out+=`</${list}>`;list=''}};
   for(const line of src.split(/\r?\n/)){
-    const li=line.match(/^\s*[-*] (.*)/),h=line.match(/^(#{1,4}) (.*)/);
-    if(li){if(!list){out+='<ul>';list=true}out+='<li>'+inline(li[1])+'</li>';continue}
-    if(list){out+='</ul>';list=false}
+    const li=line.match(/^\s*(?:([-*])|\d+\.) (.*)/),h=line.match(/^(#{1,4}) (.*)/),q=line.match(/^> ?(.*)/);
+    if(li){const t=li[1]?'ul':'ol';if(list!==t){close();out+=`<${t}>`;list=t}out+='<li>'+inline(li[2])+'</li>';continue}
+    close();
     if(h)out+=`<h${h[1].length+1}>${inline(h[2])}</h${h[1].length+1}>`;
+    else if(q)out+='<blockquote>'+inline(q[1])+'</blockquote>';
     else if(line.trim())out+='<p>'+inline(line)+'</p>';
   }
-  return out+(list?'</ul>':'');
+  close();return out;
 }
+// Visual editor -> Markdown
+const BLOCK=/^(P|DIV|H[1-6]|UL|OL|BLOCKQUOTE)$/;
+const wrap=(t,m)=>t.trim()?t.replace(/^(\s*)([\s\S]*?)(\s*)$/,(_,a,x,b)=>a+m+x+m+b):t;
+function span(n){
+  if(n.nodeType===3)return n.nodeValue.replace(/\u00a0/g,' ').replace(/[\\`*\[\]]/g,'\\$&');
+  if(n.nodeType!==1)return '';
+  const t=n.tagName;
+  if(t==='BR')return '\n';
+  if(t==='IMG')return `![${(n.alt||'').replace(/[\[\]]/g,'')}](${n.dataset.path||n.getAttribute('src')})`;
+  if(t==='CODE')return '`'+n.textContent+'`';
+  const inner=[...n.childNodes].map(span).join('');
+  if(t==='B'||t==='STRONG')return wrap(inner,'**');
+  if(t==='I'||t==='EM')return wrap(inner,'*');
+  if(t==='A'){
+    const w=n.dataset.wiki,label=n.textContent;
+    if(w)return label===w?`[[${w}]]`:`[[${w}|${label}]]`;
+    return `[${label}](${n.getAttribute('href')})`;
+  }
+  return inner;
+}
+function toMd(root){
+  const out=[];let run='';
+  const guard=l=>l.replace(/^(#{1,4} |> ?|- )/,'\\$1').replace(/^(\d+)\. /,'$1\\. ');
+  const flush=()=>{for(const l of run.split('\n'))if(l.trim())out.push(guard(l));run=''};
+  for(const n of root.childNodes){
+    const t=n.tagName;
+    if(!t||!BLOCK.test(t)){run+=span(n);continue}
+    flush();
+    if(t==='UL'||t==='OL')out.push([...n.querySelectorAll('li')].map((li,i)=>(t==='UL'?'- ':i+1+'. ')+[...li.childNodes].filter(c=>!/^(UL|OL)$/.test(c.tagName)).map(span).join('').replace(/\n/g,' ').trim()).join('\n'));
+    else if(/^H/.test(t)){const x=span(n).replace(/\n/g,' ').trim();if(x)out.push('#'.repeat(Math.min(4,Math.max(1,+t[1]-1)))+' '+x)}
+    else if(t==='BLOCKQUOTE'){for(const l of span(n).split('\n'))if(l.trim())out.push('> '+l)}
+    else if([...n.children].some(c=>BLOCK.test(c.tagName))){const x=toMd(n);if(x)out.push(x)}
+    else{run=span(n);flush()}
+  }
+  flush();return out.join('\n\n');
+}
+// Images and search
+const blobs={},cache={};
+const enc=p=>p.split('/').map(x=>encodeURIComponent(x).replace(/\(/g,'%28').replace(/\)/g,'%29')).join('/');
+const dec=p=>{try{return decodeURIComponent(p)}catch(e){return p}};
+async function raw(p){
+  const r=await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${p}`,{cache:'no-store',headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github.raw+json'}});
+  if(!r.ok)throw new Error(r.statusText);
+  return r;
+}
+function loadImages(el){
+  el.querySelectorAll('img[data-path]').forEach(async i=>{
+    const p=dec(i.dataset.path.replace(/^(\.\.\/)+/,''));
+    if(!p.startsWith('images/'))return;
+    try{blobs[p]=blobs[p]||URL.createObjectURL(await (await raw(enc(p))).blob());i.src=blobs[p]}catch(e){i.alt='(image missing)'}
+  });
+}
+const render=(el,text)=>{el.innerHTML=md(text);loadImages(el)};
+async function loadList(){
+  await api('');
+  let files=[];
+  try{files=(await api('/contents/pages')).filter(f=>f.name.endsWith('.md'))}catch(e){if(e.status!==404)throw e}
+  pages=files.map(f=>f.name.slice(0,-3));drawList();
+  indexPages(files);
+}
+async function indexPages(files){
+  for(const f of files){
+    const n=f.name.slice(0,-3);
+    if(cache[n]&&cache[n].sha===f.sha)continue;
+    try{cache[n]={sha:f.sha,text:await (await raw(path('pages',n))).text()};drawList()}catch(e){}
+  }
+}
+function drawList(){
+  const q=$('search').value.trim().toLowerCase(),out=[];
+  for(const [cat,label] of [['companies','Companies'],['characters','Characters'],['zones','Zones'],['','Other']]){
+    const found=[];
+    for(const n of pages){
+      const p=parse(cache[n]?cache[n].text:'');
+      if((['companies','characters','zones'].includes(p.cat)?p.cat:'')!==cat)continue;
+      const text=p.body.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\\(.)|[*#`\[\]]/g,'$1'),i=q?text.toLowerCase().indexOf(q):-1;
+      if(q&&i<0&&!n.toLowerCase().includes(q))continue;
+      const a=document.createElement('a');a.href='#'+encodeURIComponent(n);a.textContent=n;found.push(a);
+      if(i>=0){const m=document.createElement('small');m.textContent='…'+text.slice(Math.max(0,i-30),i+q.length+40).replace(/\s+/g,' ')+'…';found.push(m)}
+    }
+    if(found.length){const h=document.createElement('h3');h.textContent=label;out.push(h,...found)}
+  }
+  $('list').replaceChildren(...out);
+}
+let source=false,touched=false,range=null;
 function mode(on){
-  editing=on;$('text').hidden=$('save').hidden=$('cancel').hidden=!on;
-  $('view').hidden=$('edit').hidden=on;$('trash').hidden=on||!sha;
+  editing=on;touched=false;
+  const o=parse(original);$('text').value=o.body;$('cat').value=o.cat;
+  source=/```|^[ \t]*\||^[ \t]+([-*]|\d+\.) |<[a-z!\/]/im.test(o.body);
+  if(on&&!source)render($('rich'),o.body);
+  show();
 }
-const dirty=()=>editing&&$('text').value!==original;
+function show(){
+  $('bar').hidden=$('save').hidden=$('cancel').hidden=!editing;
+  $('rich').hidden=!editing||source;$('text').hidden=!editing||!source;
+  $('view').hidden=$('edit').hidden=editing;$('catrow').hidden=!editing;
+  const c=$('cat').selectedOptions[0];$('catname').textContent=!editing&&c&&c.value?c.textContent:'';$('trash').hidden=editing||!sha;
+  $('raw').textContent=source?'Visual editor':'Markdown';
+  $('bar').querySelectorAll('[data-b],[data-c],#wl').forEach(b=>b.hidden=source);
+}
+const FM=/^---\r?\n([\s\S]*?)\r?\n---\r?\n?(?:\r?\n)?/;
+function parse(t){
+  const m=t.match(FM),lines=m?m[1].split(/\r?\n/):[],c=lines.find(l=>l.startsWith('category:'));
+  return {body:m?t.slice(m[0].length):t,cat:c?c.slice(9).trim():'',rest:lines.filter(l=>l!==c)};
+}
+function compose(cat,body){
+  const lines=[...(cat?['category: '+cat]:[]),...parse(original).rest];
+  return lines.length?`---\n${lines.join('\n')}\n---\n\n${body}`:body;
+}
+const body=()=>source?$('text').value:touched?toMd($('rich')):parse(original).body;
+const value=()=>{const o=parse(original),b=body(),c=$('cat').value;return b===o.body&&c===o.cat?original:compose(c,b)};
+const dirty=()=>editing&&value()!==original;
 async function open(name){
   say('Loading…');$('config').hidden=true;$('page').hidden=true;
   let text='',s=null;
   try{const f=await api('/contents/'+path('pages',name));text=unb64(f.content);s=f.sha}
   catch(e){if(e.status!==404)return say(e.message)}
   if(name!==route())return;
-  cur=name;sha=s;original=text;$('title').textContent=name;$('text').value=text;$('view').innerHTML=md(text);
+  cur=name;sha=s;original=text;$('title').textContent=name;render($('view'),parse(text).body);
   $('page').hidden=false;mode(!s);say('');
 }
+function insert(html,mdText){
+  if(source){const t=$('text');t.setRangeText(mdText,t.selectionStart,t.selectionEnd,'end');return}
+  const el=$('rich');el.focus();
+  if(range&&el.contains(range.commonAncestorContainer)){const s=getSelection();s.removeAllRanges();s.addRange(range)}
+  document.execCommand('insertHTML',false,html);touched=true;loadImages(el);
+}
+async function upload(file,dir='images'){
+  if(!file||!file.type.startsWith('image/'))return;
+  say('Uploading image…');
+  try{
+    let blob=file,ext=(file.type.split('/')[1]||'png').replace(/\W.*/,'');
+    if(!/gif|svg/.test(file.type)){
+      const bm=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+      c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+      const small=await new Promise(ok=>c.toBlob(ok,'image/webp',.85));
+      if(small&&small.size<file.size){blob=small;ext=small.type.split('/')[1]}
+    }
+    const data=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.readAsDataURL(blob)});
+    const stem=file.name.replace(/\.[^.]*$/,'').replace(/[^\p{L}\p{N}_-]+/gu,'-').slice(0,40)||'image';
+    const name=stem+'-'+Date.now().toString(36)+'.'+ext,p=dir+'/'+name;
+    await api('/contents/'+enc(p),'PUT',{message:'Add image '+name,content:data});
+    blobs[p]=URL.createObjectURL(blob);
+    const src='../'+enc(p);insert(imgTag(stem,src),`![${stem}](${src})`);say('Image added. Remember to save the page.');
+  }catch(e){say('Image not uploaded: '+e.message)}
+}
+let dir='images',listing=0;
+async function browse(d){
+  dir=d;const mine=++listing;
+  $('where').textContent=d;$('up').hidden=d==='images';$('grid').replaceChildren();$('pmsg').textContent='Loading…';
+  let items=[];
+  try{items=await api('/contents/'+enc(d))}catch(e){if(e.status!==404){$('pmsg').textContent=e.message;return}}
+  if(mine!==listing)return;
+  const shown=items.filter(f=>f.type==='dir'||/\.(png|jpe?g|gif|webp|svg|avif)$/i.test(f.name)).sort((a,b)=>(a.type!=='dir')-(b.type!=='dir'));
+  $('pmsg').textContent=shown.length?'':'No images here yet.';
+  for(const f of shown){
+    const btn=document.createElement('button');
+    if(f.type==='dir'){btn.textContent='📁 '+f.name;btn.onclick=()=>browse(f.path)}
+    else{
+      const im=document.createElement('img');im.alt='';im.dataset.path='../'+enc(f.path);btn.append(im,f.name);
+      btn.onclick=()=>{const alt=f.name.replace(/\.[^.]*$/,'').replace(/[\[\]]/g,''),src='../'+enc(f.path);$('picker').close();insert(imgTag(alt,src),`![${alt}](${src})`)};
+    }
+    $('grid').append(btn);
+  }
+  loadImages($('grid'));
+}
+$('img').onclick=()=>{$('picker').showModal();browse(dir)};
+$('up').onclick=()=>browse(dir.split('/').slice(0,-1).join('/')||'images');
+$('close').onclick=()=>$('picker').close();
+$('add').onclick=()=>$('file').click();
+$('folder').onclick=()=>{const n=(prompt('Folder name')||'').trim().replace(/[\/\\.]+/g,'-');if(!n)return;browse(dir+'/'+n).then(()=>$('pmsg').textContent='New folder. It is kept once you upload an image into it.')};
+document.execCommand('defaultParagraphSeparator',false,'p');
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&$('rich').contains(s.anchorNode))range=s.getRangeAt(0).cloneRange()});
+$('bar').onmousedown=e=>e.preventDefault();
+$('bar').querySelectorAll('[data-b],[data-c]').forEach(b=>b.onclick=()=>{$('rich').focus();document.execCommand(b.dataset.c||'formatBlock',false,b.dataset.b);touched=true});
+$('wl').onclick=()=>{const picked=String(getSelection()).trim(),n=(prompt('Link to which page?',picked)||'').trim();if(n&&!/[\/\\\[\]|]/.test(n))insert(`<a data-wiki="${esc(n)}" href="#${encodeURIComponent(n)}">${esc(picked||n)}</a>`,`[[${n}]]`)};
+$('file').onchange=()=>{const f=$('file').files[0];$('file').value='';$('picker').close();upload(f,dir)};
+$('imgurl').onclick=()=>{const u=(prompt('Image address (https://…)')||'').trim();if(/^https:\/\/[^\s()]+$/.test(u))insert(imgTag('image',u),`![image](${u})`);else if(u)say('That needs to be an https address without spaces or brackets.')};
+$('raw').onclick=()=>{
+  if(source){const t=$('text').value;if(/```|^[ \t]*\||^[ \t]+([-*]|\d+\.) |<[a-z!\/]/im.test(t))return say('This page has formatting the visual editor can’t keep, so it stays in Markdown.');render($('rich'),t);touched=true}
+  else $('text').value=body();
+  source=!source;show();
+};
+$('rich').oninput=()=>touched=true;
+$('rich').onclick=e=>{if(e.target.closest('a'))e.preventDefault()};
+$('rich').onkeydown=e=>{if(e.key==='Tab')e.preventDefault()};
+$('rich').onpaste=$('text').onpaste=e=>{
+  const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));
+  if(f){e.preventDefault();upload(f)}
+  else if(!source){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
+};
+$('rich').ondrop=$('text').ondrop=e=>{const f=e.dataTransfer.files[0];if(f){e.preventDefault();upload(f)}};
 const route=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}};
 let last='';
 window.onhashchange=()=>{
@@ -91,14 +273,15 @@ window.onbeforeunload=e=>{if(dirty())e.preventDefault()};
 $('search').oninput=drawList;
 $('new').onclick=()=>{const n=(prompt('Page name')||'').trim();if(!n)return;if(/[\/\\\[\]|]/.test(n))return say('Names cannot contain / \\ [ ] |');location.hash=encodeURIComponent(n)};
 $('edit').onclick=()=>open(cur).then(()=>mode(true));
-$('cancel').onclick=()=>{if(dirty()&&!confirm('Discard changes?'))return;$('text').value=original;mode(false)};
+$('cancel').onclick=()=>{if(dirty()&&!confirm('Discard changes?'))return;mode(false)};
 $('save').onclick=async()=>{
   $('save').disabled=true;say('Saving…');
-  const name=cur,text=$('text').value;
+  const name=cur,text=value();
   try{
     const r=await api('/contents/'+path('pages',name),'PUT',{message:'Edit '+name,content:b64(text),...(sha&&{sha})});
-    sha=r.content.sha;original=text;$('view').innerHTML=md(text);mode(false);
-    if(!pages.includes(name)){pages.push(name);pages.sort();drawList();$('view').innerHTML=md(text)}
+    sha=r.content.sha;original=text;cache[name]={sha,text};render($('view'),parse(text).body);mode(false);
+    if(!pages.includes(name)){pages.push(name);pages.sort();render($('view'),parse(text).body)}
+    drawList();
     say('Saved');
   }catch(e){say(e.status===409||e.status===422?'Not saved: someone else changed this page. Copy your text, then reload and merge.':'Not saved: '+e.message)}
   $('save').disabled=false;
