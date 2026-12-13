@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com">
+<title>World Wiki</title>
+<style>
+:root{--bg:#f6f3ec;--fg:#1b1b1b;--line:#1b1b1b;--accent:#3b4cca}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--line:#555;--accent:#9aa6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+nav{border-right:2px solid var(--line);padding:16px}main{padding:16px 32px;max-width:820px;width:100%}
+input,textarea,button{font:inherit;color:inherit;background:transparent;border:2px solid var(--line);padding:6px 10px}
+input,textarea{width:100%;margin-bottom:8px}textarea{min-height:65vh;font-family:ui-monospace,monospace}
+button{cursor:pointer;margin:0 4px 8px 0}a{color:var(--accent)}#list a{display:block}a.missing{opacity:.6;text-decoration-style:dashed}
+#status{font-size:14px;min-height:1.6em}[hidden]{display:none!important}
+@media(max-width:700px){body{display:block}nav{border-right:0;border-bottom:2px solid var(--line)}}
+</style></head><body>
+<nav><button id="new">+ Page</button><button id="setup">Settings</button><input id="search" placeholder="Search titles"><div id="list"></div></nav>
+<main><div id="status"></div>
+<form id="config" hidden><h2>Connect</h2><input id="owner" placeholder="Organization name" required><input id="repo" placeholder="Private notes repo name" required><input id="token" type="password" placeholder="Your access token" required><button>Connect</button></form>
+<section id="page" hidden><h1 id="title"></h1><button id="edit">Edit</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><button id="trash">Move to trash</button><div id="view"></div><textarea id="text" hidden></textarea></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let cfg={},pages=[],cur=null,sha=null,editing=false,original='';
+try{cfg=JSON.parse(localStorage.getItem('wiki')||'{}')}catch(e){}
+const say=m=>$('status').textContent=m;
+const b64=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const path=(dir,n)=>dir+'/'+encodeURIComponent(n)+'.md';
+async function api(p,method='GET',body){
+  const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}${p}`,{method,cache:'no-store',headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
+  if(!r.ok){const e=new Error((await r.json().catch(()=>({}))).message||r.statusText);e.status=r.status;throw e}
+  return r.json();
+}
+async function loadList(){
+  await api('');
+  try{pages=(await api('/contents/pages')).filter(f=>f.name.endsWith('.md')).map(f=>f.name.slice(0,-3))}
+  catch(e){if(e.status!==404)throw e;pages=[]}
+  drawList();
+}
+function drawList(){
+  const q=$('search').value.toLowerCase();
+  $('list').replaceChildren(...pages.filter(n=>n.toLowerCase().includes(q)).map(n=>{const a=document.createElement('a');a.href='#'+encodeURIComponent(n);a.textContent=n;return a}));
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function inline(s){
+  return s.split(/(\[\[[^\]]+\]\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|`[^`]+`)/).map((part,i)=>{
+    if(i%2){
+      let m;
+      if(m=part.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/)){const n=m[1].trim();return `<a ${pages.includes(n)?'':'class="missing"'} href="#${encodeURIComponent(n)}">${esc(m[2]||n)}</a>`}
+      if(m=part.match(/^\[([^\]]+)\]\((.+)\)$/))return `<a href="${esc(m[2])}" target="_blank" rel="noopener noreferrer">${esc(m[1])}</a>`;
+      return '<code>'+esc(part.slice(1,-1))+'</code>';
+    }
+    return esc(part).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+  }).join('');
+}
+function md(src){
+  let out='',list=false;
+  for(const line of src.split(/\r?\n/)){
+    const li=line.match(/^\s*[-*] (.*)/),h=line.match(/^(#{1,4}) (.*)/);
+    if(li){if(!list){out+='<ul>';list=true}out+='<li>'+inline(li[1])+'</li>';continue}
+    if(list){out+='</ul>';list=false}
+    if(h)out+=`<h${h[1].length+1}>${inline(h[2])}</h${h[1].length+1}>`;
+    else if(line.trim())out+='<p>'+inline(line)+'</p>';
+  }
+  return out+(list?'</ul>':'');
+}
+function mode(on){
+  editing=on;$('text').hidden=$('save').hidden=$('cancel').hidden=!on;
+  $('view').hidden=$('edit').hidden=on;$('trash').hidden=on||!sha;
+}
+const dirty=()=>editing&&$('text').value!==original;
+async function open(name){
+  say('Loading…');$('config').hidden=true;$('page').hidden=true;
+  let text='',s=null;
+  try{const f=await api('/contents/'+path('pages',name));text=unb64(f.content);s=f.sha}
+  catch(e){if(e.status!==404)return say(e.message)}
+  if(name!==route())return;
+  cur=name;sha=s;original=text;$('title').textContent=name;$('text').value=text;$('view').innerHTML=md(text);
+  $('page').hidden=false;mode(!s);say('');
+}
+const route=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}};
+let last='';
+window.onhashchange=()=>{
+  if(location.hash===last)return;
+  if(dirty()&&!confirm('Discard unsaved changes?')){location.hash=last;return}
+  last=location.hash;editing=false;
+  if(route())open(route());else $('page').hidden=true;
+};
+window.onbeforeunload=e=>{if(dirty())e.preventDefault()};
+$('search').oninput=drawList;
+$('new').onclick=()=>{const n=(prompt('Page name')||'').trim();if(!n)return;if(/[\/\\\[\]|]/.test(n))return say('Names cannot contain / \\ [ ] |');location.hash=encodeURIComponent(n)};
+$('edit').onclick=()=>open(cur).then(()=>mode(true));
+$('cancel').onclick=()=>{if(dirty()&&!confirm('Discard changes?'))return;$('text').value=original;mode(false)};
+$('save').onclick=async()=>{
+  $('save').disabled=true;say('Saving…');
+  const name=cur,text=$('text').value;
+  try{
+    const r=await api('/contents/'+path('pages',name),'PUT',{message:'Edit '+name,content:b64(text),...(sha&&{sha})});
+    sha=r.content.sha;original=text;$('view').innerHTML=md(text);mode(false);
+    if(!pages.includes(name)){pages.push(name);pages.sort();drawList();$('view').innerHTML=md(text)}
+    say('Saved');
+  }catch(e){say(e.status===409||e.status===422?'Not saved: someone else changed this page. Copy your text, then reload and merge.':'Not saved: '+e.message)}
+  $('save').disabled=false;
+};
+$('trash').onclick=async()=>{
+  if(!confirm(`Move "${cur}" to trash?`))return;
+  const name=cur;
+  try{
+    const f=await api('/contents/'+path('pages',name));
+    await api('/contents/'+path('trash',name+' '+Date.now()),'PUT',{message:'Trash '+name,content:f.content.replace(/\n/g,'')});
+    await api('/contents/'+path('pages',name),'DELETE',{message:'Delete '+name,sha:f.sha});
+    pages=pages.filter(n=>n!==name);drawList();location.hash='';say('Moved to trash');
+  }catch(e){say(e.message)}
+};
+function showConfig(){$('page').hidden=true;$('config').hidden=false;$('owner').value=cfg.owner||'';$('repo').value=cfg.repo||''}
+$('setup').onclick=()=>{if(!dirty()||confirm('Discard unsaved changes?')){editing=false;showConfig()}};
+async function start(){
+  say('Connecting…');
+  try{await loadList()}catch(e){showConfig();return say('Could not connect: '+e.message)}
+  $('config').hidden=true;say('');last=location.hash;if(route())open(route());
+}
+$('config').onsubmit=e=>{e.preventDefault();cfg={owner:$('owner').value.trim(),repo:$('repo').value.trim(),token:$('token').value.trim()};try{localStorage.setItem('wiki',JSON.stringify(cfg))}catch(x){}$('token').value='';start()};
+cfg.token?start():showConfig();
+</script></body></html>
