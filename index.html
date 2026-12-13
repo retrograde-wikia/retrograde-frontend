@@ -15,13 +15,14 @@ button{cursor:pointer;margin:0 4px 8px 0}a{color:var(--accent)}#list a{display:b
 </style></head><body>
 <nav><button id="new">+ Page</button><button id="setup">Settings</button><input id="search" placeholder="Search titles"><div id="list"></div></nav>
 <main><div id="status"></div>
-<form id="config" hidden><h2>Connect</h2><input id="owner" placeholder="Organization name" required><input id="repo" placeholder="Private notes repo name" required><input id="token" type="password" placeholder="Your access token" required><button>Connect</button></form>
+<form id="config" hidden><h2>Connect</h2><p>You only need to do this once on this browser.</p><p><a href="https://github.com/settings/personal-access-tokens/new?name=Retrograde+wiki&target_name=retrograde-wikia&contents=write&expires_in=366" target="_blank" rel="noopener noreferrer">1. Create your key</a>. Under Repository access, choose “Only select repositories” and pick retrograde-worldbuilding. Then generate and copy it.</p><p>2. Paste it here.</p><input id="token" type="password" placeholder="Your key" required><button>Connect</button></form>
 <section id="page" hidden><h1 id="title"></h1><button id="edit">Edit</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><button id="trash">Move to trash</button><div id="view"></div><textarea id="text" hidden></textarea></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 let cfg={},pages=[],cur=null,sha=null,editing=false,original='';
 try{cfg=JSON.parse(localStorage.getItem('wiki')||'{}')}catch(e){}
+cfg={token:cfg.token,owner:'retrograde-wikia',repo:'retrograde-worldbuilding'};
 const say=m=>$('status').textContent=m;
 const b64=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o)};
 const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
@@ -112,13 +113,13 @@ $('trash').onclick=async()=>{
     pages=pages.filter(n=>n!==name);drawList();location.hash='';say('Moved to trash');
   }catch(e){say(e.message)}
 };
-function showConfig(){$('page').hidden=true;$('config').hidden=false;$('owner').value=cfg.owner||'';$('repo').value=cfg.repo||''}
+function showConfig(){$('page').hidden=true;$('config').hidden=false;}
 $('setup').onclick=()=>{if(!dirty()||confirm('Discard unsaved changes?')){editing=false;showConfig()}};
 async function start(){
   say('Connecting…');
   try{await loadList()}catch(e){showConfig();return say('Could not connect: '+e.message)}
   $('config').hidden=true;say('');last=location.hash;if(route())open(route());
 }
-$('config').onsubmit=e=>{e.preventDefault();cfg={owner:$('owner').value.trim(),repo:$('repo').value.trim(),token:$('token').value.trim()};try{localStorage.setItem('wiki',JSON.stringify(cfg))}catch(x){}$('token').value='';start()};
+$('config').onsubmit=e=>{e.preventDefault();cfg.token=$('token').value.trim();try{localStorage.setItem('wiki',JSON.stringify(cfg))}catch(x){}$('token').value='';start()};
 cfg.token?start():showConfig();
 </script></body></html>
