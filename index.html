@@ -1487,9 +1487,6 @@ dialog {
   border-radius: 10px;
   background: var(--panel);
 }
-#page:has(#characterView:not([hidden])) > #title {
-  display: none;
-}
 @media (max-width: 760px) {
   body {
     display: block;
@@ -1929,6 +1926,71 @@ body.locked main{max-width:520px;margin:0 auto;padding-top:12vh}
   nav{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;min-height:0;box-sizing:border-box;overflow-y:auto}
   nav #list{flex:1 1 0;min-height:120px;overflow-y:auto;overscroll-behavior:contain}
 }
+
+/* graph */
+#graphWorld .graph-edge{stroke:var(--muted);stroke-width:1.5;opacity:.75;vector-effect:non-scaling-stroke}
+#graphWorld .graph-edge.relationship{stroke:var(--accent);stroke-width:2}
+#graphWorld .graph-node{cursor:pointer;outline:none}
+#graphWorld .graph-node text{fill:var(--fg);font-size:16px;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+#graphWorld .graph-node.dim{opacity:.2}
+#graphWorld.focused .graph-node:not(.lit),#graphWorld.focused .graph-edge:not(.lit){opacity:.15}
+#graphWorld .graph-edge.lit{stroke:var(--accent);stroke-width:2.5;opacity:1}
+#graphWorld .graph-node:focus-visible circle{stroke:var(--fg);stroke-width:3}
+#graphWorld .graph-node,#graphWorld .graph-edge{transition:opacity .12s}
+#graphCanvas{background:var(--panel)}
+
+/* tables and galleries */
+#view table,#rich table,#characterView table{border-collapse:collapse;width:100%;margin:12px 0}
+#view :is(th,td),#rich :is(th,td),#characterView :is(th,td){border:1px solid var(--line);padding:7px 9px;text-align:left;min-width:60px}
+#view th,#rich th,#characterView th{background:var(--panel)}
+#tableTools{display:contents}#tableTools[hidden]{display:none}
+.wiki-gallery{margin:14px 0;clear:both}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.g-item{position:relative}
+.g-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:var(--panel)}
+.wiki-gallery button{display:none}
+#rich .wiki-gallery{padding:8px;border:1px dashed var(--line);border-radius:10px}
+#rich .wiki-gallery button{display:inline-block;margin:8px 6px 0 0}
+#rich .wiki-gallery .g-remove{position:absolute;top:0;right:0;margin:6px 0 0}
+
+/* zone sheet: shares the .ct styles above; these are the extras */
+#page.is-zone:not([data-tab="notes"]) :is(#rich, #bar),
+#page.is-zone:not([data-tab="connections"]) #relationshipDetails {
+  display: none;
+}
+.zt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:0 0 12px}
+.ct .zt-row input,.ct .zt-row textarea{flex:1 1 12em;width:auto;margin:0}
+.ct .zt-row textarea{flex:3 1 18em;min-height:3em}
+.zt-row button{margin:0}
+.zt-lead{color:var(--muted);margin:0 0 16px}
+.zt-info{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.zt-info img{display:block;width:100%;border-radius:8px;margin:0 0 12px}
+.zt-fact{padding:8px 0;border-top:1px solid var(--line)}
+.zt-fact p{margin:0}
+.zt-info>:first-child{border-top:0;padding-top:0}
+
+/* page header: full-width image that fades into the page */
+#pageHeader{display:none;height:clamp(200px,34vh,340px)}
+#pageHeader img{display:block;width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+main:has(> #page:not([hidden])):has(> #pageHeader:not([hidden])){max-width:none;padding-left:0;padding-right:0}
+main:has(> #page:not([hidden])) > #pageHeader:not([hidden]){display:block}
+main:has(> #page:not([hidden])):has(> #pageHeader:not([hidden])) > .topbar{margin:0;padding:0 16px}
+main:has(> #page:not([hidden])) > #pageHeader:not([hidden]) ~ #page{position:relative;max-width:900px;margin:-90px auto 0;padding:0 40px}
+main:has(#characterView:not([hidden]),#characterEditor:not([hidden])) > #pageHeader:not([hidden]) ~ #page{max-width:1180px}
+#pageHeader:not([hidden]) ~ #page :is(#title,#editedAt){text-shadow:0 0 6px var(--bg),0 0 12px var(--bg)}
+#pageHeader:not([hidden]) ~ #page .page-actions button:not(#edit,#save){background:var(--bg)}
+#headerTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+#headerTools button{margin:0}
+#headerPosRow{display:flex;align-items:center;gap:8px}
+#headerPos{width:160px;margin:0;padding:0}
+@media(max-width:760px){main:has(> #page:not([hidden])) > #pageHeader:not([hidden]) ~ #page{padding:0 16px;margin-top:-70px}}
+
+/* title on the left, page buttons level with it on the right */
+.title-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0 12px}
+.title-row #title{flex:1 1 10em;min-width:0;margin:0;overflow-wrap:anywhere}
+.title-row .page-actions{margin-left:auto}
+#editedAt{margin:-6px 0 18px}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div></div>
@@ -1957,14 +2019,15 @@ body.locked main{max-width:520px;margin:0 auto;padding-top:12vh}
   <div id="graphCanvas"><svg id="graphSvg" viewBox="0 0 1800 1200" aria-label="Wiki connection graph"><g id="graphWorld"></g></svg></div>
 </section>
 <section id="notepad" hidden><h1>Notepad</h1><p>Temporary ideas. Shared with everyone. Saves as you type.</p><p id="notepadStatus" aria-live="polite"></p><textarea id="notepadText" aria-label="Notepad" placeholder="Write anything…"></textarea></section>
-<section id="page" hidden><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><button id="rename">Rename</button><button id="trash">Move to trash</button></div><h1 id="title"></h1><p id="editedAt"></p><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
+<div id="pageHeader" hidden><img alt=""></div>
+<section id="page" hidden><div class="title-row"><h1 id="title"></h1><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><button id="rename">Rename</button><button id="trash">Move to trash</button></div></div><p id="editedAt"></p><div id="headerTools" hidden><input id="headerImage" type="hidden"><button id="headerChoose" type="button">Add header image</button><label id="headerPosRow">Move image up or down<input id="headerPos" type="range" min="0" max="100"></label><button id="headerRemove" type="button">Remove header</button></div><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
 <details id="pageDetails" class="editor-details" hidden><summary>Page details <span class="detail-hint">Category, canon status, tags, and other metadata</span></summary>
 <p><label id="catrow">Category <select id="cat"><option value="">None</option><option value="companies">Companies</option><option value="characters">Characters</option><option value="zones">Zones</option><option value="society">Society</option><option value="basics">Basics</option></select></label><span id="catname"></span></p>
 <div id="properties" hidden><label>Canon status<select id="canonStatus"><option value="">Not set</option><option value="canon">Canon</option><option value="provisional">Provisional</option><option value="non-canon">Non-canon</option></select></label><label>Development status<select id="developmentStatus"><option value="">Not set</option><option value="established">Established</option><option value="in-development">In development</option><option value="needs-review">Needs review</option><option value="idea">Idea</option></select></label><label>Zone<input id="zoneProperty" placeholder="e.g. Kappa"></label><label>Tags<input id="tagsProperty" placeholder="Separate tags with commas"></label><label>Affiliations<input id="affiliationsProperty" placeholder="Separate affiliations with commas"></label><label>Parent page<input id="parentProperty" list="pageNames" placeholder="Optional parent page"></label></div>
 </details>
 <details id="relationshipDetails" class="editor-details" hidden><summary>Relationships <span class="detail-hint">Connect this page to other pages</span></summary>
 <div id="relationshipEditor" hidden><p>Connections also appear on the target page.</p><div id="relationshipRows"></div><datalist id="pageNames"></datalist><button id="addRelationship" type="button">+ Add relationship</button></div></details>
-<div id="bar" hidden><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><span class="tool-spacer" aria-hidden="true"></span><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><button data-b="blockquote">Quote</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><button id="insertRule">Divider</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button></div>
+<div id="bar" hidden><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><span class="tool-spacer" aria-hidden="true"></span><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><button data-b="blockquote">Quote</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><button data-c="strikeThrough"><s>Strike</s></button><button id="codeInline" type="button">Code</button><button id="extLink" type="button">Web link</button><button data-c="removeFormat">Clear format</button><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><button id="insertRule">Divider</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><button id="galleryButton" type="button">Gallery</button><button id="tableButton" type="button">Table</button><button id="codeBlock" type="button">Code block</button><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div>
 <section id="characterEditor" hidden></section><div id="characterView" hidden></div><div id="view"></div><div id="rich" contenteditable="true" hidden></div><section id="subpages" class="subpages" hidden><div class="subpages-head"><h2>Subpages</h2><button id="addSubpage" type="button">+ New subpage</button></div><div id="subpageList"></div></section><div id="side"></div></section>
 <div id="sug" hidden></div><div id="dropline" hidden></div>
 </main>
@@ -2147,7 +2210,8 @@ function inline(s) {
       }
       return esc(part)
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*(.+?)\*/g, "<em>$1</em>");
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/~~(.+?)~~/g, "<s>$1</s>");
     })
     .join("");
 }
@@ -2177,6 +2241,10 @@ function md(src) {
       while (i < lines.length && !/^```\s*$/.test(lines[i])) code.push(lines[i++]);
       if (i < lines.length) i++;
       const lang = fence[1].trim();
+      if (lang === "gallery") {
+        out += galleryHtml(code);
+        continue;
+      }
       out += `<pre><code${lang ? ` data-language="${esc(lang)}"` : ""}>${esc(code.join("\n"))}</code></pre>`;
       continue;
     }
@@ -2226,6 +2294,16 @@ function md(src) {
   close();
   return out;
 }
+function galleryHtml(lines) {
+  const items = lines
+    .map((l) => l.trim().match(/^!\[([^\]]*)\]\(([^\s)]+)\)/))
+    .filter(Boolean)
+    .map(
+      (m) =>
+        `<div class="g-item"><img alt="${esc(m[1])}" ${/^https:\/\//.test(m[2]) ? "src" : "data-path"}="${esc(m[2])}"><button type="button" class="g-remove">Remove</button></div>`,
+    );
+  return `<figure class="wiki-gallery" contenteditable="false"><div class="g-grid">${items.join("")}</div><button type="button" class="g-add">Add images</button><button type="button" class="g-delete">Delete gallery</button></figure>`;
+}
 // Visual editor -> Markdown
 const BLOCK = /^(P|DIV|H[1-6]|UL|OL|BLOCKQUOTE|PRE|TABLE|HR)$/;
 const wrap = (t, m) =>
@@ -2235,6 +2313,12 @@ function span(n) {
   if (n.nodeType !== 1) return "";
   const t = n.tagName;
   if (t === "BR") return "\n";
+  if (t === "FIGURE" && n.classList.contains("wiki-gallery")) {
+    const images = [...n.querySelectorAll("img")].map(
+      (im) => `![${(im.alt || "").replace(/[\[\]]/g, "")}](${im.dataset.path || im.getAttribute("src")})`,
+    );
+    return images.length ? "```gallery\n" + images.join("\n") + "\n```" : "";
+  }
   if (t === "FIGURE" && n.classList.contains("wiki-image")) {
     const im = n.querySelector("img");
     const rawWidth = parseFloat(n.style.width || n.dataset.width || "100");
@@ -2265,11 +2349,12 @@ function span(n) {
   if (t === "PRE") {
     const c = n.querySelector("code"),
       lang = c?.dataset.language || "";
-    return "```" + lang + "\n" + (c?.textContent || n.textContent) + "\n```";
+    return "```" + lang + "\n" + (c?.textContent || n.textContent).replace(/\n$/, "") + "\n```";
   }
   const inner = [...n.childNodes].map(span).join("");
   if (t === "B" || t === "STRONG") return wrap(inner, "**");
   if (t === "I" || t === "EM") return wrap(inner, "*");
+  if (t === "S" || t === "STRIKE" || t === "DEL") return wrap(inner, "~~");
   if (t === "A") {
     const w = n.dataset.wiki,
       label = n.textContent;
@@ -2390,14 +2475,16 @@ function loadImages(el) {
       i.src = await loading[p];
     } catch (e) {
       delete loading[p];
-      i.alt = "(image missing)";
+      i.title = "Image missing";
     }
   });
 }
 const render = (el, text) => {
   el.innerHTML = md(text);
-  if (el.id === "rich" && el.lastElementChild?.tagName === "FIGURE")
-    el.insertAdjacentHTML("beforeend", "<p><br></p>");
+  if (el.id === "rich") {
+    el.querySelectorAll("td:empty,th:empty").forEach((c) => (c.innerHTML = "<br>"));
+    if (/^(TABLE|PRE|FIGURE)$/.test(el.lastElementChild?.tagName)) el.insertAdjacentHTML("beforeend", "<p><br></p>");
+  }
   loadImages(el);
 };
 let indexingPromise = Promise.resolve();
@@ -2865,25 +2952,74 @@ const graphCategory = (n) => {
   const c = parse(cache[n]?.text || "").cat;
   return CATS.includes(c) ? c : "other";
 };
-function graphPoint(n, i) {
-  return graphPositions[n] || { x: 80 + (i % 5) * 240, y: 80 + Math.floor(i / 5) * 110 };
+let autoLayout = { key: "", pos: {} };
+/* A settle-once force layout: connected pages pull together, everything else pushes apart.
+   It runs before drawing, so nothing moves on screen. Same pages and links give the same picture. */
+function layoutGraph(nodes, edges) {
+  const key = JSON.stringify([nodes.map((n) => n.name), edges.map((e) => [e.from, e.to])]);
+  if (key === autoLayout.key) return autoLayout.pos;
+  const at = Object.fromEntries(
+    nodes.map((n, i) => {
+      const angle = i * 2.39996,
+        radius = 60 * Math.sqrt(i + 1);
+      return [n.name, { x: Math.cos(angle) * radius * 1.4, y: Math.sin(angle) * radius, w: n.w, h: n.h }];
+    }),
+  );
+  const list = Object.values(at),
+    steps = 300;
+  for (let step = 0; step < steps; step++) {
+    const heat = 40 * (1 - step / steps) + 1;
+    for (const a of list) (a.dx = -a.x * 0.05), (a.dy = -a.y * 0.1);
+    for (let i = 0; i < list.length; i++)
+      for (let j = i + 1; j < list.length; j++) {
+        const a = list[i],
+          b = list[j],
+          x = a.x - b.x || 1,
+          y = a.y - b.y || 1,
+          f = 1500 / (x * x + y * y);
+        (a.dx += x * f), (a.dy += y * f), (b.dx -= x * f), (b.dy -= y * f);
+      }
+    for (const e of edges) {
+      const a = at[e.from],
+        b = at[e.to],
+        x = b.x - a.x,
+        y = b.y - a.y,
+        d = Math.hypot(x, y) || 1,
+        f = ((d - 130) / d) * 0.1;
+      (a.dx += x * f), (a.dy += y * f), (b.dx -= x * f), (b.dy -= y * f);
+    }
+    for (const a of list) {
+      const d = Math.hypot(a.dx, a.dy) || 1;
+      a.x += (a.dx / d) * Math.min(d, heat);
+      a.y += (a.dy / d) * Math.min(d, heat);
+    }
+  }
+  // pull apart any labels that still overlap
+  for (let pass = 0; pass < 60; pass++)
+    for (let i = 0; i < list.length; i++)
+      for (let j = i + 1; j < list.length; j++) {
+        const a = list[i],
+          b = list[j],
+          ox = (a.w + b.w) / 2 + 16 - Math.abs(a.x - b.x),
+          oy = (a.h + b.h) / 2 + 10 - Math.abs(a.y - b.y);
+        if (ox <= 0 || oy <= 0) continue;
+        const axis = ox < oy ? "x" : "y",
+          push = ((Math.min(ox, oy) / 2) * (a[axis] < b[axis] ? -1 : 1));
+        a[axis] += push;
+        b[axis] -= push;
+      }
+  autoLayout = { key, pos: at };
+  return at;
 }
 function graphData() {
-  graphNodes = pages.map((name, i) => {
-    if (!graphPositions[name])
-      graphPositions[name] = { x: 180 + (i % 5) * 330, y: 150 + Math.floor(i / 5) * 190 };
-    const ctx = document.createElement("canvas").getContext("2d");
-    ctx.font = "16px system-ui,sans-serif";
-    const lines = [""];
-    for (const w of name.split(" ")) {
-      const i = lines.length - 1,
-        next = lines[i] ? lines[i] + " " + w : w;
-      if (lines[i] && ctx.measureText(next).width > 220) lines.push(w);
-      else lines[i] = next;
-    }
-    const w = Math.ceil(Math.max(...lines.map((l) => ctx.measureText(l).width))) + 24;
-    return { name, cat: graphCategory(name), ...graphPositions[name], lines, w, h: lines.length * 20 + 14 };
-  });
+  const ctx = document.createElement("canvas").getContext("2d");
+  ctx.font = "16px system-ui,sans-serif";
+  graphNodes = pages.map((name) => ({
+    name,
+    cat: graphCategory(name),
+    w: Math.ceil(ctx.measureText(name).width) + 8,
+    h: 48,
+  }));
   const known = new Set(pages),
     edges = [],
     seen = new Set();
@@ -2899,7 +3035,24 @@ function graphData() {
     for (const r of parsed.meta.relationships || []) add(name, r.target, r.type, "relationship");
     for (const to of linksOf(name)) add(name, to, "links to", "link");
   }
-  graphEdges = edges;
+  // one line per pair of pages, however many ways they are connected
+  const pairs = new Map();
+  for (const e of edges) {
+    const id = [e.from, e.to].sort().join("|"),
+      pair = pairs.get(id) || { from: e.from, to: e.to, kind: "link", labels: [] };
+    if (e.kind === "relationship") pair.kind = "relationship";
+    pair.labels.push(`${e.from} — ${e.label} → ${e.to}`);
+    pairs.set(id, pair);
+  }
+  graphEdges = [...pairs.values()];
+  const auto = layoutGraph(graphNodes, graphEdges);
+  for (const n of graphNodes) {
+    const at = graphPositions[n.name] || auto[n.name];
+    n.x = at.x;
+    n.y = at.y;
+    n.degree = graphEdges.filter((e) => e.from === n.name || e.to === n.name).length;
+    n.r = Math.min(18, 7 + n.degree * 1.5);
+  }
 }
 function graphSvgPoint(e) {
   const svg = $("graphSvg"),
@@ -2915,44 +3068,41 @@ function drawGraph() {
     category = $("graphCategory").value;
   const nodesByName = Object.fromEntries(graphNodes.map((n) => [n.name, n]));
   world.replaceChildren();
-  for (const edge of graphEdges) {
-    const a = nodesByName[edge.from],
-      b = nodesByName[edge.to];
-    if (!a || !b) continue;
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line.setAttribute("x1", a.x + a.w / 2);
-    line.setAttribute("y1", a.y + a.h / 2);
-    line.setAttribute("x2", b.x + b.w / 2);
-    line.setAttribute("y2", b.y + b.h / 2);
-    line.setAttribute("class", "graph-edge " + edge.kind);
-    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-    title.textContent = `${edge.from} — ${edge.label} → ${edge.to}`;
-    line.append(title);
-    world.append(line);
-  }
+  drawGraphEdgesOnly();
+  const svgEl = (tag, attrs) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  };
   for (const node of graphNodes) {
-    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    g.setAttribute("class", "graph-node");
-    g.setAttribute("transform", `translate(${node.x} ${node.y})`);
+    const g = svgEl("g", { class: "graph-node", transform: `translate(${node.x} ${node.y})`, tabindex: 0, role: "link" });
     g.dataset.name = node.name;
     const match =
       (!search || node.name.toLowerCase().includes(search)) && (!category || node.cat === category);
     if (!match) g.classList.add("dim");
-    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    rect.setAttribute("width", node.w);
-    rect.setAttribute("height", node.h);
-    rect.setAttribute("rx", "8");
-    rect.style.stroke = graphColor(node.cat);
-    rect.style.strokeWidth = "2";
-    g.append(rect);
-    node.lines.forEach((l, i) => {
-      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      label.setAttribute("x", node.w / 2);
-      label.setAttribute("y", 22 + i * 20);
-      label.setAttribute("text-anchor", "middle");
-      label.textContent = l;
-      g.append(label);
-    });
+    const dot = svgEl("circle", { r: node.r, fill: graphColor(node.cat) }),
+      label = svgEl("text", { y: node.r + 18, "text-anchor": "middle" });
+    label.textContent = node.name;
+    g.append(dot, label);
+    // hovering shows what this page is connected to
+    const focus = (on) => {
+      const near = new Set([node.name]);
+      for (const line of world.querySelectorAll(".graph-edge")) {
+        const hit = line.dataset.from === node.name || line.dataset.to === node.name;
+        if (hit) near.add(line.dataset.from).add(line.dataset.to);
+        line.classList.toggle("lit", on && hit);
+      }
+      world.classList.toggle("focused", on);
+      for (const other of world.querySelectorAll(".graph-node"))
+        other.classList.toggle("lit", on && near.has(other.dataset.name));
+    };
+    g.onpointerenter = g.onfocus = () => focus(true);
+    g.onpointerleave = g.onblur = () => focus(false);
+    g.onkeydown = (e) => {
+      if (e.key !== "Enter") return;
+      if (route() === node.name) open(node.name);
+      else location.hash = encodeURIComponent(node.name);
+    };
     world.append(g);
     g.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
@@ -2963,7 +3113,8 @@ function drawGraph() {
       let moved = false;
       const move = (ev) => {
         const p = graphSvgPoint(ev);
-        if (Math.abs(p.x - start.px) + Math.abs(p.y - start.py) > 2) moved = true;
+        if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 5) return;
+        moved = true;
         node.x = start.x + p.x - start.px;
         node.y = start.y + p.y - start.py;
         graphPositions[node.name] = { x: node.x, y: node.y };
@@ -2992,29 +3143,28 @@ function drawGraph() {
 function drawGraphEdgesOnly() {
   const world = $("graphWorld");
   for (const line of world.querySelectorAll(".graph-edge")) line.remove();
-  const nodesByName = Object.fromEntries(graphNodes.map((n) => [n.name, n]));
-  for (const edge of graphEdges) {
-    const a = nodesByName[edge.from],
-      b = nodesByName[edge.to];
-    if (!a || !b) continue;
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line.setAttribute("x1", a.x + a.w / 2);
-    line.setAttribute("y1", a.y + a.h / 2);
-    line.setAttribute("x2", b.x + b.w / 2);
-    line.setAttribute("y2", b.y + b.h / 2);
-    line.setAttribute("class", "graph-edge " + edge.kind);
-    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-    title.textContent = `${edge.from} — ${edge.label} → ${edge.to}`;
-    line.append(title);
-    world.prepend(line);
-  }
+  const byName = Object.fromEntries(graphNodes.map((n) => [n.name, n])),
+    lines = graphEdges.map((edge) => {
+      const a = byName[edge.from],
+        b = byName[edge.to],
+        line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      for (const [k, v] of Object.entries({ x1: a.x, y1: a.y, x2: b.x, y2: b.y })) line.setAttribute(k, v);
+      line.setAttribute("class", "graph-edge " + edge.kind);
+      line.dataset.from = edge.from;
+      line.dataset.to = edge.to;
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      title.textContent = edge.labels.join("\n");
+      line.append(title);
+      return line;
+    });
+  world.prepend(...lines);
 }
 async function loadGraphLayout() {
   try {
     const r = await api("/contents/graph-layout.json");
     graphSha = r.sha;
     const data = JSON.parse(unb64(r.content));
-    graphPositions = data.positions && typeof data.positions === "object" ? data.positions : {};
+    graphPositions = data.version === 2 && typeof data.positions === "object" ? data.positions : {};
   } catch (e) {
     if (e.status === 404) {
       graphSha = null;
@@ -3051,7 +3201,7 @@ $("graphSave").onclick = async () => {
   const button = $("graphSave");
   button.disabled = true;
   try {
-    const data = JSON.stringify({ version: 1, positions: graphPositions }, null, 2) + "\n";
+    const data = JSON.stringify({ version: 2, positions: graphPositions }, null, 2) + "\n";
     const result = await api("/contents/graph-layout.json", "PUT", {
       message: "Save connection graph layout",
       content: b64(data),
@@ -3068,15 +3218,16 @@ $("graphReset").onclick = () => {
   if (!confirm("Reset every node to its default position?")) return;
   graphPositions = {};
   drawGraph();
+  fitGraph();
   $("graphStatus").textContent = "Default layout · unsaved";
 };
 function fitGraph() {
   const n = graphNodes;
   if (!n.length) return;
-  const minX = Math.min(...n.map((p) => p.x)) - 30,
-    minY = Math.min(...n.map((p) => p.y)) - 30,
-    maxX = Math.max(...n.map((p) => p.x + p.w)) + 30,
-    maxY = Math.max(...n.map((p) => p.y + p.h)) + 30;
+  const minX = Math.min(...n.map((p) => p.x - p.w / 2)) - 30,
+    minY = Math.min(...n.map((p) => p.y)) - 40,
+    maxX = Math.max(...n.map((p) => p.x + p.w / 2)) + 30,
+    maxY = Math.max(...n.map((p) => p.y)) + 60;
   const box = $("graphWorld").ownerSVGElement.getBoundingClientRect(),
     k = Math.max(1, (maxX - minX) / box.width, (maxY - minY) / box.height);
   graphView.w = box.width * k;
@@ -3113,8 +3264,9 @@ $("graphSvg").addEventListener(
     e.preventDefault();
     const p = graphSvgPoint(e),
       factor = e.deltaY > 0 ? 1.12 : 0.89;
-    graphView.w = Math.max(350, Math.min(12000, graphView.w * factor));
-    graphView.h = graphView.w / 1.5;
+    if (graphView.w * factor < 350 || graphView.w * factor > 12000) return;
+    graphView.w *= factor;
+    graphView.h *= factor;
     graphView.x = p.x - (p.x - graphView.x) * factor;
     graphView.y = p.y - (p.y - graphView.y) * factor;
     $("graphSvg").setAttribute("viewBox", `${graphView.x} ${graphView.y} ${graphView.w} ${graphView.h}`);
@@ -3624,7 +3776,7 @@ function readCharacterEditor() {
 function renderCharacter(el, data, bodyText) {
   const d = tidyCharacter(data || {});
   const head = make("header");
-  head.append(make("h1", "", d.name || cur));
+  $("title").textContent = d.name || cur;
   head.append(
     make(
       "p",
@@ -3646,6 +3798,255 @@ function renderCharacter(el, data, bodyText) {
   layout.append(main);
   el.replaceChildren(layout);
   loadImages(el);
+}
+/* Zone sheet: the character sheet's layout, filled from the old Zone markdown template.
+   To add or change a text box, edit ZONE_SECTIONS; the editor and reading view follow. */
+const ZONE_FACTS = [
+  ["demonym", "Demonym", "What inhabitants are called"],
+  ["population", "Population", "e.g. Large"],
+  ["monolith", "Monolith"],
+  ["economic_focus", "Economic focus", "Primary industries"],
+  ["income", "Average income"],
+  ["size", "Zone size"],
+  ["environments", "Environments"],
+  ["climate", "Climate"],
+  ["arc_color", "Arc color", "A color name or hex code"],
+];
+const ZONE_SECTIONS = {
+  overview: [
+    ["introduction", "Introduction", "General identity, landscape, climate, and settlement distribution."],
+    ["landscape", "Landscape & Infrastructure", "Major geographical features, natural resources, distinctive infrastructure or architecture, environmental conditions or ongoing problems."],
+    ["settlements", "Settlements", "Settlement patterns, major cities, differences between urban, rural, and frontier communities."],
+  ],
+  history: [
+    ["origins", "Origins", "Early settlements and historical circumstances."],
+    ["development", "Development", "Important industries, organizations, or cultural changes."],
+    ["modern_era", "Modern Era", "How historical events shaped the Zone today."],
+  ],
+  people: [
+    ["identity", "Regional Identity", "Attitudes and values, traditions and influences, how inhabitants view themselves and outsiders."],
+    ["fashion", "Appearance & Fashion", "Common appearance, clothing and fashion influences, distinctive styles, materials, or accessories."],
+    ["lifestyle", "Lifestyle & Entertainment", "Hobbies, music, sports, food and drink, festivals and community traditions."],
+  ],
+  industry: [
+    ["economy", "Economy", "Industries and exports, the Monolith's role, other industries, inequality and working conditions."],
+    ["living", "Living Conditions", "Housing, services and utilities, education and employment, differences between communities."],
+  ],
+  hooks: [
+    ["hooks", "Hooks & Rumors", "Rumors, mysteries, unusual occurrences, potential conflicts, places to discover. Start a line with - for a list."],
+  ],
+};
+let zoneData = {};
+const isZone = () => !isTpl(cur) && $("cat").value === "zones";
+function zoneSheet(data, edit, bodyText) {
+  const field = ([key, label, prompt]) => {
+    const value = data[key] || "";
+    if (!edit) {
+      if (!value) return null;
+      const box = make("div", "ct-field"),
+        text = make("div");
+      text.innerHTML = md(String(value));
+      box.append(make("h3", "", label), text);
+      return box;
+    }
+    const wrap = make("label", "ct-field", label),
+      input = document.createElement("textarea");
+    input.value = value;
+    input.dataset.zoneField = key;
+    wrap.append(make("small", "", prompt), input);
+    return wrap;
+  };
+  const panel = (...parts) => {
+    const box = make("div", "ct-panel");
+    box.append(...parts.filter(Boolean));
+    if (!box.children.length) box.append(make("p", "ct-empty", "Nothing here yet."));
+    return box;
+  };
+  const fields = (id) => ZONE_SECTIONS[id].map(field);
+  /* Repeating entries (slang, districts, locations). The first column is a short line. */
+  const list = (key, title, cols, addLabel, show) => {
+    const items = data[key] || [];
+    if (!edit && !items.length) return null;
+    const box = make("div", "ct-field");
+    box.append(make("h3", "", title));
+    if (!edit) {
+      box.append(show(items));
+      return box;
+    }
+    const rows = make("div");
+    rows.dataset.zoneList = key;
+    const addRow = (item = {}) => {
+      const row = make("div", "zt-row");
+      for (const [col, label, long] of cols) {
+        const input = document.createElement(long ? "textarea" : "input");
+        input.value = item[col] || "";
+        input.placeholder = label;
+        input.setAttribute("aria-label", title + ": " + label);
+        input.dataset.col = col;
+        row.append(input);
+      }
+      const remove = make("button", "", "Remove");
+      remove.type = "button";
+      remove.onclick = () => {
+        row.remove();
+        box.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+      row.append(remove);
+      rows.append(row);
+    };
+    (items.length ? items : [{}]).forEach(addRow);
+    const add = make("button", "", addLabel);
+    add.type = "button";
+    add.onclick = () => addRow();
+    box.append(rows, add);
+    return box;
+  };
+  const rich = (tag, value) => {
+    const el = make(tag);
+    el.innerHTML = md(String(value || ""));
+    return el;
+  };
+  const slang = list("slang", "Language & Slang", [["term", "Term"], ["meaning", "Meaning"]], "+ Add term", (items) => {
+    const table = make("table"),
+      head = make("tr");
+    head.append(make("th", "", "Term"), make("th", "", "Meaning"));
+    table.append(head);
+    for (const item of items) {
+      const tr = make("tr");
+      tr.append(rich("td", item.term), rich("td", item.meaning));
+      table.append(tr);
+    }
+    return table;
+  });
+  const places = (key, title, addLabel) =>
+    list(key, title, [["name", "Name"], ["text", "Description", true]], addLabel, (items) => {
+      const all = make("div");
+      for (const item of items) all.append(make("h4", "", item.name), rich("div", item.text));
+      return all;
+    });
+
+  let art = null,
+    description = null,
+    facts = null;
+  if (edit) {
+    art = make("button", "", data.art ? "Change art" : "Choose art");
+    art.type = "button";
+    art.onclick = () => {
+      zoneData = readZoneEditor();
+      portraitPickMode = true;
+      $("picker").showModal();
+      browse();
+    };
+    description = field(["description", "Description", "A brief 1-2 sentence introduction to the Zone."]);
+    facts = make("div", "ct-grid");
+    for (const [key, label, hint] of ZONE_FACTS) {
+      const wrap = make("label", "", label),
+        input = document.createElement(key === "income" ? "select" : "input");
+      if (key === "income")
+        ["", ...DB_OPTIONS.income].forEach((v) => input.add(new Option(v || "Not set", v)));
+      else input.placeholder = hint || "";
+      input.value = data[key] || "";
+      input.dataset.zoneField = key;
+      wrap.append(input);
+      facts.append(wrap);
+    }
+  }
+
+  let notes = make("div");
+  if (!edit) notes = panel(bodyText.trim() ? rich("div", bodyText) : null);
+  const rel = (parse(original).meta.relationships || []).map((r) => {
+    const a = make("a", "ct-rel", r.target + " (" + r.type + ")");
+    a.href = safeLink(r.target);
+    return a;
+  });
+  const sheet = tabs("main", [
+    { id: "overview", label: "Overview", node: panel(art, description, facts, ...fields("overview")) },
+    { id: "history", label: "History", node: panel(...fields("history")) },
+    { id: "people", label: "People", node: panel(...fields("people"), slang) },
+    { id: "industry", label: "Industry", node: panel(...fields("industry")) },
+    {
+      id: "districts",
+      label: "Districts",
+      node: panel(
+        places("districts", "Districts", "+ Add district"),
+        places("locations", "Notable Locations", "+ Add location"),
+      ),
+    },
+    { id: "hooks", label: "Hooks", node: panel(...fields("hooks")) },
+    { id: "notes", label: "Notes", node: notes },
+    { id: "connections", label: "Connections", node: edit ? make("div") : panel(...rel) },
+  ]);
+  sheet.className = "ct";
+  return sheet;
+}
+function buildZoneEditor(data = {}) {
+  zoneData = { ...data };
+  $("characterEditor").replaceChildren(zoneSheet(zoneData, true, ""));
+}
+function readZoneEditor() {
+  const root = $("characterEditor"),
+    d = { ...zoneData };
+  root.querySelectorAll("[data-zone-field]").forEach((el) => {
+    if (el.value.trim()) d[el.dataset.zoneField] = el.value.trim();
+    else delete d[el.dataset.zoneField];
+  });
+  root.querySelectorAll("[data-zone-list]").forEach((box) => {
+    const items = [...box.children]
+      .map((row) =>
+        Object.fromEntries(
+          [...row.querySelectorAll("[data-col]")].map((el) => [el.dataset.col, el.value.trim()]),
+        ),
+      )
+      .filter((item) => Object.values(item).some(Boolean));
+    if (items.length) d[box.dataset.zoneList] = items;
+    else delete d[box.dataset.zoneList];
+  });
+  return d;
+}
+function renderZone(el, data, bodyText) {
+  if (!Object.keys(data).length && bodyText.trim()) openTab.main = "notes";
+  const head = make("header"),
+    lead = make("div", "zt-lead");
+  lead.innerHTML = md(String(data.description || ""));
+  head.append(lead);
+  const main = make("div");
+  main.append(head, zoneSheet(data, false, bodyText));
+  const box = make("aside", "zt-info");
+  if (data.art) {
+    const img = make("img");
+    img.alt = "Art of " + cur;
+    if (data.art.startsWith("https://")) img.src = data.art;
+    else img.dataset.path = "../" + data.art.replace(/^\.\.\//, "");
+    box.append(img);
+  }
+  for (const [key, label] of ZONE_FACTS) {
+    if (!data[key]) continue;
+    const row = make("div", "zt-fact"),
+      value = make("div");
+    value.innerHTML = md(String(data[key]));
+    row.append(make("strong", "", label), value);
+    box.append(row);
+  }
+  if (data.arc_color && CSS.supports("color", data.arc_color)) box.style.borderTop = "8px solid " + data.arc_color;
+  const layout = make("div", box.children.length ? "ct-layout has-art" : "ct-layout");
+  if (box.children.length) layout.append(box);
+  layout.append(main);
+  el.replaceChildren(layout);
+  loadImages(el);
+}
+/* A chosen or uploaded image goes to whichever sheet is open */
+function setSheetArt(p, target) {
+  if (target === "header") {
+    $("headerImage").value = p;
+    $("headerPos").value = 50;
+    drawHeader();
+  } else if (isZone()) buildZoneEditor({ ...readZoneEditor(), art: p });
+  else {
+    characterData.portrait = p;
+    buildCharacterEditor(characterData);
+  }
+  touched = true;
+  scheduleAutosave();
 }
 function safeLink(name) {
   return "#" + encodeURIComponent(name);
@@ -3725,6 +4126,7 @@ function renderPage() {
   const page = parse(original);
   render($("view"), page.body);
   if (page.cat === "characters") renderCharacter($("characterView"), page.meta.character_data || {}, page.body);
+  if (page.cat === "zones") renderZone($("characterView"), page.meta.zone_data || {}, page.body);
   autoLink($("view"));
   autoLink($("characterView"));
 }
@@ -3743,7 +4145,10 @@ function mode(on) {
   $("tagsProperty").value = o.meta.tags.join(", ");
   $("affiliationsProperty").value = o.meta.affiliations.join(", ");
   $("parentProperty").value = o.meta.parent || "";
-  if (on) buildCharacterEditor(characterData);
+  zoneData = o.meta.zone_data || {};
+  fillHeader(o.meta);
+  if (on && o.cat === "zones") buildZoneEditor(zoneData);
+  else if (on) buildCharacterEditor(characterData);
   else renderPage();
   renderRelationshipEditor(o.meta.relationships);
   if (on) {
@@ -3752,7 +4157,58 @@ function mode(on) {
   }
   show();
 }
+/* Page header image: optional, saved per page */
+function fillHeader(meta) {
+  $("headerImage").value = meta.header || "";
+  $("headerPos").value = meta.header_pos ?? 50;
+}
+function readHeader() {
+  const header = $("headerImage").value,
+    pos = Number($("headerPos").value);
+  return { header, header_pos: header && pos !== 50 ? pos : "" };
+}
+function drawHeader() {
+  const path = isTpl(cur) ? "" : $("headerImage").value,
+    box = $("pageHeader"),
+    img = box.querySelector("img");
+  box.hidden = !path;
+  $("headerTools").hidden = !editing || isTpl(cur);
+  $("headerChoose").textContent = path ? "Change header image" : "Add header image";
+  $("headerPosRow").hidden = $("headerRemove").hidden = !path;
+  img.style.objectPosition = "50% " + $("headerPos").value + "%";
+  if (img.dataset.shown === path) return;
+  img.dataset.shown = path;
+  img.removeAttribute("src");
+  delete img.dataset.path;
+  if (path.startsWith("https://")) img.src = path;
+  else if (path) {
+    img.dataset.path = "../" + path.replace(/^\.\.\//, "");
+    loadImages(box);
+  }
+}
+$("headerChoose").onclick = () => {
+  portraitPickMode = "header";
+  chosen = null;
+  $("file").multiple = false;
+  $("picker").showModal();
+  browse();
+};
+$("headerRemove").onclick = () => {
+  $("headerImage").value = "";
+  $("headerPos").value = 50;
+  drawHeader();
+  touched = true;
+  scheduleAutosave();
+};
+$("headerPos").oninput = () => {
+  drawHeader();
+  touched = true;
+  scheduleAutosave();
+};
 function show() {
+  // a character's full name replaces the page name only while reading
+  if (editing && !isTpl(cur)) $("title").textContent = cur;
+  drawHeader();
   $("bar").hidden = !editing;
   $("save").hidden = true;
   $("cancel").hidden = true;
@@ -3765,15 +4221,17 @@ function show() {
   renderPageProperties(original);
   drawSubpages();
   $("pageDetails").open = false;
-  $("relationshipDetails").open = isCharacter();
+  $("relationshipDetails").open = isCharacter() || isZone();
   $("relationshipEditor").hidden = !editing || isTpl(cur);
   $("properties").hidden = !editing || isTpl(cur);
   $("rich").hidden = !editing;
   const ch = isCharacter();
+  const sheeted = ch || isZone();
   $("page").classList.toggle("is-char", ch);
-  $("characterEditor").hidden = !editing || !ch;
-  $("characterView").hidden = editing || !ch;
-  $("view").hidden = editing || ch;
+  $("page").classList.toggle("is-zone", isZone());
+  $("characterEditor").hidden = !editing || !sheeted;
+  $("characterView").hidden = editing || !sheeted;
+  $("view").hidden = editing || sheeted;
   $("catrow").hidden = false;
   $("rename").hidden = editing || !sha || isTpl(cur);
   $("sug").hidden = true;
@@ -3794,6 +4252,9 @@ const META_KEYS = [
   "affiliations",
   "relationships",
   "character_data",
+  "zone_data",
+  "header",
+  "header_pos",
   "parent",
 ];
 function readMetaValue(v) {
@@ -3870,6 +4331,9 @@ function compose(meta, body) {
       affiliations: meta.affiliations,
       relationships: meta.relationships,
       character_data: meta.character_data,
+      zone_data: meta.zone_data && Object.keys(meta.zone_data).length ? meta.zone_data : undefined,
+      header: meta.header,
+      header_pos: meta.header_pos,
       parent: meta.parent,
     };
   const lines = [];
@@ -4005,6 +4469,7 @@ function currentMeta() {
       .filter(Boolean),
     relationships: readRelationshipEditor(),
     parent: $("parentProperty").value.trim(),
+    ...readHeader(),
   };
 }
 const value = () => {
@@ -4013,6 +4478,7 @@ const value = () => {
     m = currentMeta(),
     old = o.meta;
   m.character_data = isCharacter() ? readCharacterEditor() : old.character_data || {};
+  m.zone_data = isZone() ? readZoneEditor() : old.zone_data;
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   return b === o.body &&
     m.category === o.cat &&
@@ -4023,7 +4489,10 @@ const value = () => {
     same(m.affiliations, old.affiliations) &&
     same(m.relationships, old.relationships) &&
     same(m.character_data, old.character_data || {}) &&
-    m.parent === (old.parent || "")
+    same(m.zone_data || {}, old.zone_data || {}) &&
+    m.parent === (old.parent || "") &&
+    m.header === (old.header || "") &&
+    m.header_pos === (old.header_pos ?? "")
     ? original
     : compose(m, b);
 };
@@ -4042,7 +4511,7 @@ const isTpl = (n) => !!n && n.startsWith("~template/");
 const file = (n) => (isTpl(n) ? path("templates", n.slice(10)) : path("pages", n));
 let lastTpl = "";
 async function getTpl(cat) {
-  if (cat === "characters") return "";
+  if (cat === "characters" || cat === "zones") return ""; // these have their own sheet
   try {
     return await (await raw(path("templates", cat))).text();
   } catch (e) {
@@ -4064,6 +4533,7 @@ $("cat").onchange = async () => {
   $("rich").setAttribute("data-placeholder", "Start writing…");
   touched = true;
   if (cat === "characters") buildCharacterEditor(characterData);
+  if (cat === "zones") buildZoneEditor(zoneData);
   show();
   scheduleAutosave();
   lastTpl = body();
@@ -4138,6 +4608,11 @@ async function open(name) {
     renderRelationshipEditor(recovered.meta.relationships);
     characterData = recovered.meta.character_data || {};
     if (isCharacter()) buildCharacterEditor(characterData);
+    zoneData = recovered.meta.zone_data || {};
+    if (isZone()) buildZoneEditor(zoneData);
+    show();
+    fillHeader(recovered.meta);
+    drawHeader();
     render($("rich"), recovered.body);
     touched = true;
     setSaveState("Recovered draft");
@@ -4163,7 +4638,7 @@ function insert(html, mdText) {
   scheduleAutosave();
   loadImages(el);
 }
-async function upload(file, dir = "images", asPortrait = false) {
+async function upload(file, dir = "images", asPortrait = false, collect = null) {
   if (!file || !file.type.startsWith("image/")) return;
   say("Uploading image…");
   try {
@@ -4196,9 +4671,12 @@ async function upload(file, dir = "images", asPortrait = false) {
       p = dir + "/" + name;
     await api("/contents/" + enc(p), "PUT", { message: "Add image " + name, content: data });
     blobs[p] = URL.createObjectURL(blob);
-    if (asPortrait) {
-      characterData.portrait = p;
-      buildCharacterEditor(characterData);
+    if (collect) {
+      collect.add(p);
+      say("Image added.");
+    } else if (asPortrait) {
+      setSheetArt(p, asPortrait);
+      if ($("picker").open) $("picker").close();
       say("Portrait selected. Save the page to keep it.");
     } else {
       const src = "../" + enc(p);
@@ -4244,7 +4722,17 @@ function tile(label, paths, folder) {
   lazy.observe(b);
   return b;
 }
+let chosen = null, // a Set while choosing images for a gallery
+  galleryTarget = null;
 function pick(p, b) {
+  if (chosen) {
+    if (p) {
+      chosen.has(p) ? chosen.delete(p) : chosen.add(p);
+      b?.classList.toggle("sel", chosen.has(p));
+    }
+    $("ok").disabled = !chosen.size;
+    return;
+  }
   picked = p;
   $("ok").disabled = !p;
   $("grid")
@@ -4290,8 +4778,10 @@ function draw() {
         .replace(/\.[^.]*$/, ""),
       [p],
     );
+    if (chosen?.has(p)) b.classList.add("sel");
     b.onclick = () => pick(p, b);
     b.ondblclick = () => {
+      if (chosen) return;
       pick(p, b);
       $("ok").click();
     };
@@ -4315,16 +4805,21 @@ async function browse() {
 }
 $("isearch").oninput = draw;
 $("ok").onclick = () => {
+  if (chosen) {
+    const paths = [...chosen];
+    chosen = null;
+    $("picker").close();
+    if (paths.length) addToGallery(paths);
+    return;
+  }
   if (!picked) return;
   const selected = picked;
   $("picker").close();
   if (portraitPickMode) {
+    const target = portraitPickMode;
     portraitPickMode = false;
-    characterData.portrait = selected;
-    buildCharacterEditor(characterData);
-    touched = true;
-    scheduleAutosave();
-    say("Portrait selected.");
+    setSheetArt(selected, target);
+    say("Image selected.");
     return;
   }
   const alt = selected
@@ -4425,7 +4920,18 @@ rich.addEventListener("keydown", (e) => {
     scheduleAutosave();
   } else if (e.key.length === 1) selectImage(null);
 });
+function openGalleryPicker(target) {
+  galleryTarget = target;
+  chosen = new Set();
+  portraitPickMode = false;
+  $("file").multiple = true;
+  $("ok").disabled = true;
+  $("picker").showModal();
+  browse();
+}
 $("img").onclick = () => {
+  chosen = null;
+  $("file").multiple = false;
   $("picker").showModal();
   browse();
 };
@@ -4435,13 +4941,21 @@ $("up").onclick = () => {
 };
 $("close").onclick = () => {
   portraitPickMode = false;
+  chosen = null;
   $("picker").close();
 };
+// closing with Esc must not leave "choose art" mode on for the next image
+$("picker").addEventListener("close", () => (portraitPickMode = false));
 $("add").onclick = () => $("file").click();
-$("file").onchange = () => {
-  const f = $("file").files[0];
-  if (f) upload(f, "images", portraitPickMode);
+$("file").onchange = async () => {
+  const list = [...$("file").files];
   $("file").value = "";
+  if (chosen) {
+    $("pmsg").textContent = "Uploading…";
+    const set = chosen;
+    for (const f of list) await upload(f, "images", false, set);
+    if (chosen === set) $("ok").onclick();
+  } else if (list[0]) upload(list[0], "images", portraitPickMode);
 };
 $("folder").onclick = () => {
   const n = (prompt("Folder name") || "").trim().replace(/[\/\\.]+/g, "-");
@@ -4496,7 +5010,7 @@ $("rich").oninput = () => {
 };
 $("page").addEventListener("input", (e) => {
   if (!editing) return;
-  if (e.target.closest("#rich,#characterEditor,#pageDetails,#relationshipDetails")) {
+  if (e.target.closest("#rich,#characterEditor,#pageDetails,#relationshipDetails,#headerTools")) {
     touched = true;
     scheduleAutosave();
   }
@@ -5077,7 +5591,7 @@ function linksOf(n) {
   (function collect(v) {
     if (typeof v === "string") texts.push(v);
     else if (v && typeof v === "object") Object.values(v).forEach(collect);
-  })(parsed.meta.character_data);
+  })([parsed.meta.character_data, parsed.meta.zone_data]);
   const wiki = /(?<!\\)\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g;
   for (const t of texts) {
     for (const m of t.matchAll(wiki)) found.add(m[1].trim());
@@ -5232,6 +5746,168 @@ function sugKey(e) {
 $("rich").addEventListener("keydown", sugKey);
 $("rich").addEventListener("input", suggest);
 $("rich").addEventListener("blur", () => ($("sug").hidden = true));
+
+/* Editor blocks: tables, galleries, code */
+function edited_() {
+  touched = true;
+  scheduleAutosave();
+}
+function caretIn(node, end = false) {
+  const range_ = document.createRange(),
+    sel = getSelection();
+  range_.selectNodeContents(node);
+  range_.collapse(!end);
+  $("rich").focus();
+  sel.removeAllRanges();
+  sel.addRange(range_);
+}
+// put a block after the line the cursor is on, with a normal line after it
+function insertBlock(node) {
+  const box = $("rich");
+  let at = range && box.contains(range.commonAncestorContainer) ? range.startContainer : null;
+  while (at && at !== box && at.parentNode !== box) at = at.parentNode;
+  if (!at || at === box) box.append(node);
+  else if (at.tagName === "P" && !at.textContent.trim() && !at.querySelector("img")) at.replaceWith(node);
+  else at.after(node);
+  if (node.nextElementSibling?.tagName !== "P") node.insertAdjacentHTML("afterend", "<p><br></p>");
+  edited_();
+}
+const fromHtml = (html) => {
+  const t = document.createElement("template");
+  t.innerHTML = html;
+  return t.content.firstElementChild;
+};
+function addToGallery(paths) {
+  const fresh = fromHtml(galleryHtml(paths.map((p) => `![${p.split("/").pop().replace(/\.[^.]*$/, "").replace(/[\[\]]/g, "")}](../${enc(p)})`)));
+  if (galleryTarget?.isConnected) {
+    galleryTarget.querySelector(".g-grid").append(...fresh.querySelector(".g-grid").children);
+    edited_();
+  } else insertBlock(fresh);
+  galleryTarget = null;
+  loadImages($("rich"));
+}
+$("galleryButton").onclick = () => openGalleryPicker(null);
+$("rich").addEventListener("click", (e) => {
+  const fig = e.target.closest(".wiki-gallery");
+  if (!fig) return;
+  if (e.target.classList.contains("g-add")) return openGalleryPicker(fig);
+  if (e.target.classList.contains("g-remove")) e.target.closest(".g-item").remove();
+  else if (!e.target.classList.contains("g-delete")) return;
+  if (e.target.classList.contains("g-delete") || !fig.querySelector("img")) fig.remove();
+  edited_();
+});
+const newRow = (n, tag = "td") => fromHtml(`<table><tbody><tr>${`<${tag}><br></${tag}>`.repeat(n)}</tr></tbody></table>`).rows[0];
+$("tableButton").onclick = () => {
+  const table = fromHtml("<table><thead></thead><tbody></tbody></table>");
+  table.tHead.append(newRow(3, "th"));
+  table.tBodies[0].append(newRow(3), newRow(3));
+  insertBlock(table);
+  caretIn(table.rows[0].cells[0]);
+};
+function currentCell() {
+  let n = getSelection().anchorNode;
+  if (n && n.nodeType !== 1) n = n.parentElement;
+  const cell = n?.closest("td,th");
+  return cell && $("rich").contains(cell) ? cell : null;
+}
+document.addEventListener("selectionchange", () => ($("tableTools").hidden = !currentCell()));
+$("tableTools").onclick = (e) => {
+  const action = e.target.dataset.t,
+    cell = currentCell();
+  if (!action || !cell) return;
+  const row = cell.parentElement,
+    table = cell.closest("table"),
+    col = cell.cellIndex;
+  if (action === "row") {
+    const fresh = newRow(row.cells.length);
+    if (row.parentElement.tagName === "THEAD") (table.tBodies[0] || table.createTBody()).prepend(fresh);
+    else row.after(fresh);
+    caretIn(fresh.cells[col]);
+  } else if (action === "col") {
+    for (const tr of table.rows) {
+      const fresh = document.createElement(tr.cells[0].tagName);
+      fresh.innerHTML = "<br>";
+      tr.cells[Math.min(col, tr.cells.length - 1)].after(fresh);
+    }
+    caretIn(row.cells[col + 1]);
+  } else if (action === "delrow") {
+    if (row.parentElement.tagName === "THEAD") return say("The top row is the heading row. Delete the table instead.");
+    row.remove();
+    caretIn(table.rows[0].cells[col]);
+  } else if (action === "delcol") {
+    if (row.cells.length <= 2) return say("A table needs at least two columns.");
+    for (const tr of table.rows) tr.cells[col]?.remove();
+    caretIn(row.cells[Math.max(0, col - 1)]);
+  } else table.remove();
+  edited_();
+};
+$("rich").addEventListener("keydown", (e) => {
+  if (!$("sug").hidden || (e.key !== "Tab" && e.key !== "Enter")) return;
+  const cell = currentCell();
+  if (cell) {
+    e.preventDefault();
+    const table = cell.closest("table"),
+      cells = [...table.querySelectorAll("th,td")];
+    let next;
+    if (e.key === "Tab") {
+      next = cells[cells.indexOf(cell) + (e.shiftKey ? -1 : 1)];
+      if (!next && !e.shiftKey) {
+        const fresh = newRow(cell.parentElement.cells.length);
+        (table.tBodies[0] || table.createTBody()).append(fresh);
+        next = fresh.cells[0];
+        edited_();
+      }
+    } else next = table.rows[cell.parentElement.rowIndex + 1]?.cells[cell.cellIndex];
+    if (next) caretIn(next, true);
+    return;
+  }
+  // Enter inside a code block adds a line instead of splitting the block
+  const sel = getSelection(),
+    pre = sel.anchorNode?.parentElement?.closest("pre") || sel.anchorNode?.closest?.("pre");
+  if (e.key === "Enter" && pre && sel.rangeCount) {
+    e.preventDefault();
+    const at = sel.getRangeAt(0),
+      line = document.createTextNode("\n");
+    at.deleteContents();
+    at.insertNode(line);
+    // browsers hide a final newline, so keep a spare one when typing at the end
+    const rest = document.createRange();
+    rest.selectNodeContents(pre);
+    rest.setStartAfter(line);
+    if (!rest.toString()) line.after(document.createTextNode("\n"));
+    at.setStartAfter(line);
+    at.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(at);
+    edited_();
+  }
+});
+$("codeBlock").onclick = () => {
+  const pre = fromHtml("<pre><code></code></pre>");
+  pre.firstChild.textContent = String(getSelection()) || "code";
+  insertBlock(pre);
+  getSelection().selectAllChildren(pre.firstChild);
+};
+$("codeInline").onclick = () => {
+  const text = String(getSelection());
+  if (!text) return say("Select some text first.");
+  document.execCommand("insertHTML", false, "<code>" + esc(text) + "</code>&nbsp;");
+  edited_();
+};
+$("extLink").onclick = () => {
+  const text = String(getSelection()),
+    saved = getSelection().rangeCount && getSelection().getRangeAt(0).cloneRange();
+  const url = (prompt("Web address (https://…)") || "").trim();
+  if (!url) return;
+  if (!/^https?:\/\/[^\s)]+$/.test(url)) return say("Web links need to start with https://");
+  $("rich").focus();
+  if (saved) {
+    getSelection().removeAllRanges();
+    getSelection().addRange(saved);
+  }
+  document.execCommand("insertHTML", false, `<a href="${esc(url)}">${esc(text || url)}</a>&nbsp;`);
+  edited_();
+};
 
 // Rename: one commit that moves the page and updates every link to it
 $("rename").onclick = async () => {
