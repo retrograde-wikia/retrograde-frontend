@@ -1841,14 +1841,49 @@ h3,
   border-radius: 8px;
   margin: 0 0 20px;
 }
-.ct-stat {
-  display: grid;
-  grid-template-columns: 8em 1fr 3em;
-  gap: 8px;
-  align-items: center;
+.ct-stats {
+  max-width: 420px;
+  margin: 0 0 28px;
 }
-.ct-stat meter {
-  width: 100%;
+.ct-stats h3 {
+  margin: 0 0 8px;
+}
+.ct-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 20px;
+}
+.ct-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.ct-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--c) var(--p), color-mix(in srgb, var(--fg) 12%, transparent) 0);
+}
+.ct-ring strong {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  font-size: 22px;
+}
+.ct-mod {
+  display: block;
+  color: var(--muted);
+  font-weight: 600;
+}
+.ct-total {
+  color: var(--muted);
 }
 .ct-rel {
   display: block;
@@ -1954,8 +1989,7 @@ body.locked main{max-width:520px;margin:0 auto;padding-top:12vh}
 #rich .wiki-gallery .g-remove{position:absolute;top:0;right:0;margin:6px 0 0}
 
 /* zone sheet: shares the .ct styles above; these are the extras */
-#page.is-zone:not([data-tab="notes"]) :is(#rich, #bar),
-#page.is-zone:not([data-tab="connections"]) #relationshipDetails {
+#page.is-zone :is(#rich, #bar, #relationshipDetails, #subpages) {
   display: none;
 }
 .zt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:0 0 12px}
@@ -1991,6 +2025,15 @@ main:has(#characterView:not([hidden]),#characterEditor:not([hidden])) > #pageHea
 .title-row #title{flex:1 1 10em;min-width:0;margin:0;overflow-wrap:anywhere}
 .title-row .page-actions{margin-left:auto}
 #editedAt{margin:-6px 0 18px}
+
+.zt-settlements a{display:inline-block;margin:0 8px 8px 0;padding:5px 12px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg)}
+.zt-chip{display:inline-block;padding:1px 10px;border-radius:6px;background:color-mix(in srgb,var(--chip) 32%,var(--bg))}
+.zt-tiny{--chip:#3b82f6}
+.zt-small{--chip:#22a06b}
+.zt-medium{--chip:#d99a1b}
+.zt-large{--chip:#d9662b}
+.zt-huge{--chip:#dc4444}
+.zt-fact .zt-chip{display:block;width:fit-content;margin-top:2px}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div></div>
@@ -3398,6 +3441,7 @@ const CHAR_SCHEMA = [
       ["species", "Species"],
       ["ethnicity", "Ethnicity"],
       ["birthplace", "Birthplace"],
+      ["nationality", "Nationality"],
       ["residence", "Residence"],
       ["birthday", "Birthday"],
       ["occupation", "Occupation"],
@@ -3434,6 +3478,7 @@ const CHAR_SCHEMA = [
       ["habits", "Habits / Mannerisms"],
       ["signature", "Signature / Module"],
       ["other_details", "Other Details"],
+      ["abilities", "Abilities"],
     ],
   },
   {
@@ -3456,6 +3501,7 @@ const CHAR_SCHEMA = [
   },
 ];
 const CHAR_PROMPTS = {
+  abilities: "Powers or special skills, how they're used, and their limits.",
   core_drive: "What does this character fundamentally crave or feel compelled to pursue?",
   lie: "What do they tell themselves to justify their behavior or protect themselves from an uncomfortable truth?",
   core_belief: "What do they believe about themselves, other people, or the world?",
@@ -3511,6 +3557,289 @@ const DB_OPTIONS = {
   ],
   enneagram: ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"],
 };
+/* Zone sheet: the character sheet's layout, filled from the old Zone markdown template.
+   To add or change a text box, edit ZONE_SECTIONS; the editor and reading view follow. */
+const ZONE_FACTS = [
+  ["demonym", "Demonym", "What inhabitants are called"],
+  ["population", "Population"],
+  ["monolith", "Monolith"],
+  ["economic_focus", "Economic focus", "Primary industries"],
+  ["income", "Average income"],
+  ["size", "Zone size"],
+  ["environments", "Environments"],
+  ["climate", "Climate"],
+];
+/* Facts listed here are dropdowns. ZONE_SCALE values also get a colored label. */
+const ZONE_SCALE = ["Tiny", "Small", "Medium", "Large", "Huge"];
+const ZONE_OPTIONS = { population: ZONE_SCALE, size: ZONE_SCALE, income: DB_OPTIONS.income };
+const ZONE_SECTIONS = {
+  overview: [
+    ["introduction", "Introduction", "General identity, landscape, climate, and settlement distribution."],
+    ["landscape", "Landscape & Infrastructure", "Major geographical features, natural resources, distinctive infrastructure or architecture, environmental conditions or ongoing problems."],
+  ],
+  history: [
+    ["origins", "Origins", "Early settlements and historical circumstances."],
+    ["development", "Development", "Important industries, organizations, or cultural changes."],
+    ["modern_era", "Modern Era", "How historical events shaped the Zone today."],
+  ],
+  people: [
+    ["identity", "Regional Identity", "Attitudes and values, traditions and influences, how inhabitants view themselves and outsiders."],
+    ["fashion", "Appearance & Fashion", "Common appearance, clothing and fashion influences, distinctive styles, materials, or accessories."],
+    ["lifestyle", "Lifestyle & Entertainment", "Hobbies, music, sports, food and drink, festivals and community traditions."],
+  ],
+  industry: [
+    ["economy", "Economy", "Industries and exports, the Monolith's role, other industries, inequality and working conditions."],
+    ["living", "Living Conditions", "Housing, services and utilities, education and employment, differences between communities."],
+  ],
+  hooks: [
+    ["hooks", "Hooks & Rumors", "Rumors, mysteries, unusual occurrences, potential conflicts, places to discover. Start a line with - for a list."],
+  ],
+};
+let zoneData = {};
+const isZone = () => !isTpl(cur) && $("cat").value === "zones";
+/* Settlements are the Zone page's subpages */
+function fillSettlements(box) {
+  const children = pages
+    .filter((n) => n !== cur && String(parse(cache[n]?.text || "").meta.parent || "") === cur)
+    .sort((a, b) => a.localeCompare(b));
+  const links = children.map((name) => {
+    const a = make("a", "", name);
+    a.href = safeLink(name);
+    return a;
+  });
+  box.replaceChildren(...(links.length ? links : [make("p", "ct-empty", "No settlement pages yet.")]));
+}
+function settlementsBlock() {
+  const box = make("div", "ct-field"),
+    links = make("div", "zt-settlements"),
+    add = make("button", "", "+ Add settlement");
+  add.type = "button";
+  add.onclick = () => $("addSubpage").click();
+  fillSettlements(links);
+  box.append(make("h3", "", "Settlements"), links, add);
+  return box;
+}
+function zoneSheet(data, edit) {
+  const field = ([key, label, prompt]) => {
+    const value = data[key] || "";
+    if (!edit) {
+      if (!value) return null;
+      const box = make("div", "ct-field"),
+        text = make("div");
+      text.innerHTML = md(String(value));
+      box.append(make("h3", "", label), text);
+      return box;
+    }
+    const wrap = make("label", "ct-field", label),
+      input = document.createElement("textarea");
+    input.value = value;
+    input.dataset.zoneField = key;
+    wrap.append(make("small", "", prompt), input);
+    return wrap;
+  };
+  const panel = (...parts) => {
+    const box = make("div", "ct-panel");
+    box.append(...parts.filter(Boolean));
+    if (!box.children.length) box.append(make("p", "ct-empty", "Nothing here yet."));
+    return box;
+  };
+  const fields = (id) => ZONE_SECTIONS[id].map(field);
+  /* Repeating entries (slang, districts, locations). The first column is a short line. */
+  const list = (key, title, cols, addLabel, show) => {
+    const items = data[key] || [];
+    if (!edit && !items.length) return null;
+    const box = make("div", "ct-field");
+    box.append(make("h3", "", title));
+    if (!edit) {
+      box.append(show(items));
+      return box;
+    }
+    const rows = make("div");
+    rows.dataset.zoneList = key;
+    const addRow = (item = {}) => {
+      const row = make("div", "zt-row");
+      for (const [col, label, long] of cols) {
+        const input = document.createElement(long ? "textarea" : "input");
+        input.value = item[col] || "";
+        input.placeholder = label;
+        input.setAttribute("aria-label", title + ": " + label);
+        input.dataset.col = col;
+        row.append(input);
+      }
+      const remove = make("button", "", "Remove");
+      remove.type = "button";
+      remove.onclick = () => {
+        row.remove();
+        box.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+      row.append(remove);
+      rows.append(row);
+    };
+    (items.length ? items : [{}]).forEach(addRow);
+    const add = make("button", "", addLabel);
+    add.type = "button";
+    add.onclick = () => addRow();
+    box.append(rows, add);
+    return box;
+  };
+  const rich = (tag, value) => {
+    const el = make(tag);
+    el.innerHTML = md(String(value || ""));
+    return el;
+  };
+  const slang = list("slang", "Language & Slang", [["term", "Term"], ["meaning", "Meaning"]], "+ Add term", (items) => {
+    const table = make("table"),
+      head = make("tr");
+    head.append(make("th", "", "Term"), make("th", "", "Meaning"));
+    table.append(head);
+    for (const item of items) {
+      const tr = make("tr");
+      tr.append(rich("td", item.term), rich("td", item.meaning));
+      table.append(tr);
+    }
+    return table;
+  });
+  const places = (key, title, addLabel) =>
+    list(key, title, [["name", "Name"], ["text", "Description", true]], addLabel, (items) => {
+      const all = make("div");
+      for (const item of items) all.append(make("h4", "", item.name), rich("div", item.text));
+      return all;
+    });
+
+  /* Zone-specific headings, such as Vehicle Culture */
+  const extra = list("extra", "Other sections", [["name", "Section name"], ["text", "Text", true]], "+ Add section", (items) => {
+    const all = make("div");
+    for (const item of items) all.append(make("h3", "", item.name), rich("div", item.text));
+    return all;
+  });
+  if (!edit && extra) extra.firstChild.remove();
+
+  let art = null,
+    description = null,
+    facts = null;
+  if (edit) {
+    art = make("button", "", data.art ? "Change art" : "Choose art");
+    art.type = "button";
+    art.onclick = () => {
+      zoneData = readZoneEditor();
+      portraitPickMode = true;
+      $("picker").showModal();
+      browse();
+    };
+    description = field(["description", "Description", "A brief 1-2 sentence introduction to the Zone."]);
+    facts = make("div", "ct-grid");
+    for (const [key, label, hint] of ZONE_FACTS) {
+      const wrap = make("label", "", label),
+        options = ZONE_OPTIONS[key],
+        input = document.createElement(options ? "select" : "input");
+      if (options) {
+        // keep an older typed value selectable, so saving never erases it
+        const extra = data[key] && !options.includes(data[key]) ? [data[key]] : [];
+        ["", ...options, ...extra].forEach((v) => input.add(new Option(v || "Not set", v)));
+      } else input.placeholder = hint || "";
+      input.value = data[key] || "";
+      input.dataset.zoneField = key;
+      wrap.append(input);
+      facts.append(wrap);
+    }
+  }
+
+  const sheet = tabs("main", [
+    { id: "overview", label: "Overview", node: panel(art, description, facts, ...fields("overview"), settlementsBlock()) },
+    { id: "history", label: "History", node: panel(...fields("history")) },
+    {
+      id: "people",
+      label: "People",
+      node: panel(
+        ...fields("people"),
+        extra,
+        slang,
+        field(["slang_notes", "Slang notes", "Anything about language that doesn't fit the table."]),
+      ),
+    },
+    { id: "industry", label: "Industry", node: panel(...fields("industry")) },
+    {
+      id: "districts",
+      label: "Districts",
+      node: panel(
+        places("districts", "Districts", "+ Add district"),
+        places("locations", "Notable Locations", "+ Add location"),
+      ),
+    },
+    { id: "hooks", label: "Hooks", node: panel(...fields("hooks")) },
+  ]);
+  sheet.className = "ct";
+  return sheet;
+}
+function buildZoneEditor(data = {}) {
+  zoneData = { ...data };
+  $("characterEditor").replaceChildren(zoneSheet(zoneData, true));
+}
+function readZoneEditor() {
+  const root = $("characterEditor"),
+    d = { ...zoneData };
+  root.querySelectorAll("[data-zone-field]").forEach((el) => {
+    if (el.value.trim()) d[el.dataset.zoneField] = el.value.trim();
+    else delete d[el.dataset.zoneField];
+  });
+  root.querySelectorAll("[data-zone-list]").forEach((box) => {
+    const items = [...box.children]
+      .map((row) =>
+        Object.fromEntries(
+          [...row.querySelectorAll("[data-col]")].map((el) => [el.dataset.col, el.value.trim()]),
+        ),
+      )
+      .filter((item) => Object.values(item).some(Boolean));
+    if (items.length) d[box.dataset.zoneList] = items;
+    else delete d[box.dataset.zoneList];
+  });
+  return d;
+}
+function renderZone(el, data) {
+  const head = make("header"),
+    lead = make("div", "zt-lead");
+  lead.innerHTML = md(String(data.description || ""));
+  head.append(lead);
+  const main = make("div");
+  main.append(head, zoneSheet(data, false));
+  const box = make("aside", "zt-info");
+  if (data.art) {
+    const img = make("img");
+    img.alt = "Art of " + cur;
+    if (data.art.startsWith("https://")) img.src = data.art;
+    else img.dataset.path = "../" + data.art.replace(/^\.\.\//, "");
+    box.append(img);
+  }
+  for (const [key, label] of ZONE_FACTS) {
+    if (!data[key]) continue;
+    const row = make("div", "zt-fact"),
+      value = make("div");
+    value.innerHTML = md(String(data[key]));
+    if (ZONE_SCALE.includes(data[key]) && (key === "population" || key === "size"))
+      value.className = "zt-chip zt-" + data[key].toLowerCase();
+    row.append(make("strong", "", label), value);
+    box.append(row);
+  }
+  const layout = make("div", box.children.length ? "ct-layout has-art" : "ct-layout");
+  if (box.children.length) layout.append(box);
+  layout.append(main);
+  el.replaceChildren(layout);
+  loadImages(el);
+}
+/* A chosen or uploaded image goes to whichever sheet is open */
+function setSheetArt(p, target) {
+  if (target === "header") {
+    $("headerImage").value = p;
+    $("headerPos").value = 50;
+    drawHeader();
+  } else if (isZone()) buildZoneEditor({ ...readZoneEditor(), art: p });
+  else {
+    characterData.portrait = p;
+    buildCharacterEditor(characterData);
+  }
+  touched = true;
+  scheduleAutosave();
+}
 const STATS = [
   "strength",
   "endurance",
@@ -3523,6 +3852,42 @@ const STATS = [
   "innovation",
 ];
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
+/* Stats: every one starts at 5, and the modifier is the distance from 5 (6 is +1, 3 is -2).
+   A blank stat counts as 5, so only changed ones are saved. */
+const STAT_BASE = 5,
+  STAT_POINTS = STAT_BASE * STATS.length;
+const STAT_GROUPS = [
+  ["Body", ["strength", "endurance", "agility"]],
+  ["Mind", ["knowledge", "logic", "perception"]],
+  ["Heart", ["empathy", "charisma", "innovation"]],
+];
+const STAT_COLOR = {
+  strength: "#e06459",
+  endurance: "#8b867f",
+  agility: "var(--fg)",
+  knowledge: "#2383e2",
+  logic: "#d9823b",
+  perception: "#3f9e6e",
+  empathy: "#dd6596",
+  charisma: "#d6a445",
+  innovation: "#b674d8",
+};
+const statValue = (v) => (v === undefined || v === "" ? STAT_BASE : Number(v));
+const statMod = (v) => {
+  const m = statValue(v) - STAT_BASE;
+  return m < 0 ? "\u2212" + -m : "+" + m;
+};
+const statTotal = (values) => values.reduce((sum, v) => sum + statValue(v), 0) + " of " + STAT_POINTS + " points used";
+function statRing(key, stored) {
+  const value = statValue(stored),
+    box = make("div", "ct-stat"),
+    ring = make("div", "ct-ring");
+  ring.style.setProperty("--c", STAT_COLOR[key]);
+  ring.style.setProperty("--p", Math.max(0, Math.min(10, value)) * 10 + "%");
+  ring.append(make("strong", "", String(value)));
+  box.append(ring, make("span", "", cap(key)), make("span", "ct-mod", statMod(stored)));
+  return box;
+}
 const labelOf = (k) => CHAR_SCHEMA.flatMap((g) => g.fields).find((f) => f[0] === k)[1];
 const make = (tag, cls, text) =>
   Object.assign(document.createElement(tag), { className: cls || "", textContent: text || "" });
@@ -3612,6 +3977,7 @@ function characterSheet(data, edit, bodyText) {
     "species",
     "ethnicity",
     "birthplace",
+    "nationality",
     "residence",
     "birthday",
     "occupation",
@@ -3661,7 +4027,13 @@ function characterSheet(data, edit, bodyText) {
         ],
       ],
       ["arc", "Arc", ["starting_point", "development", "reinforcement", "outcome", "challenges"]],
-    ].map(([id, label, keys]) => ({ id, label, node: panel(...longs(keys)) })),
+    ]
+      .map(([id, label, keys]) => ({ id, label, node: panel(...longs(keys)) }))
+      .concat({
+        id: "traits",
+        label: "Strengths & Weaknesses",
+        node: panel(field("enneagram", true, true), ...longs(["strengths", "weaknesses"])),
+      }),
     "ct-sub",
   );
 
@@ -3718,15 +4090,35 @@ function characterSheet(data, edit, bodyText) {
     }));
   drawStory();
 
-  const stats = STATS.map((k) => {
-    if (edit) return field("stat_" + k, true, true);
-    const v = db["stat_" + k];
-    if (v === undefined || v === "") return null;
-    const row = make("div", "ct-stat");
-    const meter = Object.assign(make("meter"), { max: 10, value: v });
-    row.append(make("span", "", cap(k)), meter, make("strong", "", v + "/10"));
-    return row;
-  });
+  const statBlock = () => {
+    const box = make("div", "ct-stats"),
+      total = make("p", "ct-total", statTotal(STATS.map((k) => db["stat_" + k]))),
+      inputs = [];
+    for (const [group, keys] of STAT_GROUPS) {
+      const row = make("div", "ct-stat-row");
+      for (const k of keys) {
+        if (!edit) {
+          row.append(statRing(k, db["stat_" + k]));
+          continue;
+        }
+        const wrap = field("stat_" + k, true, true),
+          input = wrap.querySelector("input"),
+          mod = make("span", "ct-mod", statMod(input.value));
+        input.placeholder = String(STAT_BASE);
+        input.style.borderColor = STAT_COLOR[k];
+        input.addEventListener("input", () => {
+          mod.textContent = statMod(input.value);
+          total.textContent = statTotal(inputs.map((i) => i.value));
+        });
+        inputs.push(input);
+        wrap.append(mod);
+        row.append(wrap);
+      }
+      box.append(make("h3", "", group), row);
+    }
+    box.append(total);
+    return box;
+  };
   const rel = (parse(original).meta.relationships || []).map((r) => {
     const a = make("a", "ct-rel", r.target + " (" + r.type + ")");
     a.href = safeLink(r.target);
@@ -3739,8 +4131,9 @@ function characterSheet(data, edit, bodyText) {
     {
       id: "stats",
       label: "Stats",
-      node: panel(grid(stats), field("enneagram", true, true), ...longs(["strengths", "weaknesses"])),
+      node: panel(statBlock()),
     },
+    { id: "abilities", label: "Abilities", node: panel(...longs(["abilities"])) },
     { id: "connections", label: "Connections", node: edit ? make("div") : panel(...rel) },
   ]);
   sheet.className = "ct";
@@ -3798,255 +4191,6 @@ function renderCharacter(el, data, bodyText) {
   layout.append(main);
   el.replaceChildren(layout);
   loadImages(el);
-}
-/* Zone sheet: the character sheet's layout, filled from the old Zone markdown template.
-   To add or change a text box, edit ZONE_SECTIONS; the editor and reading view follow. */
-const ZONE_FACTS = [
-  ["demonym", "Demonym", "What inhabitants are called"],
-  ["population", "Population", "e.g. Large"],
-  ["monolith", "Monolith"],
-  ["economic_focus", "Economic focus", "Primary industries"],
-  ["income", "Average income"],
-  ["size", "Zone size"],
-  ["environments", "Environments"],
-  ["climate", "Climate"],
-  ["arc_color", "Arc color", "A color name or hex code"],
-];
-const ZONE_SECTIONS = {
-  overview: [
-    ["introduction", "Introduction", "General identity, landscape, climate, and settlement distribution."],
-    ["landscape", "Landscape & Infrastructure", "Major geographical features, natural resources, distinctive infrastructure or architecture, environmental conditions or ongoing problems."],
-    ["settlements", "Settlements", "Settlement patterns, major cities, differences between urban, rural, and frontier communities."],
-  ],
-  history: [
-    ["origins", "Origins", "Early settlements and historical circumstances."],
-    ["development", "Development", "Important industries, organizations, or cultural changes."],
-    ["modern_era", "Modern Era", "How historical events shaped the Zone today."],
-  ],
-  people: [
-    ["identity", "Regional Identity", "Attitudes and values, traditions and influences, how inhabitants view themselves and outsiders."],
-    ["fashion", "Appearance & Fashion", "Common appearance, clothing and fashion influences, distinctive styles, materials, or accessories."],
-    ["lifestyle", "Lifestyle & Entertainment", "Hobbies, music, sports, food and drink, festivals and community traditions."],
-  ],
-  industry: [
-    ["economy", "Economy", "Industries and exports, the Monolith's role, other industries, inequality and working conditions."],
-    ["living", "Living Conditions", "Housing, services and utilities, education and employment, differences between communities."],
-  ],
-  hooks: [
-    ["hooks", "Hooks & Rumors", "Rumors, mysteries, unusual occurrences, potential conflicts, places to discover. Start a line with - for a list."],
-  ],
-};
-let zoneData = {};
-const isZone = () => !isTpl(cur) && $("cat").value === "zones";
-function zoneSheet(data, edit, bodyText) {
-  const field = ([key, label, prompt]) => {
-    const value = data[key] || "";
-    if (!edit) {
-      if (!value) return null;
-      const box = make("div", "ct-field"),
-        text = make("div");
-      text.innerHTML = md(String(value));
-      box.append(make("h3", "", label), text);
-      return box;
-    }
-    const wrap = make("label", "ct-field", label),
-      input = document.createElement("textarea");
-    input.value = value;
-    input.dataset.zoneField = key;
-    wrap.append(make("small", "", prompt), input);
-    return wrap;
-  };
-  const panel = (...parts) => {
-    const box = make("div", "ct-panel");
-    box.append(...parts.filter(Boolean));
-    if (!box.children.length) box.append(make("p", "ct-empty", "Nothing here yet."));
-    return box;
-  };
-  const fields = (id) => ZONE_SECTIONS[id].map(field);
-  /* Repeating entries (slang, districts, locations). The first column is a short line. */
-  const list = (key, title, cols, addLabel, show) => {
-    const items = data[key] || [];
-    if (!edit && !items.length) return null;
-    const box = make("div", "ct-field");
-    box.append(make("h3", "", title));
-    if (!edit) {
-      box.append(show(items));
-      return box;
-    }
-    const rows = make("div");
-    rows.dataset.zoneList = key;
-    const addRow = (item = {}) => {
-      const row = make("div", "zt-row");
-      for (const [col, label, long] of cols) {
-        const input = document.createElement(long ? "textarea" : "input");
-        input.value = item[col] || "";
-        input.placeholder = label;
-        input.setAttribute("aria-label", title + ": " + label);
-        input.dataset.col = col;
-        row.append(input);
-      }
-      const remove = make("button", "", "Remove");
-      remove.type = "button";
-      remove.onclick = () => {
-        row.remove();
-        box.dispatchEvent(new Event("input", { bubbles: true }));
-      };
-      row.append(remove);
-      rows.append(row);
-    };
-    (items.length ? items : [{}]).forEach(addRow);
-    const add = make("button", "", addLabel);
-    add.type = "button";
-    add.onclick = () => addRow();
-    box.append(rows, add);
-    return box;
-  };
-  const rich = (tag, value) => {
-    const el = make(tag);
-    el.innerHTML = md(String(value || ""));
-    return el;
-  };
-  const slang = list("slang", "Language & Slang", [["term", "Term"], ["meaning", "Meaning"]], "+ Add term", (items) => {
-    const table = make("table"),
-      head = make("tr");
-    head.append(make("th", "", "Term"), make("th", "", "Meaning"));
-    table.append(head);
-    for (const item of items) {
-      const tr = make("tr");
-      tr.append(rich("td", item.term), rich("td", item.meaning));
-      table.append(tr);
-    }
-    return table;
-  });
-  const places = (key, title, addLabel) =>
-    list(key, title, [["name", "Name"], ["text", "Description", true]], addLabel, (items) => {
-      const all = make("div");
-      for (const item of items) all.append(make("h4", "", item.name), rich("div", item.text));
-      return all;
-    });
-
-  let art = null,
-    description = null,
-    facts = null;
-  if (edit) {
-    art = make("button", "", data.art ? "Change art" : "Choose art");
-    art.type = "button";
-    art.onclick = () => {
-      zoneData = readZoneEditor();
-      portraitPickMode = true;
-      $("picker").showModal();
-      browse();
-    };
-    description = field(["description", "Description", "A brief 1-2 sentence introduction to the Zone."]);
-    facts = make("div", "ct-grid");
-    for (const [key, label, hint] of ZONE_FACTS) {
-      const wrap = make("label", "", label),
-        input = document.createElement(key === "income" ? "select" : "input");
-      if (key === "income")
-        ["", ...DB_OPTIONS.income].forEach((v) => input.add(new Option(v || "Not set", v)));
-      else input.placeholder = hint || "";
-      input.value = data[key] || "";
-      input.dataset.zoneField = key;
-      wrap.append(input);
-      facts.append(wrap);
-    }
-  }
-
-  let notes = make("div");
-  if (!edit) notes = panel(bodyText.trim() ? rich("div", bodyText) : null);
-  const rel = (parse(original).meta.relationships || []).map((r) => {
-    const a = make("a", "ct-rel", r.target + " (" + r.type + ")");
-    a.href = safeLink(r.target);
-    return a;
-  });
-  const sheet = tabs("main", [
-    { id: "overview", label: "Overview", node: panel(art, description, facts, ...fields("overview")) },
-    { id: "history", label: "History", node: panel(...fields("history")) },
-    { id: "people", label: "People", node: panel(...fields("people"), slang) },
-    { id: "industry", label: "Industry", node: panel(...fields("industry")) },
-    {
-      id: "districts",
-      label: "Districts",
-      node: panel(
-        places("districts", "Districts", "+ Add district"),
-        places("locations", "Notable Locations", "+ Add location"),
-      ),
-    },
-    { id: "hooks", label: "Hooks", node: panel(...fields("hooks")) },
-    { id: "notes", label: "Notes", node: notes },
-    { id: "connections", label: "Connections", node: edit ? make("div") : panel(...rel) },
-  ]);
-  sheet.className = "ct";
-  return sheet;
-}
-function buildZoneEditor(data = {}) {
-  zoneData = { ...data };
-  $("characterEditor").replaceChildren(zoneSheet(zoneData, true, ""));
-}
-function readZoneEditor() {
-  const root = $("characterEditor"),
-    d = { ...zoneData };
-  root.querySelectorAll("[data-zone-field]").forEach((el) => {
-    if (el.value.trim()) d[el.dataset.zoneField] = el.value.trim();
-    else delete d[el.dataset.zoneField];
-  });
-  root.querySelectorAll("[data-zone-list]").forEach((box) => {
-    const items = [...box.children]
-      .map((row) =>
-        Object.fromEntries(
-          [...row.querySelectorAll("[data-col]")].map((el) => [el.dataset.col, el.value.trim()]),
-        ),
-      )
-      .filter((item) => Object.values(item).some(Boolean));
-    if (items.length) d[box.dataset.zoneList] = items;
-    else delete d[box.dataset.zoneList];
-  });
-  return d;
-}
-function renderZone(el, data, bodyText) {
-  if (!Object.keys(data).length && bodyText.trim()) openTab.main = "notes";
-  const head = make("header"),
-    lead = make("div", "zt-lead");
-  lead.innerHTML = md(String(data.description || ""));
-  head.append(lead);
-  const main = make("div");
-  main.append(head, zoneSheet(data, false, bodyText));
-  const box = make("aside", "zt-info");
-  if (data.art) {
-    const img = make("img");
-    img.alt = "Art of " + cur;
-    if (data.art.startsWith("https://")) img.src = data.art;
-    else img.dataset.path = "../" + data.art.replace(/^\.\.\//, "");
-    box.append(img);
-  }
-  for (const [key, label] of ZONE_FACTS) {
-    if (!data[key]) continue;
-    const row = make("div", "zt-fact"),
-      value = make("div");
-    value.innerHTML = md(String(data[key]));
-    row.append(make("strong", "", label), value);
-    box.append(row);
-  }
-  if (data.arc_color && CSS.supports("color", data.arc_color)) box.style.borderTop = "8px solid " + data.arc_color;
-  const layout = make("div", box.children.length ? "ct-layout has-art" : "ct-layout");
-  if (box.children.length) layout.append(box);
-  layout.append(main);
-  el.replaceChildren(layout);
-  loadImages(el);
-}
-/* A chosen or uploaded image goes to whichever sheet is open */
-function setSheetArt(p, target) {
-  if (target === "header") {
-    $("headerImage").value = p;
-    $("headerPos").value = 50;
-    drawHeader();
-  } else if (isZone()) buildZoneEditor({ ...readZoneEditor(), art: p });
-  else {
-    characterData.portrait = p;
-    buildCharacterEditor(characterData);
-  }
-  touched = true;
-  scheduleAutosave();
 }
 function safeLink(name) {
   return "#" + encodeURIComponent(name);
@@ -4126,7 +4270,7 @@ function renderPage() {
   const page = parse(original);
   render($("view"), page.body);
   if (page.cat === "characters") renderCharacter($("characterView"), page.meta.character_data || {}, page.body);
-  if (page.cat === "zones") renderZone($("characterView"), page.meta.zone_data || {}, page.body);
+  if (page.cat === "zones") renderZone($("characterView"), page.meta.zone_data || {});
   autoLink($("view"));
   autoLink($("characterView"));
 }
@@ -4221,7 +4365,7 @@ function show() {
   renderPageProperties(original);
   drawSubpages();
   $("pageDetails").open = false;
-  $("relationshipDetails").open = isCharacter() || isZone();
+  $("relationshipDetails").open = isCharacter();
   $("relationshipEditor").hidden = !editing || isTpl(cur);
   $("properties").hidden = !editing || isTpl(cur);
   $("rich").hidden = !editing;
@@ -5518,6 +5662,7 @@ function drawSubpages() {
     .filter((n) => n !== cur && String(parse(cache[n]?.text || "").meta.parent || "") === cur)
     .sort((a, b) => a.localeCompare(b));
   box.hidden = isTpl(cur);
+  document.querySelectorAll(".zt-settlements").forEach(fillSettlements);
   list.replaceChildren();
   for (const name of children) {
     const a = document.createElement("a");
