@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(()=>{let t;try{t=localStorage.getItem('retrograde-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: blob:; connect-src https://api.github.com">
+<link rel="icon" href="favicon.ico">
 <title>World Wiki</title>
 <style>
 :root {
@@ -1904,11 +1905,6 @@ h3,
 .ct-tabs button{background:transparent}
 
 /* reading view: art on the left, details on the right */
-.ct-layout.has-art{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:36px;align-items:start}
-.ct-layout .ct-portrait{width:100%;max-width:none;max-height:80vh;object-fit:contain;position:sticky;top:16px;margin:0;padding:16px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-.ct-layout h1{margin-top:0}
-.ct-layout .ct-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
-@media(max-width:900px){.ct-layout.has-art{grid-template-columns:1fr}.ct-layout .ct-portrait{position:static;max-height:420px}}
 
 /* extra themes */
 :root[data-theme="latte"]{color-scheme:light;--bg:#eff1f5;--side:#e6e9ef;--panel:#e9ecf2;--fg:#4c4f69;--muted:#6c6f85;--line:#ccd0da;--hover:color-mix(in srgb,#4c4f69 6%,transparent);--active:color-mix(in srgb,#8839ef 16%,transparent);--accent:#8839ef;--on-accent:#fff}
@@ -2034,13 +2030,72 @@ main:has(#characterView:not([hidden]),#characterEditor:not([hidden])) > #pageHea
 .zt-large{--chip:#d9662b}
 .zt-huge{--chip:#dc4444}
 .zt-fact .zt-chip{display:block;width:fit-content;margin-top:2px}
+
+/* wiki-style character and zone pages */
+main:has(#characterView:not([hidden])){max-width:1180px}
+.wk-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:40px;align-items:start}
+.wk-solo{grid-template-columns:minmax(0,1fr)}
+.wk-article{min-width:0;line-height:1.75}
+.wk-article .ct{max-width:70ch}
+.wk-article .ct-field{margin:0 0 32px}
+.wk-article h2,.wk-article h3{margin:0 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.wk-article p{margin:0 0 14px}
+.wk-article header .zt-lead{font-size:1rem;margin:0 0 20px}
+.wk-info{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+.wk-info img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain;margin:0 0 8px;border:0}
+.wk-info .ct-grid{display:block;margin:0}
+.wk-info .ct-fact,.wk-info .zt-fact{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;padding:8px 4px;margin:0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.wk-info .ct-fact>span,.wk-info .zt-fact>strong{color:var(--muted);font-weight:600}
+.wk-info p{margin:0}
+.wk-info .ct-status:not(:empty){padding:8px 4px 0;border-top:1px solid var(--line)}
+@media(max-width:950px){.wk-layout{grid-template-columns:minmax(0,1fr)}.wk-info{order:-1;position:static;max-height:none}}
+
+/* compact stat bars */
+.ct-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 28px;margin:0}
+.ct-stats h4{margin:0 0 6px;color:var(--muted)}
+.ct-stats .ct-stat-row{display:block}
+.ct-bar{display:grid;grid-template-columns:6.5em minmax(40px,1fr) 1.5em 2em;gap:8px;align-items:center;line-height:2}
+.ct-track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.ct-track i{display:block;height:100%}
+.ct-bar .ct-mod{color:var(--muted);text-align:right}
+.ct-stats .ct-total{grid-column:1/-1;color:var(--muted)}
+
+/* character and zone page polish */
+.wk-lead{font-size:1.15rem;color:var(--muted);margin:0 0 14px}
+.wk-name{margin:-12px -12px 12px;padding:10px 12px;text-align:center;font-size:1.25rem;background:var(--active);border-bottom:1px solid var(--line)}
+.wk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 32px}
+.wk-cards section{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px}
+.wk-cards h3{border:0;padding:0;margin:0 0 4px;font-size:1rem;color:var(--muted)}
+.wk-cards p{margin:0}
+#page:has(#characterView:not([hidden])) #title{font-size:2.4rem}
+#page:has(#characterView:not([hidden])) .page-property-view{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 20px}
+#page:has(#characterView:not([hidden])) .page-property-view>*{border:1px solid var(--line);border-radius:99px;padding:2px 12px;margin:0}
+.wk-article .ct-tabs{position:sticky;top:0;z-index:3;background:var(--bg)}
+
+/* zone (country) pages */
+.wk-article header .zt-lead{font-size:1.25rem;color:var(--fg);line-height:1.6;margin:0 0 10px}
+.zt-sub{color:var(--muted)}
+.zt-info>.wk-name{padding:10px 12px}
+.zt-people,.zt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.zt-cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.zt-people a,.zt-cards section{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--fg)}
+.zt-people a:hover{border-color:var(--accent)}
+.zt-people img{width:100%;height:200px;object-fit:contain;margin:0 0 8px}
+.zt-people span{color:var(--muted)}
+.zt-cards h4{margin:0 0 6px;font-size:1.15rem}
+.zt-settlements{margin:0 0 32px}
+.wk-article table{width:100%;border-collapse:collapse}
+.wk-article th,.wk-article td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+.wk-article th{background:var(--panel)}
+:root[data-theme="maroon"]{color-scheme:dark;--bg:#150e14;--side:#100a0f;--panel:#1e131b;--fg:#e8dbe1;--muted:#a8919d;--line:#37242f;--hover:#ff6b7a12;--active:#e5485d26;--accent:#ee5a6c;--on-accent:#1b080c}
+:root[data-theme="pink"]{color-scheme: light;--bg: #fff5f9;--side: #ffe6f0;--panel: #ffeef5;--fg: #4a2638;--muted: #8a5a71;--line: #f7cbdc;--hover: #c2306b10;--active: #e0488a22;--accent: #c2306b;--on-accent: #fff;--shadow: 0 8px 30px #0000001f;}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div></div>
   <div class="nav-search-wrap"><input id="search" type="search" placeholder="Search…" aria-label="Search pages"></div>
   <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button></div>
   <div class="nav-section-head">Pages <span id="navTotal"></span></div><div id="list"></div>
-  <div class="nav-bottom"><details class="nav-footer"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Templates</summary><a href="#~template%2Fcompanies">Company</a><a href="#~template%2Fcharacters">Character</a><a href="#~template%2Fzones">Zone</a><a href="#~template%2Fsociety">Society</a><a href="#~template%2Fbasics">Basics</a></details><select id="themeSelect" aria-label="Theme"><option value="light">Light</option><option value="dark">Dark</option><option value="latte">Catppuccin Latte</option><option value="mocha">Catppuccin Mocha</option><option value="paper">Warm light</option><option value="cocoa">Warm dark</option></select><button id="setup" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button></div>
+  <div class="nav-bottom"><details class="nav-footer"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Templates</summary><a href="#~template%2Fcompanies">Company</a><a href="#~template%2Fcharacters">Character</a><a href="#~template%2Fzones">Zone</a><a href="#~template%2Fsociety">Society</a><a href="#~template%2Fbasics">Basics</a></details><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select><button id="setup" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button></div>
 </nav>
 <main><div class="topbar"><button id="sidebarToggle" class="icon-btn" type="button" aria-expanded="true" aria-label="Show or hide sidebar" title="Show or hide sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button><div id="status"></div><div id="syncStatus" aria-live="polite">Syncing with GitHub…</div></div>
 <section id="home" hidden>
@@ -3561,6 +3616,7 @@ const DB_OPTIONS = {
    To add or change a text box, edit ZONE_SECTIONS; the editor and reading view follow. */
 const ZONE_FACTS = [
   ["demonym", "Demonym", "What inhabitants are called"],
+  ["languages", "Languages", "Languages spoken here"],
   ["population", "Population"],
   ["monolith", "Monolith"],
   ["economic_focus", "Economic focus", "Primary industries"],
@@ -3702,7 +3758,12 @@ function zoneSheet(data, edit) {
   const places = (key, title, addLabel) =>
     list(key, title, [["name", "Name"], ["text", "Description", true]], addLabel, (items) => {
       const all = make("div");
-      for (const item of items) all.append(make("h4", "", item.name), rich("div", item.text));
+      all.className = "zt-cards";
+      for (const item of items) {
+        const card = make("section");
+        card.append(make("h4", "", item.name), rich("div", item.text));
+        all.append(card);
+      }
       return all;
     });
 
@@ -3795,13 +3856,59 @@ function readZoneEditor() {
   });
   return d;
 }
+/* Characters and companies tied to this zone by any of their location fields */
+function zonePeople() {
+  const wanted = cur.toLowerCase();
+  const groups = { characters: [], companies: [] };
+  for (const n of pages) {
+    const page = parse(cache[n]?.text || "");
+    if (n === cur || !groups[page.cat]) continue;
+    const d = page.meta.character_data || {},
+      db = d.database || {};
+    const places = [page.meta.zone, d.nationality, d.residence, d.birthplace, db.home_zone];
+    const word = new RegExp("(^|\\W)" + wanted.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|\\W)", "i");
+    if (places.some((v) => v && word.test(String(v)))) groups[page.cat].push({ n, d });
+  }
+  const box = make("div");
+  for (const [cat, title] of [["characters", "People connected to " + cur], ["companies", "Companies here"]]) {
+    if (!groups[cat].length) continue;
+    const grid = make("div", "zt-people");
+    for (const { n, d } of groups[cat]) {
+      const a = make("a");
+      a.href = safeLink(n);
+      if (d.portrait) {
+        const img = make("img");
+        img.alt = "";
+        if (d.portrait.startsWith("https://")) img.src = d.portrait;
+        else img.dataset.path = "../" + d.portrait.replace(/^\.\.\//, "");
+        a.append(img);
+      }
+      a.append(make("strong", "", d.name || n));
+      if (d.occupation) a.append(make("span", "", d.occupation));
+      grid.append(a);
+    }
+    const section = make("div", "ct-field");
+    section.append(make("h3", "", title), grid);
+    box.append(section);
+  }
+  return box;
+}
 function renderZone(el, data) {
   const head = make("header"),
     lead = make("div", "zt-lead");
   lead.innerHTML = md(String(data.description || ""));
   head.append(lead);
   const main = make("div");
-  main.append(head, zoneSheet(data, false));
+  const sub = [data.climate, data.environments].filter(Boolean).join(" · ");
+  if (sub) head.append(make("p", "zt-sub", sub));
+  const sheet = zoneSheet(data, false);
+  const overview = sheet.querySelector(".ct-panel"),
+    people = zonePeople();
+  if (people.children.length) {
+    overview.querySelector(":scope > .ct-empty")?.remove();
+    overview.append(people);
+  }
+  main.append(head, sheet);
   const box = make("aside", "zt-info");
   if (data.art) {
     const img = make("img");
@@ -3815,14 +3922,15 @@ function renderZone(el, data) {
     const row = make("div", "zt-fact"),
       value = make("div");
     value.innerHTML = md(String(data[key]));
-    if (ZONE_SCALE.includes(data[key]) && (key === "population" || key === "size"))
-      value.className = "zt-chip zt-" + data[key].toLowerCase();
     row.append(make("strong", "", label), value);
     box.append(row);
   }
-  const layout = make("div", box.children.length ? "ct-layout has-art" : "ct-layout");
-  if (box.children.length) layout.append(box);
+  if (box.children.length) box.prepend(make("h2", "wk-name", cur));
+  box.classList.add("wk-info");
+  main.className = "wk-article";
+  const layout = make("div", box.children.length ? "wk-layout" : "wk-layout wk-solo");
   layout.append(main);
+  if (box.children.length) layout.append(box);
   el.replaceChildren(layout);
   loadImages(el);
 }
@@ -3878,15 +3986,16 @@ const statMod = (v) => {
   return m < 0 ? "\u2212" + -m : "+" + m;
 };
 const statTotal = (values) => values.reduce((sum, v) => sum + statValue(v), 0) + " of " + STAT_POINTS + " points used";
-function statRing(key, stored) {
+function statBar(key, stored) {
   const value = statValue(stored),
-    box = make("div", "ct-stat"),
-    ring = make("div", "ct-ring");
-  ring.style.setProperty("--c", STAT_COLOR[key]);
-  ring.style.setProperty("--p", Math.max(0, Math.min(10, value)) * 10 + "%");
-  ring.append(make("strong", "", String(value)));
-  box.append(ring, make("span", "", cap(key)), make("span", "ct-mod", statMod(stored)));
-  return box;
+    row = make("div", "ct-bar"),
+    track = make("div", "ct-track"),
+    fill = make("i");
+  fill.style.width = Math.max(0, Math.min(10, value)) * 10 + "%";
+  fill.style.background = STAT_COLOR[key];
+  track.append(fill);
+  row.append(make("span", "", cap(key)), track, make("strong", "", String(value)), make("span", "ct-mod", statMod(stored)));
+  return row;
 }
 const labelOf = (k) => CHAR_SCHEMA.flatMap((g) => g.fields).find((f) => f[0] === k)[1];
 const make = (tag, cls, text) =>
@@ -4098,7 +4207,7 @@ function characterSheet(data, edit, bodyText) {
       const row = make("div", "ct-stat-row");
       for (const k of keys) {
         if (!edit) {
-          row.append(statRing(k, db["stat_" + k]));
+          row.append(statBar(k, db["stat_" + k]));
           continue;
         }
         const wrap = field("stat_" + k, true, true),
@@ -4114,7 +4223,9 @@ function characterSheet(data, edit, bodyText) {
         wrap.append(mod);
         row.append(wrap);
       }
-      box.append(make("h3", "", group), row);
+      const column = make("div");
+      column.append(make("h4", "", group), row);
+      box.append(column);
     }
     box.append(total);
     return box;
@@ -4128,12 +4239,7 @@ function characterSheet(data, edit, bodyText) {
     { id: "overview", label: "Overview", node: overview },
     { id: "personality", label: "Personality", node: panel(mind) },
     { id: "backstory", label: "Backstory", node: story },
-    {
-      id: "stats",
-      label: "Stats",
-      node: panel(statBlock()),
-    },
-    { id: "abilities", label: "Abilities", node: panel(...longs(["abilities"])) },
+    { id: "abilities", label: "Abilities and stats", node: panel(...longs(["abilities"]), make("h3", "", "Stats"), statBlock()) },
     { id: "connections", label: "Connections", node: edit ? make("div") : panel(...rel) },
   ]);
   sheet.className = "ct";
@@ -4183,12 +4289,36 @@ function renderCharacter(el, data, bodyText) {
     ),
   );
   const sheet = characterSheet(d, false, bodyText);
+  // wiki layout: article on the left, infobox (full-body ref + quick facts) on the right
   const art = sheet.querySelector(".ct-portrait");
-  const main = make("div");
-  main.append(head, sheet);
-  const layout = make("div", art ? "ct-layout has-art" : "ct-layout");
-  if (art) layout.append(art);
-  layout.append(main);
+  const facts = sheet.querySelector(".ct-grid");
+  const overview = (facts || art)?.parentElement;
+  const info = make("aside", "wk-info");
+  info.append(...[art, facts, head].filter(Boolean));
+  if (overview && overview.children.length === Number(overview.contains(art)) + Number(overview.contains(facts)))
+    overview.append(make("p", "ct-empty", "Nothing written here yet."));
+  const main = make("div", "wk-article");
+  const lead = [d.occupation, d.species, d.residence].filter(Boolean).join(" · ");
+  if (lead) main.append(make("p", "wk-lead", lead));
+  main.append(sheet);
+  const cards = make("div", "wk-cards");
+  for (const key of ["core_drive", "lie", "core_belief", "coping"]) {
+    if (!d[key]) continue;
+    const card = make("section"),
+      text = make("div");
+    text.innerHTML = md(String(d[key]));
+    card.append(make("h3", "", labelOf(key)), text);
+    cards.append(card);
+  }
+  const first = sheet.querySelector(".ct-panel");
+  if (cards.children.length && first) {
+    first.querySelector(":scope > .ct-empty")?.remove();
+    first.prepend(cards);
+  }
+  info.querySelectorAll(".ct-fact").forEach((row) => row.firstChild.textContent === labelOf("name") && row.remove());
+  info.prepend(make("h2", "wk-name", d.name || cur));
+  const layout = make("div", "wk-layout");
+  layout.append(main, info);
   el.replaceChildren(layout);
   loadImages(el);
 }
