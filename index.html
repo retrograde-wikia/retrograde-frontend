@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(()=>{let t;try{t=localStorage.getItem('retrograde-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: blob:; connect-src https://api.github.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: blob:; media-src blob:; connect-src https://api.github.com">
 <link rel="icon" href="favicon.ico">
 <title>World Wiki</title>
 <style>
@@ -2501,6 +2501,29 @@ main:has(#atlas:not([hidden])){max-width:none}
 /* editing: infobox on top, tabs full width underneath */
 #rich:has(figure[data-block="tabs"]) .wb-infobox{float:none;margin:0 auto 20px}
 #rich figure[data-block="tabs"]{clear:both}
+
+/* audio player in the infobox */
+.wb-row.wb-audio{display:block}
+.wb-audio audio{display:block;width:100%;margin-top:6px}
+.wb-addaudio{display:none}
+#rich .wb-addaudio{display:block;margin:6px 10px 0}
+
+/* image + text block */
+.wb-card{display:flex;flex-wrap:wrap;margin:12px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.wb-card > .wb-head{display:none;flex:0 0 100%;padding:4px 10px}
+#rich .wb-card > .wb-head{display:flex}
+.wb-pic{flex:0 0 120px;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--hover)}
+#view .wb-pic .wiki-image,#rich .wb-pic .wiki-image{float:none;width:100%!important;margin:0}
+#view .wb-pic img,#rich .wb-pic img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin:0;border-radius:0}
+.wb-pic .wb-pick{margin:auto 6px}
+.wb-body{flex:1;min-width:0;padding:8px 14px}
+.wb-rname{font-size:1.4rem;line-height:1.3;font-weight:700}
+.wb-label{color:var(--accent);font-weight:700}
+div.wb-rname:empty,div.wb-label:empty{display:none}
+input.wb-rname{width:100%;box-sizing:border-box;padding:4px 6px;font-family:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+input.wb-label{width:100%;box-sizing:border-box;padding:4px 6px;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+.wb-body .wb-region > :last-child{margin-bottom:0}
+input.wb-label{font-weight:700}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
@@ -2540,11 +2563,11 @@ main:has(#atlas:not([hidden])){max-width:none}
 </details>
 <details id="relationshipDetails" class="editor-details" hidden><summary>Relationships</summary>
 <div id="relationshipEditor" hidden><p>Connections also appear on the target page.</p><div id="relationshipRows"></div><datalist id="pageNames"></datalist><button id="addRelationship" type="button">+ Add relationship</button></div></details>
-<div id="bar" hidden><div id="barMain"><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div><button type="button" data-color="red" class="swatch c-red" title="Red" aria-label="Red">A</button><button type="button" data-color="orange" class="swatch c-orange" title="Orange" aria-label="Orange">A</button><button type="button" data-color="yellow" class="swatch c-yellow" title="Yellow" aria-label="Yellow">A</button><button type="button" data-color="green" class="swatch c-green" title="Green" aria-label="Green">A</button><button type="button" data-color="blue" class="swatch c-blue" title="Blue" aria-label="Blue">A</button><button type="button" data-color="purple" class="swatch c-purple" title="Purple" aria-label="Purple">A</button><button type="button" data-color="pink" class="swatch c-pink" title="Pink" aria-label="Pink">A</button><label class="swatch custom" title="Custom colour"><input type="color" id="colorCustom" value="#3b82f6" aria-label="Custom colour"></label><button type="button" data-color="" title="Remove colour">Clear</button></div></details><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><span class="tool-spacer" aria-hidden="true"></span><button id="moreToggle" type="button" aria-expanded="false" title="Show more tools: tables, columns, tabs, code and more">More tools ▾</button><button id="advancedToggle" type="button" title="Edit this page as Markdown text">Markdown mode</button></div><div id="barMore" hidden><button id="blockInfobox" type="button">Infobox</button><button id="blockTabs" type="button">Tabs</button><button id="blockColumns" type="button">Columns</button><button id="blockStats" type="button">Stats</button><span class="tool-spacer" aria-hidden="true"></span><button id="tableButton" type="button">Table</button><button id="galleryButton" type="button">Gallery</button><button id="extLink" type="button">Web link</button><button data-b="blockquote">Quote</button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button id="insertRule">Divider</button><button id="tocButton" type="button">Table of contents</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="strikeThrough"><s>Strike</s></button><button data-c="removeFormat">Clear format</button><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div></div>
+<div id="bar" hidden><div id="barMain"><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div><button type="button" data-color="red" class="swatch c-red" title="Red" aria-label="Red">A</button><button type="button" data-color="orange" class="swatch c-orange" title="Orange" aria-label="Orange">A</button><button type="button" data-color="yellow" class="swatch c-yellow" title="Yellow" aria-label="Yellow">A</button><button type="button" data-color="green" class="swatch c-green" title="Green" aria-label="Green">A</button><button type="button" data-color="blue" class="swatch c-blue" title="Blue" aria-label="Blue">A</button><button type="button" data-color="purple" class="swatch c-purple" title="Purple" aria-label="Purple">A</button><button type="button" data-color="pink" class="swatch c-pink" title="Pink" aria-label="Pink">A</button><label class="swatch custom" title="Custom colour"><input type="color" id="colorCustom" value="#3b82f6" aria-label="Custom colour"></label><button type="button" data-color="" title="Remove colour">Clear</button></div></details><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><span class="tool-spacer" aria-hidden="true"></span><button id="moreToggle" type="button" aria-expanded="false" title="Show more tools: tables, columns, tabs, code and more">More tools ▾</button><button id="advancedToggle" type="button" title="Edit this page as Markdown text">Markdown mode</button></div><div id="barMore" hidden><button id="blockInfobox" type="button">Infobox</button><button id="blockTabs" type="button">Tabs</button><button id="blockColumns" type="button">Columns</button><button id="blockStats" type="button">Stats</button><button id="blockCard" type="button">Card</button><span class="tool-spacer" aria-hidden="true"></span><button id="tableButton" type="button">Table</button><button id="galleryButton" type="button">Gallery</button><button id="extLink" type="button">Web link</button><button data-b="blockquote">Quote</button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button id="insertRule">Divider</button><button id="tocButton" type="button">Table of contents</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="strikeThrough"><s>Strike</s></button><button data-c="removeFormat">Clear format</button><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div></div>
 <div id="wipBanner" hidden>Work in progress<small>This page is still being written and may change.</small></div><section id="characterEditor" hidden></section><div id="characterView" hidden></div><div id="view"></div><div id="rich" contenteditable="true" hidden></div><textarea id="advanced" spellcheck="false" aria-label="Page Markdown" hidden></textarea><section id="subpages" class="subpages" hidden><div class="subpages-head"><h2>Subpages</h2><button id="addSubpage" type="button">+ New subpage</button></div><div id="subpageList"></div></section><div id="side"></div></section><button id="removeRule" type="button" hidden>Remove divider</button>
 <div id="sug" hidden></div><div id="peek" role="tooltip" hidden></div><div id="dropline" hidden></div>
 </main>
-<dialog id="picker"><input id="isearch" placeholder="Search images"><div id="path"><button id="up">← Back</button><span id="where"></span><button id="multiToggle" type="button">Select several</button></div><p id="pmsg"></p><div id="grid"></div>
+<dialog id="picker"><input id="isearch" placeholder="Search files"><div id="path"><button id="up">← Back</button><span id="where"></span><button id="multiToggle" type="button">Select several</button></div><p id="pmsg"></p><div id="grid"></div>
 <div id="imgActions" hidden><span id="imgCount"></span><button id="imgReplace" type="button">Replace</button><select id="imgMove" aria-label="Move to folder"></select><button id="imgDelete" type="button">Delete</button></div>
 <div class="row"><button id="add">Upload</button><button id="folder">New folder</button></div><div class="row end"><button id="close">Cancel</button><button id="ok">Confirm</button></div></dialog>
 
@@ -3091,7 +3114,7 @@ function fillTemplateSelect(v = $("templateProperty").value) {
   sel.value = v || "";
   $("templateEdit").hidden = !v;
 }
-const ROW_KINDS = [["text", "Text"], ["select", "Dropdown"], ["link", "Page link"], ["image", "Image"], ["heading", "Section heading"]];
+const ROW_KINDS = [["text", "Text"], ["select", "Dropdown"], ["link", "Page link"], ["image", "Image"], ["audio", "Audio player"], ["heading", "Section heading"]];
 const infoTitle = () => (isTpl(cur) ? cur.slice(10) : cur) || "";
 function infoControl(kind, options, value) {
   let v;
@@ -3105,12 +3128,12 @@ function infoControl(kind, options, value) {
   } else {
     v = document.createElement("input");
     v.value = value;
-    v.placeholder = kind === "link" ? "Page name" : kind === "image" ? "images/…" : "Value";
+    v.placeholder = kind === "link" ? "Page name" : kind === "image" || kind === "audio" ? "images/…" : "Value";
     if (kind === "link") v.setAttribute("list", "pageNames");
   }
   v.className = "wb-v";
-  if (kind === "image") {
-    const w = make("div", "wb-imgctl"), b = make("button", "wb-pick", value ? "Change" : "Choose image");
+  if (kind === "image" || kind === "audio") {
+    const w = make("div", "wb-imgctl"), b = make("button", "wb-pick", value ? "Change" : "Choose " + kind);
     b.type = "button";
     w.append(v, b);
     return w;
@@ -3168,13 +3191,13 @@ BLOCKS.infobox = {
   html({ depth, attrs, src }) {
     const all = src.split("\n").filter((l) => l.trim()).map(parseRow), tpl = isTpl(cur);
     let shown = all.filter((r) => !r.tag.hide && (tpl || r.tag.kind === "heading" || r.value || !r.tag.id));
-    if (!tpl) shown = shown.filter((r) => r.tag.kind !== "image" || r.value);
+    if (!tpl) shown = shown.filter((r) => !["image", "audio"].includes(r.tag.kind) || r.value);
     if (!tpl) shown = shown.filter((r, i) => r.tag.kind !== "heading" || (shown[i + 1] && shown[i + 1].tag.kind !== "heading"));
-    const val = (r) => (r.tag.kind === "link" && r.value ? inline(`[[${r.value}]]`) : r.tag.kind === "image" && r.value ? inline(`![${esc(r.label)}](${r.value})`) : inline(r.value));
+    const val = (r) => (r.tag.kind === "link" && r.value ? inline(`[[${r.value}]]`) : r.tag.kind === "image" && r.value ? inline(`![${esc(r.label)}](${r.value})`) : r.tag.kind === "audio" && r.value ? `<audio controls preload="metadata" data-audio="${esc(r.value)}" aria-label="${esc(r.label)}"></audio>` : inline(r.value));
     const row = (r) =>
       r.tag.kind === "heading" ? `<div class="wb-row wb-sec"><strong>${esc(r.label)}</strong></div>`
       : r.tag.kind === "image" ? `<div class="wb-row wb-img">${val(r)}</div>`
-      : `<div class="wb-row"><strong>${esc(r.label)}</strong><div>${val(r)}</div></div>`;
+      : `<div class="wb-row${r.tag.kind === "audio" ? " wb-audio" : ""}"><strong>${esc(r.label)}</strong><div>${val(r)}</div></div>`;
     return blockFig("infobox", depth, ` data-rows="${esc(JSON.stringify(all))}" data-title="${esc(attrs)}"`,
       `<div class="wb-ititle">${esc(attrs || infoTitle())}</div><div class="wb-rows">${shown.map(row).join("")}</div>`);
   },
@@ -3192,6 +3215,9 @@ BLOCKS.infobox = {
     const img = make("button", "wb-addimg", "+ Add image");
     img.type = "button";
     box.before(img);
+    const snd = make("button", "wb-addaudio", "+ Add audio");
+    snd.type = "button";
+    box.before(snd);
   },
   md(f) {
     const colons = ":".repeat(blockLevel), tpl = isTpl(cur),
@@ -3316,6 +3342,45 @@ BLOCKS.columns = {
     return [...out, ":".repeat(d)].join("\n");
   },
 };
+/* ---- Card: a picture, name, relationship type and text box joined as one block ---- */
+const cardImg = (p) => (p ? inline(`![](${p})`) : "");
+BLOCKS.card = {
+  html({ depth, attrs, src }) {
+    const m = src.match(/^\s*image:[ \t]*(\S*)[^\n]*\n?(?:name:[ \t]*([^\n]*)\n?)?/), path = m ? m[1] : "";
+    return blockFig("card", depth, ` data-img="${esc(path)}"`,
+      `<div class="wb-pic">${cardImg(path)}</div><div class="wb-body"><div class="wb-rname">${esc((m && m[2]) || "")}</div><div class="wb-label">${esc(attrs)}</div>${regionHtml(m ? src.slice(m[0].length) : src)}</div>`);
+  },
+  edit(f) {
+    const pic = f.querySelector(".wb-pic"), v = make("input", "wb-v"), b = make("button", "wb-pick", f.dataset.img ? "Change" : "Choose image"), t = make("input", "wb-label");
+    v.type = "hidden";
+    v.value = f.dataset.img || "";
+    b.type = "button";
+    v.addEventListener("input", () => {
+      f.dataset.img = v.value;
+      pic.querySelector(".wiki-image")?.remove();
+      pic.insertAdjacentHTML("afterbegin", cardImg(v.value));
+      loadImages(pic);
+      touched = true;
+      scheduleAutosave();
+    });
+    pic.append(v, b);
+    t.value = f.querySelector(".wb-label").textContent;
+    t.placeholder = "Relationship type";
+    t.setAttribute("aria-label", "Relationship type");
+    f.querySelector(".wb-label").replaceWith(t);
+    const n = make("input", "wb-rname");
+    n.value = f.querySelector(".wb-rname").textContent;
+    n.placeholder = "Relationship name";
+    n.setAttribute("aria-label", "Relationship name");
+    f.querySelector(".wb-rname").replaceWith(n);
+  },
+  md(f) {
+    const d = blockLevel, title = f.querySelector("input.wb-label").value.trim(), img = f.dataset.img, name = f.querySelector("input.wb-rname").value.trim(),
+      body = nested(d + 1, () => toMd(f.querySelector(".wb-body > .wb-region")));
+    return [":".repeat(d) + "card" + (title ? " " + title : ""), "image: " + (img || ""), "name: " + name, body, ":".repeat(d)].filter(Boolean).join("\n");
+  },
+};
+$("blockCard").onclick = () => addBlock("card", "", "image: ");
 const equalize = (f) => {
   const cols = kids(f, ".wb-cols > .wb-col");
   cols.forEach((c) => c.style.setProperty("--w", 100 / cols.length));
@@ -3370,6 +3435,10 @@ document.addEventListener("click", (e) => {
     const row = infoRow("Image", "", { kind: "image" });
     rows.prepend(row);
     row.querySelector(".wb-pick")?.click();
+  } else if (has("wb-addaudio") && inner) {
+    const row = infoRow("Audio", "", { kind: "audio" });
+    f.querySelector(".wb-rows").append(row);
+    row.querySelector(".wb-pick").click();
   } else if (has("wb-x")) has("wb-row").remove();
   else if (has("wb-addtab")) {
     const bar = f.querySelector(":scope > .wb-tabbar"),
@@ -3630,6 +3699,19 @@ async function raw(p) {
   return r;
 }
 function loadImages(el) {
+  el.querySelectorAll("audio[data-audio]").forEach(async (a) => {
+    const p = dec(a.dataset.audio.replace(/^(\.\.\/)+/, ""));
+    if (!p.startsWith("images/")) return;
+    try {
+      loading[p] ||= blobs[p]
+        ? Promise.resolve(blobs[p])
+        : raw(enc(p)).then(async (res) => (blobs[p] = URL.createObjectURL(new Blob([await res.blob()], { type: audioType(p) }))));
+      a.src = await loading[p];
+    } catch (e) {
+      delete loading[p];
+      a.title = "Audio missing";
+    }
+  });
   el.querySelectorAll("img[data-path]").forEach(async (i) => {
     const p = dec(i.dataset.path.replace(/^(\.\.\/)+/, ""));
     if (!p.startsWith("images/")) return;
@@ -3985,7 +4067,7 @@ const factFor = (cat, key) =>
 // values filled into a page's infobox (the new templates keep them in the page text)
 const infoRowsOf = (body) => {
   const b = findBlock(String(body || "").split("\n"), "infobox");
-  return b ? b.src.split("\n").filter((l) => l.trim()).map(parseRow).filter((r) => r.label && !["heading", "image"].includes(r.tag.kind)) : [];
+  return b ? b.src.split("\n").filter((l) => l.trim()).map(parseRow).filter((r) => r.label && !["heading", "image", "audio"].includes(r.tag.kind)) : [];
 };
 let infoMemo = {};
 function infoProps(cat) {
@@ -5196,6 +5278,7 @@ function setSheetArt(p, target) {
   if (target === "atlas") return atlasPicked(p);
   if (target instanceof HTMLElement) {
     target.value = p;
+    target.dispatchEvent(new Event("input", { bubbles: true }));
     target.parentNode.querySelector(".wb-pick").textContent = "Change";
   } else if (target === "icon") {
     $("iconImage").value = p;
@@ -5985,7 +6068,8 @@ async function prepareImage(file) {
     return { blob, ext, data };
 }
 async function upload(file, dir = "images", asPortrait = false, collect = null) {
-  if (!file || !file.type.startsWith("image/")) return;
+  if (!file) return;
+  if (!file.type.startsWith("image/")) return uploadFile(file, dir, collect);
   say("Uploading image…");
   try {
     const { blob, ext, data } = await prepareImage(file);
@@ -6014,6 +6098,37 @@ async function upload(file, dir = "images", asPortrait = false, collect = null) 
     say("Image not uploaded: " + e.message);
   }
 }
+// anything that isn't an image is stored exactly as it is
+async function uploadFile(file, dir, collect) {
+  if (file.size > 25 * 1024 * 1024) return say(file.name + " is over 25 MB.");
+  say("Uploading file…");
+  const target = portraitPickMode;
+  try {
+    const dot = file.name.lastIndexOf("."),
+      ext = dot > 0 ? file.name.slice(dot + 1).toLowerCase() : "bin",
+      stem = (dot > 0 ? file.name.slice(0, dot) : file.name).replace(/[^\p{L}\p{N}_-]+/gu, "-").slice(0, 40) || "file",
+      p = dir + "/" + stem + "-" + Date.now().toString(36) + "." + ext,
+      data = await new Promise((ok, no) => {
+        const r = new FileReader();
+        r.onload = () => ok(r.result.split(",")[1]);
+        r.onerror = () => no(r.error);
+        r.readAsDataURL(file);
+      });
+    await api("/contents/" + enc(p), "PUT", { message: "Add file " + p.split("/").pop(), content: data });
+    blobs[p] = URL.createObjectURL(isAudio(p) ? new Blob([file], { type: audioType(p) }) : file);
+    collect?.add(p);
+    if (!collect && isAudio(p) && audioTarget(target)) {
+      setSheetArt(p, target);
+      if ($("picker").open) $("picker").close();
+    }
+    say("File uploaded.");
+  } catch (e) {
+    say("File not uploaded: " + e.message);
+  }
+}
+const isAudio = (p) => /\.(mp3|ogg|wav|m4a)$/i.test(p),
+  audioType = (p) => ({ mp3: "audio/mpeg", ogg: "audio/ogg", wav: "audio/wav", m4a: "audio/mp4" })[p.split(".").pop().toLowerCase()],
+  audioTarget = (t) => t instanceof HTMLElement && t.closest(".wb-row")?.dataset.kind === "audio";
 let dir = "images",
   listing = 0,
   files = [],
@@ -6056,7 +6171,7 @@ const selection = () => (chosen ? [] : multi ? [...multi] : picked ? [picked] : 
 function showActions() {
   const list = selection();
   $("imgActions").hidden = !list.length;
-  $("imgReplace").hidden = list.length !== 1;
+  $("imgReplace").hidden = list.length !== 1 || !isImg(list[0]);
   $("imgCount").textContent = list.length > 1 ? list.length + " selected" : "";
   const folders = new Set(["images", dir]);
   for (const p of files) {
@@ -6145,18 +6260,13 @@ function draw() {
   const shown = inside
     .filter(
       (p) =>
-        isImg(p) &&
+        ($("picker").classList.contains("managing") || (audioTarget(portraitPickMode) ? isAudio(p) : isImg(p))) &&
         (q ? p.split("/").pop().toLowerCase().includes(q) : !p.slice(dir.length + 1).includes("/")),
     )
     .sort();
   for (const p of shown) {
-    const b = tile(
-      p
-        .split("/")
-        .pop()
-        .replace(/\.[^.]*$/, ""),
-      [p],
-    );
+    const name = p.split("/").pop(),
+      b = isImg(p) ? tile(name.replace(/\.[^.]*$/, ""), [p]) : tile((isAudio(p) ? "♪ " : "📄 ") + name, []);
     if (chosen?.has(p) || multi?.has(p)) b.classList.add("sel");
     b.onclick = () => pick(p, b);
     b.draggable = !chosen;
@@ -6349,7 +6459,11 @@ $("picker").addEventListener("close", () => {
   $("picker").classList.remove("managing");
   $("close").textContent = "Cancel";
 });
-$("add").onclick = () => $("file").click();
+$("add").onclick = () => {
+  $("file").accept = $("picker").classList.contains("managing") ? "" : audioTarget(portraitPickMode) ? "audio/*" : "image/*";
+  $("file").multiple = true;
+  $("file").click();
+};
 $("file").onchange = async () => {
   const list = [...$("file").files];
   $("file").value = "";
@@ -6365,7 +6479,13 @@ $("file").onchange = async () => {
     files.push(...added);
     draw();
     if (added.size < list.length) $("pmsg").textContent = $("status").textContent;
-  } else if (list[0]) upload(list[0], dir, portraitPickMode);
+  } else if (portraitPickMode && list.length > 1) {
+    // only one can go in this slot: upload them all, then let the person choose
+    const added = new Set();
+    for (const f of list) await upload(f, dir, false, added);
+    files.push(...added);
+    draw();
+  } else for (const f of list) await upload(f, dir, portraitPickMode);
 };
 $("folder").onclick = () => {
   const n = (prompt("Folder name") || "").trim().replace(/[\/\\.]+/g, "-");
