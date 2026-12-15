@@ -1812,12 +1812,6 @@ h3,
 .ct-status {
   color: var(--muted);
 }
-#page.is-char:not([data-tab="backstory"]) :is(#rich, #bar) {
-  display: none;
-}
-#page.is-char:not([data-tab="connections"]) #relationshipDetails {
-  display: none;
-}
 
 .ct textarea,.ct input{font-family:inherit}
 .ct-tabs button{background:transparent}
@@ -1903,9 +1897,6 @@ body.locked main{max-width:520px;margin:0 auto;padding-top:12vh}
 #rich .wiki-gallery .g-remove{position:absolute;top:0;right:0;margin:6px 0 0}
 
 /* zone sheet: shares the .ct styles above; these are the extras */
-#page.is-zone :is(#rich, #bar, #relationshipDetails, #subpages) {
-  display: none;
-}
 .zt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:0 0 12px}
 .ct .zt-row input,.ct .zt-row textarea{flex:1 1 12em;width:auto;margin:0}
 .ct .zt-row textarea{flex:3 1 18em;min-height:3em}
@@ -2277,22 +2268,110 @@ main:has(#characterView:not([hidden])){max-width:1180px}
 #bar #colorTools button.swatch.c-purple{color:var(--c-purple)}
 #bar #colorTools button.swatch.c-pink{color:var(--c-pink)}
 /* dividers follow the theme */
-#view hr,#rich hr,#characterView hr{border:0;height:18px;margin:8px 0;background:linear-gradient(var(--accent),var(--accent)) center/100% 2px no-repeat;opacity:.55}
+#view hr,#rich hr,#characterView hr{border:0;height:18px;margin:8px 0;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
 #rich hr{cursor:pointer}
-#rich hr.sel{opacity:1;outline:2px solid var(--accent);border-radius:4px}
+#rich hr.sel{outline:2px solid var(--accent);border-radius:4px}
 #removeRule{position:absolute;z-index:40;width:150px;margin:0}
 #removeRule[hidden]{display:none}
 /* the line sits above Subpages */
 #subpages{border-top:2px solid var(--line);padding-top:16px}
 #side{border-top:0}
 .nav-actions .nav-more summary{border:0;padding:6px 8px;min-height:0}
+
+/* advanced (Markdown) editor and generic blocks */
+#advanced{display:block;width:100%;min-height:60vh;box-sizing:border-box;padding:12px 14px;font:16px/1.55 ui-monospace,Menlo,Consolas,monospace;tab-size:2;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}
+#advanced[hidden]{display:none}
+#bar.is-advanced > :not(#advancedToggle){display:none}
+.wiki-block{margin:14px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;clear:both}
+.wb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px;color:var(--muted)}
+.wb-remove{display:none}
+#rich .wb-remove{display:inline-block;margin:0}
+
+/* infobox, tabs, columns, stats */
+.wb-custom{border:0;padding:0;margin:16px 0;clear:none;display:flow-root}
+.wb-custom > .wb-head{display:none}
+#rich .wb-custom > .wb-head{display:flex}
+#rich .wb-custom{border:1px dashed var(--line);padding:8px 12px;border-radius:10px}
+.wb-tools{display:none}
+#rich .wb-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;color:var(--muted)}
+#rich .wb-tools button,#rich .wb-tools input{margin:0}
+.wb-region{min-height:3em;outline:none}
+#rich .wb-region{padding:6px 8px;border-radius:6px;background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.wb-region > :first-child{margin-top:0}
+/* infobox: a card on the right; the text and tabs flow beside it */
+.wb-infobox{float:right;clear:right;width:min(340px,100%);margin:4px 0 20px 28px;padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 4px #0000001a}
+#rich .wb-infobox{padding:0 0 8px;width:min(420px,100%)}
+.wb-infobox > .wb-head{padding:6px 10px 0}
+.wb-ititle{padding:12px 14px;text-align:center;font-size:1.25rem;font-weight:700;line-height:1.3;background:color-mix(in srgb,var(--accent) 14%,var(--panel));border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+input.wb-ititle{display:block;width:calc(100% - 20px);margin:6px 10px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;font:inherit;font-weight:700}
+.wb-row{display:grid;grid-template-columns:36% 1fr;gap:10px;align-items:start;padding:9px 14px;border-top:1px solid var(--line)}
+.wb-rows > .wb-row:first-child{border-top:0}
+.wb-row > strong{color:var(--muted);font-weight:600}
+.wb-row > div{overflow-wrap:anywhere}
+.wb-row.wb-sec{display:block;text-align:center;padding:8px 14px;background:color-mix(in srgb,var(--fg) 7%,var(--panel))}
+.wb-row.wb-sec > strong{color:var(--fg);font-weight:700;font-size:1.05rem}
+.wb-row.wb-img{display:block;padding:0}
+#view .wb-img img,#rich .wb-img img{display:block;width:100%;height:auto;max-height:480px;margin:0;object-fit:cover;border-radius:0}
+#view .wb-img .wiki-image,#rich .wb-img .wiki-image{display:block;margin:0;float:none;width:100%}
+.wb-row[hidden],.wb-row [hidden]{display:none}
+#rich .wb-row,#rich .wb-row.wb-img,#rich .wb-row.wb-sec{display:grid;grid-template-columns:36% 1fr auto;align-items:center;gap:8px;padding:5px 10px;text-align:left}
+#rich .wb-row.wb-sec,#rich .wb-row.wb-img{grid-template-columns:1fr auto}
+#rich .wb-row:has(.wb-kind){grid-template-columns:1fr 11rem auto}
+#rich .wb-row .wb-opts:not([hidden]){grid-column:1 / 3}
+#rich .wb-row .wb-x{grid-column:-2;grid-row:1}
+.wb-row input,.wb-row select{width:100%;min-width:0;box-sizing:border-box;padding:4px 6px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.wb-row input[readonly]{border-color:transparent;background:transparent;font-weight:600}
+.wb-x,.wb-colx{padding:2px 8px;margin:0}
+.wb-addrow{display:none}
+#rich .wb-addrow{display:block;margin:4px 10px 0}
+/* tabs */
+.wb-tabbar{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 16px;border-bottom:2px solid var(--line)}
+.wb-tab{margin:0 0 -2px;padding:9px 16px;border:0;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;background:none;color:var(--muted);font:inherit;font-weight:500;cursor:pointer}
+.wb-tab:hover{color:var(--fg);background:var(--hover)}
+.wb-tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+/* columns */
+.wb-cols{display:flex;gap:28px;align-items:stretch}
+.wb-col{position:relative;flex:var(--w) 1 0%;min-width:0}
+.wb-split{display:none}
+#rich .wb-cols{gap:0}
+#rich .wb-split{display:block;flex:0 0 16px;cursor:col-resize;position:relative}
+#rich .wb-split::after{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--line)}
+.wb-colx{display:none;position:absolute;top:-12px;right:0;z-index:1}
+#rich .wb-colx{display:block}
+/* stats */
+.wb-statbox{padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.wb-statbox h4{margin:0 0 8px;font-size:1.1rem}
+.wb-stat{display:grid;grid-template-columns:1fr 5rem 3rem;gap:8px;align-items:center;margin:4px 0}
+.wb-stat input,input.wb-title{padding:4px 6px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-width:0}
+input.wb-title{width:100%;margin:0 0 8px;font-weight:700}
+@media (max-width:760px){.wb-cols{flex-direction:column}.wb-col{flex:none}#rich .wb-split{display:none}.wb-infobox{float:none;width:100%;margin:0 0 18px}}
+
+/* editing tabs: use the full width, below the infobox */
+#rich figure[data-block="tabs"]{clear:both}
+.wb-statbox{max-width:560px}
+
+/* wider pages with infoboxes; one-row tab tools; block move buttons */
+main:has(.wb-infobox){max-width:1180px}
+.wb-infobox{width:min(380px,100%)}
+#rich .wb-tabs > .wb-tools,#rich figure[data-block="tabs"] > .wb-tools{flex-wrap:nowrap}
+#rich .wb-tools .wb-name{flex:1;min-width:6rem}
+#rich figure[data-block="tabs"] > .wb-tabbar{margin-bottom:8px}
+.wb-move{display:none}
+#rich .wb-move{display:inline-flex;gap:4px;margin:0 8px 0 auto}
+#rich .wb-head{display:flex;align-items:center}
+
+.wb-grip{display:none}
+#rich .wb-row{position:relative}
+#rich .wb-grip{display:block;position:absolute;left:-14px;top:50%;transform:translateY(-50%);cursor:grab;touch-action:none;color:var(--muted);user-select:none}
+#rich .wb-infobox{overflow:visible}
+.wb-dragging{opacity:.5;background:var(--hover)}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
   <div class="nav-search-wrap"><input id="search" type="search" placeholder="Search…" aria-label="Search pages"></div>
-  <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button><details class="nav-more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" stroke-linecap="round"/></svg>More</summary><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="imagesButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Images</button></details></div>
+  <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button><details class="nav-more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" stroke-linecap="round"/></svg>More</summary><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="imagesButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Images</button><button id="templatesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/></svg>Templates</button><button id="typesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Categories</button></details></div>
   <div class="nav-section-head">Pages <span id="navTotal"></span></div><div id="list"></div>
-  <div class="nav-bottom"><button id="typesButton" type="button" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Categories</button><button id="setup" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button></div>
+  <div class="nav-bottom"><button id="setup" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button></div>
 </nav>
 <main><div class="topbar"><button id="sidebarToggle" class="icon-btn" type="button" aria-expanded="true" aria-label="Show or hide sidebar" title="Show or hide sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button><div id="status"></div><div id="syncStatus" aria-live="polite">Syncing with GitHub…</div></div>
 <section id="home" hidden>
@@ -2319,14 +2398,14 @@ main:has(#characterView:not([hidden])){max-width:1180px}
 <p><label id="catrow">Category <select id="cat"><option value="">None</option><option value="companies">Companies</option><option value="characters">Characters</option><option value="zones">Zones</option><option value="society">Society</option><option value="basics">Basics</option></select></label><span id="catname"></span></p>
 <div id="propGrid"><div id="catDetails"></div>
 <div id="properties" hidden><label>Aliases<input id="aliasesProperty" placeholder="Other names, separated by commas"></label><label>Zone<input id="zoneProperty" placeholder="e.g. Kappa"></label><label>Tags<input id="tagsProperty" placeholder="Separate tags with commas"></label></div>
-<div id="moreDetails"><label>Canon status<select id="canonStatus"><option value="">Not set</option><option value="canon">Canon</option><option value="provisional">Provisional</option><option value="non-canon">Non-canon</option></select></label><label>Development status<select id="developmentStatus"><option value="">Not set</option><option value="established">Established</option><option value="in-development">In development</option><option value="needs-review">Needs review</option><option value="idea">Idea</option></select></label><label>Affiliations<input id="affiliationsProperty" placeholder="Separate affiliations with commas"></label><label>Parent page<input id="parentProperty" list="pageNames" placeholder="Optional parent page"></label></div>
+<div id="moreDetails"><label>Canon status<select id="canonStatus"><option value="">Not set</option><option value="canon">Canon</option><option value="provisional">Provisional</option><option value="non-canon">Non-canon</option></select></label><label>Development status<select id="developmentStatus"><option value="">Not set</option><option value="established">Established</option><option value="in-development">In development</option><option value="needs-review">Needs review</option><option value="idea">Idea</option></select></label><label>Affiliations<input id="affiliationsProperty" placeholder="Separate affiliations with commas"></label><label>Template<select id="templateProperty"><option value="">None</option></select> <button id="templateEdit" type="button" hidden>Edit template</button></label><label>Parent page<input id="parentProperty" list="pageNames" placeholder="Optional parent page"></label></div>
 </div>
 <button id="editProps" type="button">Edit properties</button>
 </details>
 <details id="relationshipDetails" class="editor-details" hidden><summary>Relationships</summary>
 <div id="relationshipEditor" hidden><p>Connections also appear on the target page.</p><div id="relationshipRows"></div><datalist id="pageNames"></datalist><button id="addRelationship" type="button">+ Add relationship</button></div></details>
-<div id="bar" hidden><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div><button type="button" data-color="red" class="swatch c-red" title="Red" aria-label="Red">A</button><button type="button" data-color="orange" class="swatch c-orange" title="Orange" aria-label="Orange">A</button><button type="button" data-color="yellow" class="swatch c-yellow" title="Yellow" aria-label="Yellow">A</button><button type="button" data-color="green" class="swatch c-green" title="Green" aria-label="Green">A</button><button type="button" data-color="blue" class="swatch c-blue" title="Blue" aria-label="Blue">A</button><button type="button" data-color="purple" class="swatch c-purple" title="Purple" aria-label="Purple">A</button><button type="button" data-color="pink" class="swatch c-pink" title="Pink" aria-label="Pink">A</button><button type="button" data-color="" title="Remove colour">Clear</button></div></details><button id="extLink" type="button">Web link</button><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><button id="galleryButton" type="button">Gallery</button><button id="tableButton" type="button">Table</button><details id="moreTools"><summary>More</summary><div><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><button data-c="strikeThrough"><s>Strike</s></button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button data-b="blockquote">Quote</button><button id="tocButton" type="button">Table of contents</button><button id="insertRule">Divider</button><button data-c="removeFormat">Clear format</button></div></details><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div>
-<section id="characterEditor" hidden></section><div id="characterView" hidden></div><div id="view"></div><div id="rich" contenteditable="true" hidden></div><section id="subpages" class="subpages" hidden><div class="subpages-head"><h2>Subpages</h2><button id="addSubpage" type="button">+ New subpage</button></div><div id="subpageList"></div></section><div id="side"></div></section><button id="removeRule" type="button" hidden>Remove divider</button>
+<div id="bar" hidden><button id="advancedToggle" type="button" title="Edit this page as Markdown text">Advanced editor</button><span class="tool-spacer" aria-hidden="true"></span><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div><button type="button" data-color="red" class="swatch c-red" title="Red" aria-label="Red">A</button><button type="button" data-color="orange" class="swatch c-orange" title="Orange" aria-label="Orange">A</button><button type="button" data-color="yellow" class="swatch c-yellow" title="Yellow" aria-label="Yellow">A</button><button type="button" data-color="green" class="swatch c-green" title="Green" aria-label="Green">A</button><button type="button" data-color="blue" class="swatch c-blue" title="Blue" aria-label="Blue">A</button><button type="button" data-color="purple" class="swatch c-purple" title="Purple" aria-label="Purple">A</button><button type="button" data-color="pink" class="swatch c-pink" title="Pink" aria-label="Pink">A</button><button type="button" data-color="" title="Remove colour">Clear</button></div></details><button id="extLink" type="button">Web link</button><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><button id="galleryButton" type="button">Gallery</button><button id="tableButton" type="button">Table</button><button id="blockInfobox" type="button">Infobox</button><button id="blockTabs" type="button">Tabs</button><button id="blockColumns" type="button">Columns</button><button id="blockStats" type="button">Stats</button><details id="moreTools"><summary>More</summary><div><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><button data-c="strikeThrough"><s>Strike</s></button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button data-b="blockquote">Quote</button><button id="tocButton" type="button">Table of contents</button><button id="insertRule">Divider</button><button data-c="removeFormat">Clear format</button></div></details><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div>
+<section id="characterEditor" hidden></section><div id="characterView" hidden></div><div id="view"></div><div id="rich" contenteditable="true" hidden></div><textarea id="advanced" spellcheck="false" aria-label="Page Markdown" hidden></textarea><section id="subpages" class="subpages" hidden><div class="subpages-head"><h2>Subpages</h2><button id="addSubpage" type="button">+ New subpage</button></div><div id="subpageList"></div></section><div id="side"></div></section><button id="removeRule" type="button" hidden>Remove divider</button>
 <div id="sug" hidden></div><div id="peek" role="tooltip" hidden></div><div id="dropline" hidden></div>
 </main>
 <dialog id="picker"><input id="isearch" placeholder="Search images"><div id="path"><button id="up">← Back</button><span id="where"></span><button id="multiToggle" type="button">Select several</button></div><p id="pmsg"></p><div id="grid"></div>
@@ -2483,7 +2562,6 @@ const imgTag = (alt, src, opts = {}) => {
     : `<img alt="${esc(alt)}" data-path="${esc(src)}">`;
   return `<figure class="wiki-image" data-width="${width}" data-align="${align}" style="width:${width}%" contenteditable="false">${img}</figure>`;
 };
-const imagePattern = /!\[([^\]]*)\]\(([^\s)]+)\)(?:\{([^}]*)\})?/g;
 function parseImageOptions(raw = "") {
   const o = {};
   for (const m of raw.matchAll(/(width|align|caption)=(?:"([^"]*)"|'([^']*)'|([^\s]+))/g))
@@ -2543,7 +2621,20 @@ function md(src) {
   const isSep = (line) => /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line);
   while (i < lines.length) {
     const line = lines[i],
+      open = line.match(BLOCK_OPEN),
       fence = line.match(/^```([^`]*)$/);
+    if (open) {
+      const depth = open[1].length,
+        inner = [];
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() !== ":".repeat(depth)) inner.push(lines[j++]);
+      if (j < lines.length) {
+        close();
+        out += blockHtml(depth, open[2], open[3], inner.join("\n"));
+        i = j + 1;
+        continue;
+      }
+    }
     if (fence) {
       close();
       const code = [];
@@ -2604,6 +2695,481 @@ function md(src) {
   close();
   return out;
 }
+/* Blocks are written  :::name attributes ... :::  and nest by using more colons for the inner one.
+   Each kind of block registers itself in BLOCKS with  html({depth, name, attrs, src})  and  md(figure).
+   Until it does, a block is kept exactly as written and shown as a preview, so nothing is ever lost. */
+const BLOCKS = {};
+const BLOCK_OPEN = /^(:{3,})[ \t]*([a-z][\w-]*)[ \t]*(.*?)\s*$/;
+function blockHtml(depth, name, attrs, src) {
+  const custom = BLOCKS[name]?.html;
+  if (custom) return custom({ depth, name, attrs, src });
+  return `<figure class="wiki-block" data-block="${esc(name)}" data-depth="${depth}" data-attrs="${esc(attrs)}" data-src="${esc(src)}" contenteditable="false"><div class="wb-head"><span>${esc(name[0].toUpperCase() + name.slice(1))} block</span><button type="button" class="wb-remove">Remove</button></div><div class="wb-body">${md(src)}</div></figure>`;
+}
+function blockMd(fig) {
+  const custom = BLOCKS[fig.dataset.block]?.md;
+  if (custom) return custom(fig);
+  const colons = ":".repeat(Number(fig.dataset.depth) || 3);
+  return [colons + fig.dataset.block + (fig.dataset.attrs ? " " + fig.dataset.attrs : ""), fig.dataset.src, colons].filter((l, i) => i !== 1 || l).join("\n");
+}
+/* ---- Infobox, Tabs and Columns ----
+   Saved as  :::infobox (Label: value lines)  /  :::tabs with ::::tab Name  /  :::columns 50 50 with ::::col.
+   md() builds read-only HTML; upgradeBlocks() makes it editable inside the page editor.
+   Writing back, blockLevel is the colon count for the block being saved (children use +1, their contents +2). */
+let blockLevel = 3;
+const nested = (level, fn) => {
+  const old = blockLevel;
+  blockLevel = level;
+  try {
+    return fn();
+  } finally {
+    blockLevel = old;
+  }
+};
+function children(src, depth, name) {
+  const lines = src.split(/\r?\n/),
+    out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(BLOCK_OPEN);
+    if (!m || m[1].length !== depth + 1 || m[2] !== name) continue;
+    const body = [];
+    let j = i + 1;
+    while (j < lines.length && lines[j].trim() !== m[1]) body.push(lines[j++]);
+    out.push({ attrs: m[3], body: body.join("\n") });
+    i = j;
+  }
+  return out;
+}
+const regionHtml = (body, cls = "", attrs = "") => {
+  const h = md(body) || "<p><br></p>";
+  return `<div class="wb-region ${cls}" data-edit${attrs}>${/<\/(table|pre|figure)>$/.test(h) ? h + "<p><br></p>" : h}</div>`;
+};
+const blockFig = (name, depth, extra, inner) =>
+  `<figure class="wiki-block wb-custom wb-${name}" data-block="${name}" data-depth="${depth}"${extra} contenteditable="false"><div class="wb-head"><span>${name[0].toUpperCase() + name.slice(1)}</span><button type="button" class="wb-remove">Remove</button></div>${inner}</figure>`;
+const kids = (f, sel) => [...f.querySelectorAll(":scope > " + sel)];
+const textOf = (region) => region.textContent.trim();
+
+/* ---- Templates: a template is a page (templates/<Name>.md) holding an infobox and tabs.
+   Rows and tabs carry ids ({id=x kind=select options="a;b"}) so renaming never loses values.
+   A page stores only its own values; applyTemplate() merges the template in whenever the page opens. ---- */
+const newId = () => Math.random().toString(36).slice(2, 7);
+const TAG_HEAD = /^\{([^}]*)\}[ \t]*/, TAG_TAIL = /[ \t]*\{([^}]*)\}[ \t]*$/;
+function readPairs(s) {
+  const o = {};
+  for (const m of s.matchAll(/(\w+)=("[^"]*"|\S+)/g)) o[m[1]] = m[2].replace(/^"|"$/g, "");
+  return o;
+}
+function writePairs(o) {
+  const p = Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== "").map(([k, v]) => {
+    v = String(v).replace(/["}\n]/g, "");
+    return k + "=" + (/[\s;]/.test(v) ? '"' + v + '"' : v);
+  });
+  return p.length ? "{" + p.join(" ") + "}" : "";
+}
+function parseRow(line) {
+  const h = line.match(TAG_HEAD), rest = h ? line.slice(h[0].length) : line, m = rest.match(/^([^:]*?):[ \t]?(.*)$/);
+  return { tag: h ? readPairs(h[1]) : {}, label: (m ? m[1] : rest).trim(), value: m ? m[2].trim() : "" };
+}
+const rowKey = (r) => r.tag.id || "l:" + r.label.toLowerCase();
+const rowLine = (r, tag) => (writePairs(tag) ? writePairs(tag) + " " : "") + r.label + ": " + r.value;
+function mergeInfobox(pageSrc, tplSrc) {
+  const rows = (s) => s.split("\n").filter((l) => l.trim()).map(parseRow),
+    t = rows(tplSrc), p = rows(pageSrc), tk = new Map(t.map((r) => [rowKey(r), r])), pk = new Set(p.map(rowKey));
+  // the page's own order wins; template rows it lacks go in after the row that precedes them in the template
+  const out = p.map((r) => (tk.has(rowKey(r)) ? { label: tk.get(rowKey(r)).label, value: r.value, tag: tk.get(rowKey(r)).tag } : { label: r.label, value: r.value, tag: r.tag.id ? { ...r.tag, hide: 1 } : r.tag }));
+  t.forEach((r, i) => {
+    if (pk.has(rowKey(r))) return;
+    const prev = i ? out.findIndex((o) => (o.tag.id ? o.tag.id : "l:" + o.label.toLowerCase()) === rowKey(t[i - 1])) : -1;
+    out.splice(prev + 1, 0, { label: r.label, value: "", tag: r.tag });
+  });
+  return out.map((r) => rowLine(r, r.tag)).join("\n");
+}
+function tabInfo(t) {
+  const m = t.attrs.match(TAG_TAIL);
+  return { name: (m ? t.attrs.slice(0, m.index) : t.attrs).trim() || "Tab", tag: m ? readPairs(m[1]) : {}, body: t.body };
+}
+function mergeTabs(pageSrc, tplSrc, depth) {
+  const t = children(tplSrc, depth, "tab").map(tabInfo), p = children(pageSrc, depth, "tab").map(tabInfo),
+    used = new Set(), out = [], c = ":".repeat(depth + 1);
+  const add = (name, tag, body) => out.push(c + "tab " + name + (writePairs(tag) ? " " + writePairs(tag) : ""), ...(body ? [body] : []), c);
+  for (const x of t) {
+    const i = p.findIndex((y, k) => !used.has(k) && (x.tag.id ? y.tag.id === x.tag.id : !y.tag.id && y.name.toLowerCase() === x.name.toLowerCase()));
+    if (i >= 0) used.add(i);
+    add(x.name, x.tag, i >= 0 ? p[i].body : x.body);
+  }
+  p.forEach((y, k) => { if (!used.has(k)) add(y.name, {}, y.body); });
+  return out.join("\n");
+}
+function findBlock(lines, name) {
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(BLOCK_OPEN);
+    if (!m || m[1].length !== 3 || m[2] !== name) continue;
+    let j = i + 1;
+    while (j < lines.length && lines[j].trim() !== m[1]) j++;
+    return j < lines.length ? { start: i, end: j, attrs: m[3], src: lines.slice(i + 1, j).join("\n") } : null;
+  }
+  return null;
+}
+function applyTemplate(body, tplBody) {
+  let lines = body.split("\n");
+  const tl = tplBody.split("\n");
+  for (const name of ["infobox", "tabs"]) {
+    const t = findBlock(tl, name);
+    if (!t) continue;
+    const p = findBlock(lines, name),
+      src = name === "infobox" ? mergeInfobox(p?.src || "", t.src) : mergeTabs(p?.src || "", t.src, 3),
+      attrs = p?.attrs || t.attrs,
+      block = [":::" + name + (attrs ? " " + attrs : ""), ...(src ? [src] : []), ":::"];
+    if (p) lines.splice(p.start, p.end - p.start + 1, ...block);
+    else if (name === "infobox") lines = [...block, "", ...lines];
+    else lines = [...lines, ...(lines.length && lines.at(-1).trim() ? [""] : []), ...block];
+  }
+  return lines.join("\n");
+}
+const NEW_TEMPLATE = ":::infobox\n{id=type1} Type: \n:::\n\n:::tabs\n::::tab Overview {id=tab1}\n::::\n::::tab Details {id=tab2}\n::::\n:::";
+let templateNames = [], tplCache = {};
+const pageBody = (o) => (o.meta.template && tplCache[o.meta.template] != null ? applyTemplate(o.body, parse(tplCache[o.meta.template]).body) : o.body);
+async function loadTemplateFor(name) {
+  if (!name || isTpl(cur)) return;
+  try { tplCache[name] = unb64((await api("/contents/templates/" + encodeURIComponent(name) + ".md")).content); } catch (e) {}
+}
+async function loadTemplateNames() {
+  try { templateNames = (await api("/contents/templates")).filter((f) => f.name.endsWith(".md")).map((f) => f.name.slice(0, -3)).filter((n) => !CATS.includes(n)); } catch (e) {}
+  fillTemplateSelect();
+}
+function fillTemplateSelect(v = $("templateProperty").value) {
+  const sel = $("templateProperty"), names = templateNames.includes(v) || !v ? templateNames : [...templateNames, v];
+  sel.replaceChildren(new Option("None", ""), ...names.map((n) => new Option(n, n)), new Option("+ New template…", "\u0000new"));
+  sel.value = v || "";
+  $("templateEdit").hidden = !v;
+}
+const ROW_KINDS = [["text", "Text"], ["select", "Dropdown"], ["link", "Page link"], ["image", "Image"], ["heading", "Section heading"]];
+const infoTitle = () => (isTpl(cur) ? cur.slice(10) : cur) || "";
+function infoControl(kind, options, value) {
+  let v;
+  if (kind === "select") {
+    v = document.createElement("select");
+    const opts = (options || "").split(";").map((x) => x.trim()).filter(Boolean);
+    if (value && !opts.includes(value)) opts.push(value);
+    v.add(new Option("—", ""));
+    opts.forEach((o) => v.add(new Option(o, o)));
+    v.value = value;
+  } else {
+    v = document.createElement("input");
+    v.value = value;
+    v.placeholder = kind === "link" ? "Page name" : kind === "image" ? "images/…" : "Value";
+    if (kind === "link") v.setAttribute("list", "pageNames");
+  }
+  v.className = "wb-v";
+  return v;
+}
+function infoRow(label = "", value = "", tag = {}) {
+  const tpl = isTpl(cur), locked = !tpl && !!tag.id, kind = tag.kind || "text",
+    row = make("div", "wb-row" + (kind === "heading" ? " wb-sec" : kind === "image" ? " wb-img" : "")), l = make("input", "wb-l"), x = make("button", "wb-x", "✕");
+  row.dataset.id = tag.id || (tpl ? newId() : "");
+  row.dataset.kind = kind;
+  row.dataset.options = tag.options || "";
+  row.hidden = !!tag.hide;
+  l.placeholder = kind === "heading" ? "Section title" : "Label";
+  l.value = label;
+  l.readOnly = locked;
+  x.type = "button";
+  x.title = "Remove row";
+  x.hidden = locked;
+  const grip = make("span", "wb-grip", "⠿");
+  grip.title = "Drag to move";
+  row.append(grip, l);
+  if (tpl) {
+    const k = make("select", "wb-kind"), o = make("input", "wb-opts");
+    ROW_KINDS.forEach(([v, n]) => k.add(new Option(n, v)));
+    k.value = kind;
+    k.title = "Field type";
+    o.placeholder = "Options, separated by ;";
+    o.value = tag.options || "";
+    o.hidden = kind !== "select";
+    row.append(k, o);
+  } else if (kind !== "heading") row.append(infoControl(kind, tag.options, value));
+  row.append(x);
+  return row;
+}
+document.addEventListener("change", (e) => {
+  if (e.target.matches?.(".wb-kind")) {
+    const row = e.target.parentNode;
+    row.querySelector(".wb-opts").hidden = e.target.value !== "select";
+    row.classList.toggle("wb-sec", e.target.value === "heading");
+    row.classList.toggle("wb-img", e.target.value === "image");
+  }
+});
+BLOCKS.infobox = {
+  html({ depth, attrs, src }) {
+    const all = src.split("\n").filter((l) => l.trim()).map(parseRow), tpl = isTpl(cur);
+    let shown = all.filter((r) => !r.tag.hide && (tpl || r.tag.kind === "heading" || r.value || !r.tag.id));
+    if (!tpl) shown = shown.filter((r, i) => r.tag.kind !== "heading" || (shown[i + 1] && shown[i + 1].tag.kind !== "heading"));
+    const val = (r) => (r.tag.kind === "link" && r.value ? inline(`[[${r.value}]]`) : r.tag.kind === "image" && r.value ? inline(`![${esc(r.label)}](${r.value})`) : inline(r.value));
+    const row = (r) =>
+      r.tag.kind === "heading" ? `<div class="wb-row wb-sec"><strong>${esc(r.label)}</strong></div>`
+      : r.tag.kind === "image" ? `<div class="wb-row wb-img">${val(r)}</div>`
+      : `<div class="wb-row"><strong>${esc(r.label)}</strong><div>${val(r)}</div></div>`;
+    return blockFig("infobox", depth, ` data-rows="${esc(JSON.stringify(all))}" data-title="${esc(attrs)}"`,
+      `<div class="wb-ititle">${esc(attrs || infoTitle())}</div><div class="wb-rows">${shown.map(row).join("")}</div>`);
+  },
+  edit(f) {
+    const box = f.querySelector(".wb-rows");
+    box.replaceChildren(...JSON.parse(f.dataset.rows || "[]").map((r) => infoRow(r.label, r.value, r.tag)));
+    const t = make("input", "wb-ititle");
+    t.value = f.dataset.title || "";
+    t.placeholder = infoTitle() || "Title";
+    t.setAttribute("aria-label", "Infobox title (blank uses the page name)");
+    f.querySelector(".wb-ititle").replaceWith(t);
+    const add = make("button", "wb-addrow", "+ Add row");
+    add.type = "button";
+    box.after(add);
+  },
+  md(f) {
+    const colons = ":".repeat(blockLevel), tpl = isTpl(cur),
+      rows = [...f.querySelectorAll(".wb-row")].map((r) => {
+        const id = r.dataset.id, label = r.querySelector(".wb-l").value.replace(/:/g, "").trim();
+        if (!tpl && r.dataset.id && r.dataset.kind === "heading") return { label, value: "", tag: { id, kind: "heading" } };
+        if (tpl) {
+          const kind = r.querySelector(".wb-kind").value;
+          return { label, value: "", tag: { id, kind: kind === "text" ? "" : kind, options: kind === "select" ? r.querySelector(".wb-opts").value : "" } };
+        }
+        return { label, value: r.querySelector(".wb-v").value.replace(/\s*\n\s*/g, " ").trim(), tag: id ? { id, hide: r.hidden ? 1 : "" } : r.dataset.kind !== "text" ? { kind: r.dataset.kind, options: r.dataset.options } : {} };
+      }).filter((r) => !r.skip && (tpl ? r.label : r.tag.id || r.label || r.value));
+    const title = f.querySelector(".wb-ititle")?.value.trim();
+    return [colons + "infobox" + (title ? " " + title : ""), ...rows.map((r) => rowLine(r, r.tag)), colons].join("\n");
+  },
+};
+
+/* ---- Stats: one block with all nine stats. Every stat starts at 5; the modifier is the value minus 5. ---- */
+const statLine = (k, v) => {
+  const n = Math.max(0, Math.min(10, v)), key = k.toLowerCase();
+  return `<div class="ct-bar"><span>${esc(k)}</span><div class="ct-track"><i style="width:${n * 10}%;background:${STAT_COLOR[key] || "var(--fg)"}"></i></div><strong>${v}</strong><span class="ct-mod">${statMod(v)}</span></div>`;
+};
+BLOCKS.stats = {
+  html({ depth, attrs, src }) {
+    const rows = src.split("\n").filter((l) => l.trim()).map((l) => {
+      const m = l.match(/^([^:]*?):[ \t]*(\d*)/);
+      return [(m ? m[1] : l).trim(), m && m[2] !== "" ? Number(m[2]) : STAT_BASE];
+    });
+    return blockFig("stats", depth, ` data-title="${esc(attrs || "Stats")}" data-rows="${esc(JSON.stringify(rows))}"`,
+      `<div class="wb-statbox"><h4>${esc(attrs || "Stats")}</h4><div class="wb-stats">${rows.map(([k, v]) => statLine(k, v)).join("")}</div><p class="ct-total">${rows.reduce((a, r) => a + r[1], 0)} of ${rows.length * STAT_BASE} points used</p></div>`);
+  },
+  edit(f) {
+    const box = f.querySelector(".wb-stats");
+    box.replaceChildren(...JSON.parse(f.dataset.rows).map(([k, v]) => {
+      const row = make("div", "wb-stat"), l = make("input", "wb-l"), n = make("input", "wb-n"), mod = make("span", "ct-mod", statMod(v));
+      l.value = k;
+      n.type = "number";
+      n.min = 0;
+      n.max = 10;
+      n.value = v;
+      row.append(l, n, mod);
+      return row;
+    }));
+    const t = make("input", "wb-title");
+    t.value = f.dataset.title;
+    t.setAttribute("aria-label", "Stat group name");
+    f.querySelector("h4").replaceWith(t);
+  },
+  md(f) {
+    const c = ":".repeat(blockLevel), rows = [...f.querySelectorAll(".wb-stat")].map((r) => r.querySelector(".wb-l").value.replace(/:/g, "").trim() + ": " + (r.querySelector(".wb-n").value || STAT_BASE));
+    return [c + "stats " + (f.querySelector(".wb-title")?.value.trim() || "Stats"), ...rows, c].join("\n");
+  },
+};
+document.addEventListener("input", (e) => {
+  if (!e.target.matches?.(".wb-n")) return;
+  e.target.nextElementSibling.textContent = statMod(e.target.value);
+});
+$("blockStats").onclick = () => {
+  addBlock("stats", "Stats", STATS.map((k) => cap(k) + ": " + STAT_BASE).join("\n"));
+};
+BLOCKS.tabs = {
+  html({ depth, src }) {
+    const tabs = children(src, depth, "tab").map(tabInfo);
+    if (!tabs.length) tabs.push({ name: "Tab", body: "" });
+    return blockFig("tabs", depth, "",
+      `<div class="wb-tabbar">${tabs.map((t, i) => `<button type="button" class="wb-tab${i ? "" : " on"}" data-id="${esc(t.tag.id || (isTpl(cur) ? newId() : ""))}">${esc(t.name)}</button>`).join("")}</div>` +
+      `<div class="wb-tools"><input class="wb-name" aria-label="Tab name" value="${esc(tabs[0].name)}"><button type="button" class="wb-left" title="Move tab left">←</button><button type="button" class="wb-right" title="Move tab right">→</button><button type="button" class="wb-deltab">Delete tab</button><button type="button" class="wb-addtab">+ Tab</button></div>` +
+      tabs.map((t, i) => regionHtml(t.body, "wb-panel", i ? " hidden" : "")).join(""));
+  },
+  md(f) {
+    const d = blockLevel,
+      tabs = kids(f, ".wb-tabbar > .wb-tab"),
+      panels = kids(f, ".wb-panel"),
+      out = [":".repeat(d) + "tabs"];
+    tabs.forEach((t, i) => {
+      out.push(":".repeat(d + 1) + "tab " + (t.textContent.trim() || "Tab") + (t.dataset.id ? " {id=" + t.dataset.id + "}" : ""));
+      const body = nested(d + 2, () => toMd(panels[i]));
+      if (body) out.push(body);
+      out.push(":".repeat(d + 1));
+    });
+    return [...out, ":".repeat(d)].join("\n");
+  },
+};
+function showTab(f, i) {
+  const tabs = kids(f, ".wb-tabbar > .wb-tab"),
+    name = f.querySelector(":scope > .wb-tools .wb-name");
+  tabs.forEach((t, k) => t.classList.toggle("on", k === i));
+  kids(f, ".wb-panel").forEach((p, k) => (p.hidden = k !== i));
+  if (name && tabs[i]) {
+    name.value = tabs[i].textContent;
+    name.readOnly = lockedTab(f, i);
+  }
+}
+const lockedTab = (f, i) => !isTpl(cur) && !!kids(f, ".wb-tabbar > .wb-tab")[i]?.dataset.id;
+const tabLockMsg = () => say("This tab comes from the template. Change it in the template.");
+const activeTab = (f) => kids(f, ".wb-tabbar > .wb-tab").findIndex((t) => t.classList.contains("on"));
+
+const colHtml = (body, w) => `<div class="wb-col" style="--w:${w}"><button type="button" class="wb-colx" title="Remove this column">✕</button>${regionHtml(body)}</div>`;
+const SPLIT = '<div class="wb-split" contenteditable="false" title="Drag to resize"></div>';
+BLOCKS.columns = {
+  html({ depth, attrs, src }) {
+    const cols = children(src, depth, "col");
+    if (!cols.length) cols.push({ body: "" });
+    let w = attrs.split(/\s+/).map(Number).filter(Boolean);
+    if (w.length !== cols.length || w.some((x) => x < 5)) w = cols.map(() => 100 / cols.length);
+    return blockFig("columns", depth, "",
+      `<div class="wb-tools"><button type="button" class="wb-addcol">+ Column</button><span>Drag the lines between columns to resize.</span></div>` +
+      `<div class="wb-cols">${cols.map((c, i) => (i ? SPLIT : "") + colHtml(c.body, w[i])).join("")}</div>`);
+  },
+  md(f) {
+    const d = blockLevel,
+      cols = kids(f, ".wb-cols > .wb-col"),
+      w = cols.map((c) => Math.round(parseFloat(c.style.getPropertyValue("--w")) || 100 / cols.length));
+    w[w.length - 1] += 100 - w.reduce((a, b) => a + b, 0);
+    const out = [":".repeat(d) + "columns " + w.join(" ")];
+    for (const c of cols) {
+      out.push(":".repeat(d + 1) + "col");
+      const body = nested(d + 2, () => toMd(c.querySelector(":scope > .wb-region")));
+      if (body) out.push(body);
+      out.push(":".repeat(d + 1));
+    }
+    return [...out, ":".repeat(d)].join("\n");
+  },
+};
+const equalize = (f) => {
+  const cols = kids(f, ".wb-cols > .wb-col");
+  cols.forEach((c) => c.style.setProperty("--w", 100 / cols.length));
+};
+function upgradeBlocks(root) {
+  root.querySelectorAll("figure.wiki-block:not([data-ed])").forEach((f) => {
+    f.dataset.ed = "1";
+    BLOCKS[f.dataset.block]?.edit?.(f);
+  });
+  root.querySelectorAll("[data-edit]").forEach((r) => r.setAttribute("contenteditable", "true"));
+}
+function addBlock(name, attrs, src) {
+  const box = $("rich"),
+    sel = getSelection(),
+    at = sel.rangeCount && box.contains(sel.anchorNode) ? sel.anchorNode : null;
+  let host = at && (at.nodeType === 1 ? at : at.parentElement).closest(".wb-region"),
+    top = at;
+  if (!host || !box.contains(host)) host = box;
+  while (top && top.parentNode !== host) top = top.parentNode;
+  const tpl = document.createElement("template");
+  tpl.innerHTML = blockHtml(3, name, attrs, src);
+  const node = tpl.content.firstElementChild;
+  if (top) top.after(node);
+  else host.append(node);
+  if (!node.nextElementSibling) node.after(Object.assign(document.createElement("p"), { innerHTML: "<br>" }));
+  upgradeBlocks(box);
+  node.scrollIntoView({ block: "nearest" });
+  edited_();
+}
+$("blockInfobox").onclick = () => addBlock("infobox", "", "Type:\nLocation:\nStatus:");
+$("blockTabs").onclick = () => addBlock("tabs", "", "::::tab Overview\n::::\n::::tab Details\n::::");
+$("blockColumns").onclick = () => addBlock("columns", "50 50", "::::col\n::::\n::::col\n::::");
+/* clicks work in both reading and editing; the rest only inside the editor */
+document.addEventListener("click", (e) => {
+  const t = e.target instanceof Element ? e.target : null;
+  if (!t) return;
+  const tab = t.closest(".wb-tab");
+  if (tab) return showTab(tab.closest(".wb-tabs"), [...tab.parentNode.children].indexOf(tab));
+  if (!t.closest("#rich")) return;
+  const f = t.closest(".wb-custom"),
+    has = (c) => t.closest("." + c);
+  if (!f) return;
+  const inner = t.closest(".wb-custom") === f;
+  if (has("wb-addrow") && inner) {
+    const row = infoRow();
+    f.querySelector(".wb-rows").append(row);
+    row.querySelector("input").focus();
+  } else if (has("wb-x")) has("wb-row").remove();
+  else if (has("wb-addtab")) {
+    const bar = f.querySelector(":scope > .wb-tabbar"),
+      b = make("button", "wb-tab", "New tab");
+    b.type = "button";
+    if (isTpl(cur)) b.dataset.id = newId();
+    bar.append(b);
+    const panel = Object.assign(document.createElement("div"), { className: "wb-region wb-panel", hidden: true, innerHTML: "<p><br></p>" });
+    panel.dataset.edit = "";
+    kids(f, ".wb-panel").at(-1).after(panel);
+    upgradeBlocks(f);
+    showTab(f, kids(f, ".wb-tabbar > .wb-tab").length - 1);
+    f.querySelector(".wb-name").select();
+  } else if (has("wb-deltab")) {
+    const i = activeTab(f),
+      panel = kids(f, ".wb-panel")[i];
+    if (lockedTab(f, i)) return tabLockMsg();
+    if (kids(f, ".wb-tabbar > .wb-tab").length < 2) return;
+    if (textOf(panel) && !confirm("Delete this tab and everything in it?")) return;
+    kids(f, ".wb-tabbar > .wb-tab")[i].remove();
+    panel.remove();
+    showTab(f, Math.max(0, i - 1));
+  } else if (has("wb-left") || has("wb-right")) {
+    const i = activeTab(f),
+      tabs = kids(f, ".wb-tabbar > .wb-tab"),
+      panels = kids(f, ".wb-panel"),
+      left = !!has("wb-left");
+    if (lockedTab(f, i)) return tabLockMsg();
+    if (left ? i < 1 : i > tabs.length - 2) return;
+    const j = left ? i - 1 : i + 1;
+    (left ? tabs[j] : tabs[i]).before(left ? tabs[i] : tabs[j]);
+    (left ? panels[j] : panels[i]).before(left ? panels[i] : panels[j]);
+  } else if (has("wb-addcol")) {
+    const wrap = f.querySelector(":scope > .wb-cols");
+    if (kids(f, ".wb-cols > .wb-col").length >= 4) return;
+    wrap.insertAdjacentHTML("beforeend", SPLIT + colHtml("", 25));
+    upgradeBlocks(f);
+    equalize(f);
+  } else if (has("wb-colx")) {
+    const col = has("wb-col");
+    if (kids(f, ".wb-cols > .wb-col").length < 2) return;
+    if (textOf(col) && !confirm("Remove this column and everything in it?")) return;
+    (col.previousElementSibling || col.nextElementSibling).remove();
+    col.remove();
+    equalize(f);
+  } else return;
+  edited_();
+});
+document.addEventListener("input", (e) => {
+  if (!e.target.matches?.(".wb-name")) return;
+  const f = e.target.closest(".wb-tabs"),
+    tab = kids(f, ".wb-tabbar > .wb-tab")[activeTab(f)];
+  if (tab) tab.textContent = e.target.value || "Tab";
+});
+document.addEventListener("pointerdown", (e) => {
+  const s = e.target instanceof Element && e.target.closest(".wb-split");
+  if (!s || !s.closest("#rich")) return;
+  e.preventDefault();
+  const a = s.previousElementSibling,
+    b = s.nextElementSibling,
+    wa = parseFloat(a.style.getPropertyValue("--w")),
+    wb = parseFloat(b.style.getPropertyValue("--w")),
+    total = kids(s.closest(".wb-custom"), ".wb-cols > .wb-col").reduce((n, c) => n + parseFloat(c.style.getPropertyValue("--w")), 0),
+    scale = total / s.parentNode.getBoundingClientRect().width,
+    x0 = e.clientX;
+  s.setPointerCapture(e.pointerId);
+  s.onpointermove = (ev) => {
+    const na = Math.min(wa + wb - 10, Math.max(10, wa + (ev.clientX - x0) * scale));
+    a.style.setProperty("--w", na);
+    b.style.setProperty("--w", wa + wb - na);
+  };
+  s.onpointerup = () => {
+    s.onpointermove = s.onpointerup = null;
+    edited_();
+  };
+});
 function galleryHtml(lines) {
   const items = lines
     .map((l) => l.trim().match(/^!\[([^\]]*)\]\(([^\s)]+)\)/))
@@ -2633,6 +3199,7 @@ function span(n) {
   if (n.nodeType !== 1) return "";
   const t = n.tagName;
   if (t === "BR") return "\n";
+  if (t === "FIGURE" && n.classList.contains("wiki-block")) return blockMd(n);
   if (t === "FIGURE" && n.classList.contains("wiki-gallery")) {
     const images = [...n.querySelectorAll("img")].map(
       (im) => `![${(im.alt || "").replace(/[\[\]]/g, "")}](${im.dataset.path || im.getAttribute("src")})`,
@@ -2804,6 +3371,7 @@ function loadImages(el) {
 const render = (el, text) => {
   el.innerHTML = md(text);
   if (el.id === "rich") {
+    upgradeBlocks(el);
     el.querySelectorAll("td:empty,th:empty").forEach((c) => (c.innerHTML = "<br>"));
     if (/^(TABLE|PRE|FIGURE)$/.test(el.lastElementChild?.tagName)) el.insertAdjacentHTML("beforeend", "<p><br></p>");
   }
@@ -3138,12 +3706,29 @@ const isSheet = (cat) => cat === "characters" || cat === "zones";
 const addedTo = (cat) => [...(isSheet(cat) ? typeOf(cat)?.props || [] : []), ...sharedProps().filter((p) => typeOf(cat)?.shared?.includes(p.id))];
 const factFor = (cat, key) =>
   key.startsWith("t:") ? addedTo(cat).find((f) => f.id === key.slice(2)) : !isSheet(cat) && key.startsWith("f:") ? typeOf(cat)?.facts.find((f) => f.id === key.slice(2)) : undefined;
+// values filled into a page's infobox (the new templates keep them in the page text)
+const infoRowsOf = (body) => {
+  const b = findBlock(String(body || "").split("\n"), "infobox");
+  return b ? b.src.split("\n").filter((l) => l.trim()).map(parseRow).filter((r) => r.label && !["heading", "image"].includes(r.tag.kind)) : [];
+};
+let infoMemo = {};
+function infoProps(cat) {
+  const sig = pages.map((n) => cache[n]?.text?.length || 0).join(",") + cat;
+  if (infoMemo[cat]?.sig === sig) return infoMemo[cat].list;
+  const list = new Map();
+  for (const n of pages) {
+    const p = parse(cache[n]?.text || "");
+    if (catOf(p) !== cat) continue;
+    for (const r of infoRowsOf(p.body)) if (r.label.toLowerCase() !== "name" && !list.has(rowKey(r))) list.set(rowKey(r), { key: "i:" + rowKey(r), label: r.label, options: r.tag.options || "" });
+  }
+  infoMemo[cat] = { sig, list: [...list.values()] };
+  return infoMemo[cat].list;
+}
 function propsFor(cat) {
   let own = [];
-  if (cat === "characters")
-    own = [...DETAIL_KEYS.map((k) => ["f:database." + k, DB_LABELS[k]]), ...charType().facts.filter((f) => f.id !== "name").map((f) => ["f:" + f.id, f.label]), ["f:signature", "Signature"]];
-  else if (cat === "zones") own = ZONE_FACTS.map(([k, label]) => ["f:" + k, label]);
+  if (isSheet(cat)) own = [];
   else if (typeOf(cat)) own = typeOf(cat).facts.filter((f) => f.kind !== "image").map((f) => ["f:" + f.id, f.label]);
+  own.unshift(...infoProps(cat).map((f) => [f.key, f.label]));
   own.push(...addedTo(cat).map((f) => ["t:" + f.id, f.label]));
   const base = [...(cat ? [] : [["category", "Category"]]), ...baseProps()],
     hidden = hiddenOf(cat),
@@ -3157,10 +3742,18 @@ function propsFor(cat) {
 }
 const catOf = (p) => (CATS.includes(p.cat) ? p.cat : "other");
 const detailsOf = (p) => (p.cat === "characters" ? p.meta.character_data : p.cat === "zones" ? p.meta.zone_data : p.meta.type_data) || {};
+// pages written before templates keep their values in the old fields; match them by label
+const OLD_FIELDS = () => [...CHAR_SCHEMA.flatMap((g) => g.fields.map(([k, l]) => [k, l])), ...Object.entries(DB_LABELS).map(([k, l]) => ["database." + k, l]), ...ZONE_FACTS.map(([k, l]) => [k, l])];
+function oldValue(p, label) {
+  const hit = OLD_FIELDS().find(([, l]) => l.toLowerCase() === label.toLowerCase());
+  const v = hit && hit[0].split(".").reduce((o, k) => o?.[k], detailsOf(p));
+  return typeof v === "object" ? undefined : v;
+}
 function valuesOf(item, key) {
   let v;
   if (key === "name") v = item.n;
   else if (key === "category") v = catPairs().find((c) => c[0] === item.p.cat)?.[1] || "Other";
+  else if (key.startsWith("i:")) v = infoRowsOf(item.p.body).find((r) => rowKey(r) === key.slice(2))?.value || oldValue(item.p, infoProps(item.p.cat).find((f) => f.key === key)?.label || "");
   else if (key.startsWith("t:")) v = item.p.meta.type_data?.[key.slice(2)];
   else if (key.startsWith("f:")) v = key.slice(2).split(".").reduce((o, k) => o?.[k], detailsOf(item.p));
   else v = item.p.meta[key];
@@ -3177,6 +3770,10 @@ function isLabel(cat, key) {
   return isList(cat, key) || factFor(cat, key)?.kind === "choice";
 }
 function choicesFor(cat, key) {
+  if (key.startsWith("i:")) {
+    const o = infoProps(cat).find((f) => f.key === key)?.options;
+    return o ? o.split(";").map((x) => x.trim()).filter(Boolean) : undefined;
+  }
   if (BUILT_CHOICES[key]) return builtChoices(key);
   if (cat === "characters" && key.startsWith("f:database.")) return DB_OPTIONS[key.slice(11)];
   if (cat === "zones" && key.startsWith("f:")) return ZONE_OPTIONS[key.slice(2)];
@@ -3188,7 +3785,21 @@ function setProp(n, key, value) {
   const { sha: base, text } = cache[n],
     page = parse(text),
     meta = { ...page.meta, category: page.cat };
-  if (key.startsWith("f:") || key.startsWith("t:")) {
+  let body = page.body;
+  if (key.startsWith("i:")) {
+    const lines = body.split("\n"), b = findBlock(lines, "infobox");
+    if (!b) return say("This page has no infobox to hold that value. Open it once to add the template.");
+    const rows = b.src.split("\n").map((l) => (l.trim() ? parseRow(l) : null));
+    let hit = false;
+    const out = rows.map((r) => {
+      if (!r || rowKey(r) !== key.slice(2)) return r && rowLine(r, r.tag);
+      hit = true;
+      return rowLine({ label: r.label, value: value.replace(/\s*\n\s*/g, " ") }, r.tag);
+    });
+    if (!hit) out.push(rowLine({ label: infoProps(page.cat).find((f) => f.key === key)?.label || "", value }, key.length > 2 && !key.startsWith("i:l:") ? { id: key.slice(2) } : {}));
+    lines.splice(b.start + 1, b.end - b.start - 1, ...out.filter((x) => x !== null));
+    body = lines.join("\n");
+  } else if (key.startsWith("f:") || key.startsWith("t:")) {
     const field = key.startsWith("t:") ? "type_data" : page.cat === "characters" ? "character_data" : page.cat === "zones" ? "zone_data" : "type_data",
       bag = structuredClone(meta[field] || {}),
       parts = key.slice(2).split("."),
@@ -3199,7 +3810,7 @@ function setProp(n, key, value) {
     meta[field] = bag;
   } else meta[key] = key === "tags" || key === "affiliations" ? value.split(",").map((x) => x.trim()).filter(Boolean) : value;
   for (const k of ["character_data", "type_data"]) if (meta[k] && !Object.keys(meta[k]).length) delete meta[k];
-  const next = compose(meta, page.body, page.rest);
+  const next = compose(meta, body, page.rest);
   if (next === text) return;
   cache[n] = { sha: base, text: next };
   pendingSaves++;
@@ -3210,7 +3821,7 @@ let cellOpen = false;
 function editCell(td, item, key) {
   if (cellOpen || !cache[item.n]) return;
   cellOpen = true;
-  const raw = key.startsWith("t:") ? item.p.meta.type_data?.[key.slice(2)] : key.startsWith("f:") ? key.slice(2).split(".").reduce((o, k) => o?.[k], detailsOf(item.p)) : item.p.meta[key],
+  const raw = key.startsWith("i:") ? infoRowsOf(item.p.body).find((r) => rowKey(r) === key.slice(2))?.value : key.startsWith("t:") ? item.p.meta.type_data?.[key.slice(2)] : key.startsWith("f:") ? key.slice(2).split(".").reduce((o, k) => o?.[k], detailsOf(item.p)) : item.p.meta[key],
     value = Array.isArray(raw) ? raw.join(", ") : String(raw ?? ""),
     choices = choicesFor(item.p.cat, key),
     fact = factFor(item.p.cat, key),
@@ -3257,7 +3868,9 @@ function remember() {
   } catch (e) {}
 }
 function openCategory(cat) {
-  view = { cat, layout: cat === "society" ? "gallery" : "table", cols: cat === "characters" ? ["f:database.status", "f:occupation", "f:database.reference", "f:database.organizations", "tags"] : cat === "society" ? [] : cat ? [...propsFor(cat).filter((p) => p[0].startsWith("f:")).slice(0, 5).map((p) => p[0]), "zone", "tags"] : ["category", "development_status", "tags"], group: "", sort: { key: "name", dir: 1 }, filters: [], q: "", saved: "" };
+  view = { cat, layout: cat === "society" ? "gallery" : "table", cols: cat === "society" ? [] : cat ? [...propsFor(cat).filter((p) => p[0].startsWith("f:")).slice(0, 5).map((p) => p[0]), "zone", "tags"] : ["category", "development_status", "tags"], group: "", sort: { key: "name", dir: 1 }, filters: [], q: "", saved: "" };
+  const ip = cat && cat !== "society" ? propsFor(cat).filter((p) => p[0].startsWith("i:")).slice(0, 4).map((p) => p[0]) : [];
+  if (ip.length) view.cols = [...ip, "tags"];
   try {
     Object.assign(view, JSON.parse(localStorage.getItem(viewKey()) || "{}"));
   } catch (e) {}
@@ -4267,29 +4880,7 @@ const CHAR_SCHEMA = [
     ],
   },
 ];
-const CHAR_PROMPTS = {
-  abilities: "Powers or special skills, how they're used, and their limits.",
-  core_drive: "What does this character fundamentally crave or feel compelled to pursue?",
-  lie: "What do they tell themselves to justify their behavior or protect themselves from an uncomfortable truth?",
-  core_belief: "What do they believe about themselves, other people, or the world?",
-  coping: "How have they learned to deal with their feelings, circumstances, and beliefs?",
-  goals: "What do they want to accomplish? What are they trying to obtain or avoid? What gives them purpose?",
-  presentation: "How do they present themselves to others? What impression do they give?",
-  relationships_style: "How do they approach other people? What do they want from relationships?",
-  dialogue: "How do they speak? What subjects or ideas do they gravitate toward?",
-  lifestyle: "How do they spend their time? What routines or environments do they gravitate toward?",
-  weaknesses: "What makes them vulnerable? What situations bring out their worst traits?",
-  strengths: "What are their skills, strengths, and capabilities?",
-  starting_point: "Where are they psychologically when the story begins?",
-  development: "Do they change, double down, deteriorate, or remain the same?",
-  reinforcement: "What keeps their current beliefs and behaviors intact?",
-  outcome: "Where do they end up psychologically?",
-  challenges: "What experiences or relationships challenge their worldview or coping strategies?",
-};
-let characterData = {},
-  portraitPickMode = false;
-const isCharacter = () => !isTpl(cur) && $("cat").value === "characters";
-const openTab = { main: "overview", mind: "core", story: "0" };
+let portraitPickMode = false;
 const DB_LABELS = {
   status: "Writing status",
   reference: "Reference art",
@@ -4340,31 +4931,6 @@ const ZONE_FACTS = [
 /* Facts listed here are dropdowns. ZONE_SCALE values also get a colored label. */
 const ZONE_SCALE = ["Tiny", "Small", "Medium", "Large", "Huge"];
 const ZONE_OPTIONS = { population: ZONE_SCALE, size: ZONE_SCALE, income: DB_OPTIONS.income };
-const ZONE_SECTIONS = {
-  overview: [
-    ["introduction", "Introduction", "General identity, landscape, climate, and settlement distribution."],
-    ["landscape", "Landscape & Infrastructure", "Major geographical features, natural resources, distinctive infrastructure or architecture, environmental conditions or ongoing problems."],
-  ],
-  history: [
-    ["origins", "Origins", "Early settlements and historical circumstances."],
-    ["development", "Development", "Important industries, organizations, or cultural changes."],
-    ["modern_era", "Modern Era", "How historical events shaped the Zone today."],
-  ],
-  people: [
-    ["identity", "Regional Identity", "Attitudes and values, traditions and influences, how inhabitants view themselves and outsiders."],
-    ["fashion", "Appearance & Fashion", "Common appearance, clothing and fashion influences, distinctive styles, materials, or accessories."],
-    ["lifestyle", "Lifestyle & Entertainment", "Hobbies, music, sports, food and drink, festivals and community traditions."],
-  ],
-  industry: [
-    ["economy", "Economy", "Industries and exports, the Monolith's role, other industries, inequality and working conditions."],
-    ["living", "Living Conditions", "Housing, services and utilities, education and employment, differences between communities."],
-  ],
-  hooks: [
-    ["hooks", "Hooks & Rumors", "Rumors, mysteries, unusual occurrences, potential conflicts, places to discover. Start a line with - for a list."],
-  ],
-};
-let zoneData = {};
-const isZone = () => !isTpl(cur) && $("cat").value === "zones";
 /* Settlements are the Zone page's subpages */
 function fillSettlements(box) {
   const children = pages
@@ -4377,277 +4943,7 @@ function fillSettlements(box) {
   });
   box.replaceChildren(...(links.length ? links : [make("p", "ct-empty", "No settlement pages yet.")]));
 }
-function settlementsBlock() {
-  const box = make("div", "ct-field"),
-    links = make("div", "zt-settlements"),
-    add = make("button", "", "+ Add settlement");
-  add.type = "button";
-  add.onclick = () => $("addSubpage").click();
-  fillSettlements(links);
-  box.append(make("h3", "", "Settlements"), links, add);
-  return box;
-}
-function zoneSheet(data, edit) {
-  const field = ([key, label, prompt]) => {
-    const value = data[key] || "";
-    if (!edit) {
-      if (!value) return null;
-      const box = make("div", "ct-field"),
-        text = make("div");
-      text.innerHTML = md(String(value));
-      box.append(make("h3", "", label), text);
-      return box;
-    }
-    const wrap = make("label", "ct-field", label),
-      input = document.createElement("textarea");
-    input.value = value;
-    input.dataset.zoneField = key;
-    wrap.append(make("small", "", prompt), input);
-    return wrap;
-  };
-  const panel = (...parts) => {
-    const box = make("div", "ct-panel");
-    box.append(...parts.filter(Boolean));
-    if (!box.children.length) box.append(make("p", "ct-empty", "Nothing here yet."));
-    return box;
-  };
-  const fields = (id) => ZONE_SECTIONS[id].map(field);
-  /* Repeating entries (slang, districts, locations). The first column is a short line. */
-  const list = (key, title, cols, addLabel, show) => {
-    const items = data[key] || [];
-    if (!edit && !items.length) return null;
-    const box = make("div", "ct-field");
-    box.append(make("h3", "", title));
-    if (!edit) {
-      box.append(show(items));
-      return box;
-    }
-    const rows = make("div");
-    rows.dataset.zoneList = key;
-    const addRow = (item = {}) => {
-      const row = make("div", "zt-row");
-      for (const [col, label, long] of cols) {
-        const input = document.createElement(long ? "textarea" : "input");
-        input.value = item[col] || "";
-        input.placeholder = label;
-        input.setAttribute("aria-label", title + ": " + label);
-        input.dataset.col = col;
-        row.append(input);
-      }
-      const remove = make("button", "", "Remove");
-      remove.type = "button";
-      remove.onclick = () => {
-        row.remove();
-        box.dispatchEvent(new Event("input", { bubbles: true }));
-      };
-      row.append(remove);
-      rows.append(row);
-    };
-    (items.length ? items : [{}]).forEach(addRow);
-    const add = make("button", "", addLabel);
-    add.type = "button";
-    add.onclick = () => addRow();
-    box.append(rows, add);
-    return box;
-  };
-  const rich = (tag, value) => {
-    const el = make(tag);
-    el.innerHTML = md(String(value || ""));
-    return el;
-  };
-  const slang = list("slang", "Language & Slang", [["term", "Term"], ["meaning", "Meaning"]], "+ Add term", (items) => {
-    const table = make("table"),
-      head = make("tr");
-    head.append(make("th", "", "Term"), make("th", "", "Meaning"));
-    table.append(head);
-    for (const item of items) {
-      const tr = make("tr");
-      tr.append(rich("td", item.term), rich("td", item.meaning));
-      table.append(tr);
-    }
-    return table;
-  });
-  const places = (key, title, addLabel) =>
-    list(key, title, [["name", "Name"], ["text", "Description", true]], addLabel, (items) => {
-      const all = make("div");
-      all.className = "zt-cards";
-      for (const item of items) {
-        const card = make("section");
-        card.append(make("h4", "", item.name), rich("div", item.text));
-        all.append(card);
-      }
-      return all;
-    });
-
-  /* Zone-specific headings, such as Vehicle Culture */
-  const extra = list("extra", "Other sections", [["name", "Section name"], ["text", "Text", true]], "+ Add section", (items) => {
-    const all = make("div");
-    for (const item of items) all.append(make("h3", "", item.name), rich("div", item.text));
-    return all;
-  });
-  if (!edit && extra) extra.firstChild.remove();
-
-  let art = null,
-    description = null,
-    facts = null;
-  if (edit) {
-    art = make("button", "", data.art ? "Change art" : "Choose art");
-    art.type = "button";
-    art.onclick = () => {
-      zoneData = readZoneEditor();
-      portraitPickMode = true;
-      $("picker").showModal();
-      browse();
-    };
-    description = field(["description", "Description", "A brief 1-2 sentence introduction to the Zone."]);
-    facts = make("div", "ct-grid");
-    for (const [key, label, hint] of ZONE_FACTS) {
-      const wrap = make("label", "", label),
-        options = ZONE_OPTIONS[key],
-        input = document.createElement(options ? "select" : "input");
-      if (options) {
-        // keep an older typed value selectable, so saving never erases it
-        const extra = data[key] && !options.includes(data[key]) ? [data[key]] : [];
-        ["", ...options, ...extra].forEach((v) => input.add(new Option(v || "Not set", v)));
-      } else input.placeholder = hint || "";
-      input.value = data[key] || "";
-      input.dataset.zoneField = key;
-      wrap.append(input);
-      facts.append(wrap);
-    }
-  }
-
-  const sheet = tabs("main", [
-    { id: "overview", label: "Overview", node: panel(art, description, facts, ...fields("overview"), settlementsBlock()) },
-    { id: "history", label: "History", node: panel(...fields("history")) },
-    {
-      id: "people",
-      label: "People",
-      node: panel(
-        ...fields("people"),
-        extra,
-        slang,
-        field(["slang_notes", "Slang notes", "Anything about language that doesn't fit the table."]),
-      ),
-    },
-    { id: "industry", label: "Industry", node: panel(...fields("industry")) },
-    {
-      id: "districts",
-      label: "Districts",
-      node: panel(
-        places("districts", "Districts", "+ Add district"),
-        places("locations", "Notable Locations", "+ Add location"),
-      ),
-    },
-    { id: "hooks", label: "Hooks", node: panel(...fields("hooks")) },
-  ]);
-  sheet.className = "ct";
-  return sheet;
-}
-function buildZoneEditor(data = {}) {
-  zoneData = { ...data };
-  $("characterEditor").replaceChildren(zoneSheet(zoneData, true));
-  typeData = readTypeEditor();
-  $("catDetails").replaceChildren(...addedInputs("zones"));
-}
-function readZoneEditor() {
-  const root = $("characterEditor"),
-    d = { ...zoneData };
-  root.querySelectorAll("[data-zone-field]").forEach((el) => {
-    if (el.value.trim()) d[el.dataset.zoneField] = el.value.trim();
-    else delete d[el.dataset.zoneField];
-  });
-  root.querySelectorAll("[data-zone-list]").forEach((box) => {
-    const items = [...box.children]
-      .map((row) =>
-        Object.fromEntries(
-          [...row.querySelectorAll("[data-col]")].map((el) => [el.dataset.col, el.value.trim()]),
-        ),
-      )
-      .filter((item) => Object.values(item).some(Boolean));
-    if (items.length) d[box.dataset.zoneList] = items;
-    else delete d[box.dataset.zoneList];
-  });
-  return d;
-}
 /* Characters and companies tied to this zone by any of their location fields */
-function zonePeople() {
-  const wanted = cur.toLowerCase();
-  const groups = { characters: [], companies: [] };
-  for (const n of pages) {
-    const page = parse(cache[n]?.text || "");
-    if (n === cur || !groups[page.cat]) continue;
-    const d = page.meta.character_data || {},
-      db = d.database || {};
-    const places = [page.meta.zone, d.nationality, d.residence, d.birthplace, db.home_zone, ...Object.values(page.meta.type_data || {})];
-    const word = new RegExp("(^|\\W)" + wanted.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|\\W)", "i");
-    if (places.some((v) => v && word.test(String(v)))) groups[page.cat].push({ n, d });
-  }
-  const box = make("div");
-  for (const [cat, title] of [["characters", "People connected to " + cur], ["companies", "Organizations here"]]) {
-    if (!groups[cat].length) continue;
-    const grid = make("div", "zt-people");
-    for (const { n, d } of groups[cat]) {
-      const a = make("a");
-      a.href = safeLink(n);
-      if (d.portrait) {
-        const img = make("img");
-        img.alt = "";
-        if (d.portrait.startsWith("https://")) img.src = d.portrait;
-        else img.dataset.path = "../" + d.portrait.replace(/^\.\.\//, "");
-        a.append(img);
-      }
-      a.append(make("strong", "", d.name || n));
-      if (d.occupation) a.append(make("span", "", d.occupation));
-      grid.append(a);
-    }
-    const section = make("div", "ct-field");
-    section.append(make("h3", "", title), grid);
-    box.append(section);
-  }
-  return box;
-}
-function renderZone(el, data) {
-  const head = make("header"),
-    lead = make("div", "zt-lead");
-  lead.innerHTML = md(String(data.description || ""));
-  head.append(lead);
-  const main = make("div");
-  const sub = [data.climate, data.environments].filter(Boolean).join(" · ");
-  if (sub) head.append(make("p", "zt-sub", sub));
-  const sheet = zoneSheet(data, false);
-  const overview = sheet.querySelector(".ct-panel"),
-    people = zonePeople();
-  if (people.children.length) {
-    overview.querySelector(":scope > .ct-empty")?.remove();
-    overview.append(people);
-  }
-  main.append(head, sheet);
-  const box = make("aside", "zt-info");
-  if (data.art) {
-    const img = make("img");
-    img.alt = "Art of " + cur;
-    if (data.art.startsWith("https://")) img.src = data.art;
-    else img.dataset.path = "../" + data.art.replace(/^\.\.\//, "");
-    box.append(img);
-  }
-  for (const [key, label] of ZONE_FACTS) {
-    if (!data[key]) continue;
-    const row = make("div", "zt-fact"),
-      value = make("div");
-    value.innerHTML = md(String(data[key]));
-    row.append(make("strong", "", label), value);
-    box.append(row);
-  }
-  if (box.children.length) box.prepend(make("h2", "wk-name", cur));
-  box.classList.add("wk-info");
-  main.className = "wk-article";
-  const layout = make("div", box.children.length ? "wk-layout" : "wk-layout wk-solo");
-  layout.append(main);
-  if (box.children.length) layout.append(box);
-  el.replaceChildren(layout);
-  loadImages(el);
-}
 /* A chosen or uploaded image goes to whichever sheet is open */
 function setSheetArt(p, target) {
   if (target === "icon") {
@@ -4658,11 +4954,6 @@ function setSheetArt(p, target) {
     $("headerImage").value = p;
     $("headerPos").value = 50;
     drawHeader();
-  } else if (typedNow()) buildTypeEditor({ ...readTypeEditor(), [typeImageKey]: p });
-  else if (isZone()) buildZoneEditor({ ...readZoneEditor(), art: p });
-  else {
-    characterData.portrait = p;
-    buildCharacterEditor(characterData);
   }
   touched = true;
   scheduleAutosave();
@@ -4683,11 +4974,6 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
    A blank stat counts as 5, so only changed ones are saved. */
 const STAT_BASE = 5,
   STAT_POINTS = STAT_BASE * STATS.length;
-const STAT_GROUPS = [
-  ["Body", ["strength", "endurance", "agility"]],
-  ["Mind", ["knowledge", "logic", "perception"]],
-  ["Heart", ["empathy", "charisma", "innovation"]],
-];
 const STAT_COLOR = {
   strength: "#e06459",
   endurance: "#8b867f",
@@ -4704,18 +4990,6 @@ const statMod = (v) => {
   const m = statValue(v) - STAT_BASE;
   return m < 0 ? "\u2212" + -m : "+" + m;
 };
-const statTotal = (values) => values.reduce((sum, v) => sum + statValue(v), 0) + " of " + STAT_POINTS + " points used";
-function statBar(key, stored) {
-  const value = statValue(stored),
-    row = make("div", "ct-bar"),
-    track = make("div", "ct-track"),
-    fill = make("i");
-  fill.style.width = Math.max(0, Math.min(10, value)) * 10 + "%";
-  fill.style.background = STAT_COLOR[key];
-  track.append(fill);
-  row.append(make("span", "", cap(key)), track, make("strong", "", String(value)), make("span", "ct-mod", statMod(stored)));
-  return row;
-}
 const schemaLabel = (k) => CHAR_SCHEMA.flatMap((g) => g.fields).find((f) => f[0] === k)?.[1] || cap(k.replace(/_/g, " "));
 const defaultCharType = () => {
   const item = (tab) => (id) => ({ id, label: schemaLabel(id), tab });
@@ -4735,234 +5009,7 @@ const charType = () => types.find((x) => x.id === "characters") || defaultCharTy
 const labelOf = (k) => [...charType().facts, ...charType().sections].find((f) => f.id === k)?.label || schemaLabel(k);
 const make = (tag, cls, text) =>
   Object.assign(document.createElement(tag), { className: cls || "", textContent: text || "" });
-function tidyCharacter(data) {
-  const d = { ...data, database: { ...data.database } },
-    b = d.database;
-  if (b.signature_relation && b.signature_relation !== d.signature)
-    d.signature = d.signature
-      ? d.signature + "\n\nSignature / Module: " + b.signature_relation
-      : b.signature_relation;
-  if (b.home_zone && b.home_zone !== d.residence)
-    d.residence = d.residence ? d.residence + " (Home Zone: " + b.home_zone + ")" : b.home_zone;
-  delete b.signature_relation;
-  delete b.home_zone;
-  return d;
-}
-function tabs(key, items, cls = "ct-tabs") {
-  const box = make("div"),
-    bar = make("div", cls);
-  box.append(bar);
-  if (!items.some((i) => i.id === openTab[key])) openTab[key] = items[0].id;
-  const pick = (id) => {
-    openTab[key] = id;
-    if (key === "main") $("page").dataset.tab = id;
-    items.forEach((i) => {
-      i.node.hidden = i.id !== id;
-      i.button.classList.toggle("on", i.id === id);
-      i.button.setAttribute("aria-pressed", i.id === id);
-    });
-  };
-  items.forEach((i) => {
-    i.button = make("button", "", i.label);
-    i.button.type = "button";
-    i.button.onclick = () => pick(i.id);
-    bar.append(i.button);
-    box.append(i.node);
-  });
-  pick(openTab[key]);
-  return box;
-}
-function characterSheet(data, edit, bodyText) {
-  const d = data,
-    db = d.database || {};
-  const field = (k, short, isDb) => {
-    const value = (isDb ? db[k] : d[k]) ?? "",
-      label = isDb ? DB_LABELS[k] || cap(k.replace("stat_", "")) : labelOf(k);
-    if (!edit) {
-      if (value === "") return null;
-      const row = make("div", short ? "ct-fact" : "ct-field");
-      row.append(make(short ? "span" : "h3", "", label));
-      const text = make("div");
-      text.innerHTML = md(String(value));
-      row.append(text);
-      return row;
-    }
-    const wrap = make("label", short ? "" : "ct-field", label);
-    if (!short && CHAR_PROMPTS[k]) wrap.append(make("small", "", CHAR_PROMPTS[k]));
-    const options = isDb && DB_OPTIONS[k];
-    const el = document.createElement(options ? "select" : short ? "input" : "textarea");
-    if (options) ["", ...options].forEach((v) => el.add(new Option(v || "Not set", v)));
-    if (k.startsWith("stat_")) Object.assign(el, { type: "number", min: 0, max: 10 });
-    el.value = value;
-    el.dataset[isDb ? "dbField" : "charField"] = k;
-    wrap.append(el);
-    return wrap;
-  };
-  const panel = (...parts) => {
-    const box = make("div", "ct-panel");
-    box.append(...parts.filter(Boolean));
-    if (!box.children.length) box.append(make("p", "ct-empty", "Nothing here yet."));
-    return box;
-  };
-  const grid = (nodes) => {
-    const g = make("div", "ct-grid");
-    g.append(...nodes.filter(Boolean));
-    return g.children.length ? g : null;
-  };
-  const longs = (keys) => keys.map((k) => field(k));
-
-  const template = charType(),
-    facts = template.facts.map((f) => f.id);
-  let portrait = null;
-  if (edit) {
-    portrait = make("button", "", d.portrait ? "Change portrait" : "Choose portrait");
-    portrait.type = "button";
-    portrait.onclick = () => {
-      characterData = readCharacterEditor();
-      portraitPickMode = true;
-      $("picker").showModal();
-      browse();
-    };
-  } else if (d.portrait) {
-    portrait = make("img", "ct-portrait");
-    portrait.alt = "Character portrait";
-    if (d.portrait.startsWith("https://")) portrait.src = d.portrait;
-    else portrait.dataset.path = "../" + d.portrait.replace(/^\.\.\//, "");
-  }
-  const overview = panel(
-    portrait,
-    grid([
-      ...facts.map((k) => field(k, true)),
-      ...(edit ? [] : ["organizations", "income"]).map((k) =>
-        field(k, true, true),
-      ),
-    ]),
-  );
-  // sections go to the tab named in the template; a blank tab means Overview
-  const extra = new Map();
-  const inTab = (name) => longs(template.sections.filter((s) => (s.tab || "").toLowerCase() === name.toLowerCase()).map((s) => s.id));
-  overview.append(...[...inTab(""), ...inTab("Overview")].filter(Boolean));
-  if (overview.children.length > 1) overview.querySelector(":scope > .ct-empty")?.remove();
-  const builtIn = ["", "overview", "abilities and stats", "backstory", "connections"];
-  for (const s of template.sections) {
-    const name = s.tab || "";
-    if (!builtIn.includes(name.toLowerCase()) && !extra.has(name.toLowerCase())) extra.set(name.toLowerCase(), name);
-  }
-
-  const story = make("div", "ct-panel"),
-    storyBox = make("div", "ct-panel");
-  const drawStory = () => {
-    const list = d.backstory || [];
-    const items = list.map((s, i) => {
-      const node = make("div", "ct-panel");
-      if (edit) {
-        node.dataset.story = i;
-        const title = make("input"),
-          text = make("textarea"),
-          remove = make("button", "", "Remove section");
-        title.value = s.title;
-        title.placeholder = "Section name, e.g. Childhood";
-        title.setAttribute("aria-label", "Section name");
-        text.value = s.text;
-        text.setAttribute("aria-label", "Section text");
-        title.oninput = () => (items[i].button.textContent = title.value || "Untitled");
-        remove.type = "button";
-        remove.onclick = () => {
-          if (!confirm("Remove this backstory section?")) return;
-          d.backstory = readStory().filter((_, n) => n !== i);
-          drawStory();
-          story.dispatchEvent(new Event("input", { bubbles: true }));
-        };
-        node.append(title, text, remove);
-      } else node.innerHTML = md(s.text);
-      return { id: String(i), label: s.title || "Untitled", node };
-    });
-    if (!edit && bodyText.trim()) {
-      const node = make("div", "ct-panel");
-      node.innerHTML = md(bodyText);
-      items.push({ id: "notes", label: "Notes and history", node });
-    }
-    story.replaceChildren(
-      items.length ? tabs("story", items, "ct-sub") : make("p", "ct-empty", "No backstory yet."),
-    );
-    if (edit) {
-      const add = make("button", "", "+ Add section");
-      add.type = "button";
-      add.onclick = () => {
-        d.backstory = [...readStory(), { title: "", text: "" }];
-        openTab.story = String(d.backstory.length - 1);
-        drawStory();
-      };
-      story.append(add);
-    }
-  };
-  const readStory = () =>
-    [...story.querySelectorAll("[data-story]")].map((n) => ({
-      title: n.querySelector("input").value,
-      text: n.querySelector("textarea").value,
-    }));
-  drawStory();
-
-  const statBlock = () => {
-    const box = make("div", "ct-stats"),
-      total = make("p", "ct-total", statTotal(STATS.map((k) => db["stat_" + k]))),
-      inputs = [];
-    for (const [group, keys] of STAT_GROUPS) {
-      const row = make("div", "ct-stat-row");
-      for (const k of keys) {
-        if (!edit) {
-          row.append(statBar(k, db["stat_" + k]));
-          continue;
-        }
-        const wrap = field("stat_" + k, true, true),
-          input = wrap.querySelector("input"),
-          mod = make("span", "ct-mod", statMod(input.value));
-        input.placeholder = String(STAT_BASE);
-        input.style.borderColor = STAT_COLOR[k];
-        input.addEventListener("input", () => {
-          mod.textContent = statMod(input.value);
-          total.textContent = statTotal(inputs.map((i) => i.value));
-        });
-        inputs.push(input);
-        wrap.append(mod);
-        row.append(wrap);
-      }
-      const column = make("div");
-      column.append(make("h4", "", group), row);
-      box.append(column);
-    }
-    box.append(total);
-    return box;
-  };
-  const rel = (parse(original).meta.relationships || []).map((r) => {
-    const a = make("a", "ct-rel", r.target + " (" + r.type + ")");
-    a.href = safeLink(r.target);
-    return a;
-  });
-  const sheet = tabs("main", [
-    { id: "overview", label: "Overview", node: overview },
-    ...[...extra.values()].map((name) => ({ id: name.toLowerCase(), label: name, node: panel(...inTab(name)) })),
-    { id: "backstory", label: "Backstory", node: (storyBox.append(...inTab("Backstory").filter(Boolean), story), storyBox) },
-    { id: "abilities", label: "Abilities and stats", node: panel(...inTab("Abilities and stats"), make("h3", "", "Stats"), statBlock()) },
-    { id: "connections", label: "Connections", node: edit ? make("div") : panel(...rel) },
-  ]);
-  sheet.className = "ct";
-  return sheet;
-}
 const DETAIL_KEYS = ["status", "reference", "organizations", "income", "enneagram"];
-function addedInputs(cat) {
-  return addedTo(cat).map((f) => {
-    const label = make("label", "", f.label),
-      el = document.createElement(f.kind === "choice" ? "select" : f.kind === "long" ? "textarea" : "input"),
-      value = typeData[f.id] || "";
-    if (f.kind === "choice") [...new Set(["", ...f.options.split(",").map((o) => o.trim()).filter(Boolean), value])].forEach((v) => el.add(new Option(v || "Not set", v)));
-    if (f.kind === "page") el.setAttribute("list", "pageNames");
-    el.value = value;
-    el.dataset.typeField = f.id;
-    label.append(el);
-    return label;
-  });
-}
 function hideRemoved() {
   const hidden = hiddenOf($("cat").value);
   for (const [key, id] of [["zone", "zoneProperty"], ["tags", "tagsProperty"], ["canon_status", "canonStatus"], ["development_status", "developmentStatus"], ["affiliations", "affiliationsProperty"], ["parent", "parentProperty"]])
@@ -4970,111 +5017,8 @@ function hideRemoved() {
 }
 // switches the editing fields to match the chosen category without losing what was typed
 function rebuildEditor() {
-  const cat = $("cat").value;
-  typeData = readTypeEditor();
-  if ($("characterEditor").querySelector("[data-char-field]")) characterData = readCharacterEditor();
-  if ($("characterEditor").querySelector(".zt, [data-zone-field]")) zoneData = readZoneEditor();
-  $("characterEditor").replaceChildren();
   $("catDetails").replaceChildren();
-  if (cat === "characters") buildCharacterEditor(characterData);
-  else if (cat === "zones") buildZoneEditor(zoneData);
-  else {
-    if (structured(cat)) buildTypeEditor(typeData);
-    else $("catDetails").replaceChildren(...addedInputs(cat));
-  }
   show();
-}
-function buildCharacterEditor(data = {}) {
-  characterData = tidyCharacter(data);
-  typeData = readTypeEditor();
-  $("catDetails").replaceChildren(
-    ...DETAIL_KEYS.filter((k) => !hiddenOf("characters").includes("f:database." + k)).map((k) => {
-      const value = characterData.database?.[k] ?? "",
-        options = DB_OPTIONS[k],
-        el = document.createElement(options ? "select" : "input"),
-        label = make("label", "", DB_LABELS[k]);
-      if (options) [...new Set(["", ...options, value])].forEach((v) => el.add(new Option(v || "Not set", v)));
-      el.value = value;
-      el.dataset.dbField = k;
-      label.append(el);
-      return label;
-    }),
-    ...addedInputs("characters"),
-  );
-  $("characterEditor").replaceChildren(characterSheet(characterData, true, ""));
-}
-function readCharacterEditor() {
-  const root = $("characterEditor"),
-    d = { ...characterData },
-    database = { ...d.database };
-  root.querySelectorAll("[data-char-field]").forEach((el) => {
-    if (el.value.trim()) d[el.dataset.charField] = el.value.trim();
-    else delete d[el.dataset.charField];
-  });
-  [...root.querySelectorAll("[data-db-field]"), ...$("catDetails").querySelectorAll("[data-db-field]")].forEach((el) => {
-    if (el.value !== "") database[el.dataset.dbField] = el.type === "number" ? Number(el.value) : el.value;
-    else delete database[el.dataset.dbField];
-  });
-  const story = [...root.querySelectorAll("[data-story]")]
-    .map((n) => ({
-      title: n.querySelector("input").value.trim(),
-      text: n.querySelector("textarea").value.trim(),
-    }))
-    .filter((s) => s.title || s.text);
-  if (story.length) d.backstory = story;
-  else delete d.backstory;
-  d.database = database;
-  return d;
-}
-function renderCharacter(el, data, bodyText) {
-  const d = tidyCharacter(data || {});
-  const head = make("header");
-  $("title").textContent = d.name || cur;
-  head.append(
-    make(
-      "p",
-      "ct-status",
-      [
-        d.database.status && "Writing: " + d.database.status,
-        d.database.reference && "Art: " + d.database.reference,
-      ]
-        .filter(Boolean)
-        .join(", "),
-    ),
-  );
-  const sheet = characterSheet(d, false, bodyText);
-  // wiki layout: article on the left, infobox (full-body ref + quick facts) on the right
-  const art = sheet.querySelector(".ct-portrait");
-  const facts = sheet.querySelector(".ct-grid");
-  const overview = (facts || art)?.parentElement;
-  const info = make("aside", "wk-info");
-  info.append(...[art, facts, head].filter(Boolean));
-  if (overview && overview.children.length === Number(overview.contains(art)) + Number(overview.contains(facts)))
-    overview.append(make("p", "ct-empty", "Nothing written here yet."));
-  const main = make("div", "wk-article");
-  const lead = [d.occupation, d.species, d.residence].filter(Boolean).join(" · ");
-  if (lead) main.append(make("p", "wk-lead", lead));
-  main.append(sheet);
-  const cards = make("div", "wk-cards");
-  for (const key of ["core_drive", "lie", "core_belief", "coping"]) {
-    if (!d[key] || !charType().sections.some((s) => s.id === key)) continue;
-    const card = make("section"),
-      text = make("div");
-    text.innerHTML = md(String(d[key]));
-    card.append(make("h3", "", labelOf(key)), text);
-    cards.append(card);
-  }
-  const first = sheet.querySelector(".ct-panel");
-  if (cards.children.length && first) {
-    first.querySelector(":scope > .ct-empty")?.remove();
-    first.prepend(cards);
-  }
-  info.querySelectorAll(".ct-fact").forEach((row) => row.firstChild.textContent === labelOf("name") && row.remove());
-  info.prepend(make("h2", "wk-name", d.name || cur));
-  const layout = make("div", "wk-layout");
-  layout.append(main, info);
-  el.replaceChildren(layout);
-  loadImages(el);
 }
 function safeLink(name) {
   return "#" + encodeURIComponent(name);
@@ -5157,12 +5101,8 @@ function renderPageProperties(text) {
 }
 function renderPage() {
   const page = parse(original);
-  render($("view"), page.body);
-  if (page.cat === "characters") renderCharacter($("characterView"), page.meta.character_data || {}, page.body);
-  if (page.cat === "zones") renderZone($("characterView"), page.meta.zone_data || {});
-  if (structured(page.cat)) renderTyped($("characterView"), structured(page.cat), page.meta.type_data || {}, page.body);
+  render($("view"), pageBody(page));
   autoLink($("view"));
-  autoLink($("characterView"));
 }
 function mode(on) {
   editing = on;
@@ -5171,10 +5111,8 @@ function mode(on) {
   setSaveState("");
   selectImage(null);
   const o = parse(original);
-  characterData = o.meta.character_data || {};
   $("catDetails").replaceChildren();
   $("characterEditor").replaceChildren();
-  typeData = { ...o.meta.type_data };
   $("cat").value = o.cat;
   applyShared();
   for (const [id, v] of [["canonStatus", o.meta.canon_status], ["developmentStatus", o.meta.development_status]]) {
@@ -5186,17 +5124,14 @@ function mode(on) {
   $("aliasesProperty").value = o.meta.aliases.join(", ");
   $("affiliationsProperty").value = o.meta.affiliations.join(", ");
   $("parentProperty").value = o.meta.parent || "";
-  zoneData = o.meta.zone_data || {};
   fillHeader(o.meta);
-  if (on && structured(o.cat)) buildTypeEditor(o.meta.type_data);
-  else if (on && o.cat === "zones") buildZoneEditor(zoneData);
-  else if (on) buildCharacterEditor(characterData);
-  else renderPage();
+  if (!on) renderPage();
   renderRelationshipEditor(o.meta.relationships);
   if (on) {
-    render($("rich"), o.body);
+    render($("rich"), pageBody(o));
     $("rich").setAttribute("data-placeholder", "Start writing…");
   }
+  fillTemplateSelect(o.meta.template || "");
   show();
 }
 /* Page header image: optional, saved per page */
@@ -5280,21 +5215,15 @@ function show() {
   $("relationshipDetails").hidden = !editing || isTpl(cur);
   renderPageProperties(original);
   drawSubpages();
-  if (!isCharacter() && !isZone() && !typedNow() && !$("catDetails").querySelector("[data-type-field]")) $("catDetails").replaceChildren(...(isTpl(cur) ? [] : addedInputs($("cat").value)));
   applyShared();
   hideRemoved();
   $("pageDetails").open = !sha;
-  $("relationshipDetails").open = isCharacter();
+  $("relationshipDetails").open = false;
   $("relationshipEditor").hidden = !editing || isTpl(cur);
   $("properties").hidden = !editing || isTpl(cur);
-  $("rich").hidden = !editing;
-  const ch = isCharacter();
-  const sheeted = ch || isZone() || !!typedNow();
-  $("page").classList.toggle("is-char", ch);
-  $("page").classList.toggle("is-zone", isZone());
-  $("characterEditor").hidden = !editing || !sheeted;
-  $("characterView").hidden = editing || !sheeted;
-  $("view").hidden = editing || sheeted;
+  syncAdvanced();
+  $("characterEditor").hidden = $("characterView").hidden = true;
+  $("view").hidden = editing;
   $("catrow").hidden = false;
   $("rename").hidden = editing || !sha || isTpl(cur);
   $("historyButton").hidden = !sha || isTpl(cur);
@@ -5324,6 +5253,7 @@ const META_KEYS = [
   "header_pos",
   "icon",
   "parent",
+  "template",
 ];
 function readMetaValue(v) {
   v = v.trim();
@@ -5400,13 +5330,14 @@ function compose(meta, body, rest = parse(original).rest) {
       affiliations: meta.affiliations,
       aliases: meta.aliases,
       relationships: meta.relationships,
-      character_data: meta.character_data,
+      character_data: meta.character_data && Object.keys(meta.character_data).length ? meta.character_data : undefined,
       zone_data: meta.zone_data && Object.keys(meta.zone_data).length ? meta.zone_data : undefined,
       type_data: meta.type_data && Object.keys(meta.type_data).length ? meta.type_data : undefined,
       header: meta.header,
       header_pos: meta.header_pos,
       icon: meta.icon,
       parent: meta.parent,
+      template: meta.template,
     };
   const lines = [];
   for (const key of META_KEYS) {
@@ -5417,7 +5348,34 @@ function compose(meta, body, rest = parse(original).rest) {
   lines.push(...prior);
   return lines.length ? `---\n${lines.join("\n")}\n---\n\n${body}` : body;
 }
-const body = () => (touched ? toMd($("rich")) : parse(original).body);
+/* Normal editor = the visual one. Advanced editor = this page's Markdown in a plain text box. */
+let advanced = false,
+  advancedStart = "";
+const body = () => (advanced ? $("advanced").value : touched ? toMd($("rich")) : parse(original).body);
+function syncAdvanced() {
+  if (!editing) advanced = false;
+  $("advanced").hidden = !editing || !advanced;
+  $("rich").hidden = !editing || advanced;
+  $("bar").classList.toggle("is-advanced", advanced);
+  $("advancedToggle").textContent = advanced ? "Normal editor" : "Advanced editor";
+}
+$("advancedToggle").onclick = () => {
+  const area = $("advanced");
+  if (!advanced) {
+    area.value = advancedStart = body();
+    advanced = true;
+  } else {
+    advanced = false;
+    render($("rich"), area.value);
+    loadImages($("rich"));
+    if (area.value !== advancedStart) {
+      touched = true;
+      scheduleAutosave();
+    }
+  }
+  syncAdvanced();
+  (advanced ? area : $("rich")).focus();
+};
 function renderRelationshipEditor(items = []) {
   const box = $("relationshipRows");
   box.replaceChildren();
@@ -5542,6 +5500,7 @@ function currentMeta() {
       .filter(Boolean),
     relationships: readRelationshipEditor(),
     parent: $("parentProperty").value.trim(),
+    template: $("templateProperty").value.startsWith("\u0000") ? "" : $("templateProperty").value,
     ...readHeader(),
   };
 }
@@ -5550,9 +5509,9 @@ const value = () => {
     b = body(),
     m = currentMeta(),
     old = o.meta;
-  m.character_data = isCharacter() ? readCharacterEditor() : old.character_data || {};
-  m.zone_data = isZone() ? readZoneEditor() : old.zone_data;
-  m.type_data = isTpl(cur) ? old.type_data : readTypeEditor();
+  m.character_data = old.character_data || {};
+  m.zone_data = old.zone_data;
+  m.type_data = old.type_data;
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   return b === o.body &&
     m.category === o.cat &&
@@ -5567,6 +5526,7 @@ const value = () => {
     same(m.zone_data || {}, old.zone_data || {}) &&
     same(m.type_data || {}, old.type_data || {}) &&
     m.parent === (old.parent || "") &&
+    m.template === (old.template || "") &&
     m.header === (old.header || "") &&
     m.header_pos === (old.header_pos ?? "") &&
     m.icon === (old.icon || "")
@@ -5599,6 +5559,24 @@ async function getTpl(cat) {
 ["canonStatus", "developmentStatus", "zoneProperty", "tagsProperty", "affiliationsProperty"].forEach((id) =>
   $(id).addEventListener("input", () => {}),
 );
+$("templateEdit").onclick = () => { location.hash = encodeURIComponent("~template/" + $("templateProperty").value); };
+$("templateProperty").onchange = async () => {
+  let v = $("templateProperty").value;
+  if (v.startsWith("\u0000")) {
+    const n = (prompt("Name for the new template?") || "").trim().replace(/[\/\\#?]/g, "");
+    fillTemplateSelect(parse(original).meta.template || "");
+    if (!n) return;
+    templateNames = [...new Set([...templateNames, n])].sort();
+    return (location.hash = encodeURIComponent("~template/" + n));
+  }
+  $("templateEdit").hidden = !v;
+  if (!editing || isTpl(cur)) return;
+  await loadTemplateFor(v);
+  render($("rich"), v && tplCache[v] != null ? applyTemplate(body(), parse(tplCache[v]).body) : body());
+  loadImages($("rich"));
+  touched = true;
+  scheduleAutosave();
+};
 $("cat").onchange = async () => {
   if (isTpl(cur)) return;
   if (sha) {
@@ -5640,7 +5618,7 @@ async function open(name) {
       if (e.status !== 404) return say(e.message);
     }
   if (name !== route()) return;
-  if (!s && isTpl(name)) text = TPL[name.slice(10)] || "";
+  if (!s && isTpl(name)) text = TPL[name.slice(10)] || NEW_TEMPLATE;
   let recoveredDraft = null;
   if (!isTpl(name)) {
     try {
@@ -5661,6 +5639,7 @@ async function open(name) {
   cur = name;
   sha = s;
   original = text;
+  await loadTemplateFor(parse(text).meta.template);
   remotePageChanged = false;
   lastTpl = "";
   if (!isTpl(name)) syncLabel("Page loaded from GitHub.");
@@ -5694,12 +5673,6 @@ async function open(name) {
     $("affiliationsProperty").value = recovered.meta.affiliations.join(", ");
     $("parentProperty").value = recovered.meta.parent || "";
     renderRelationshipEditor(recovered.meta.relationships);
-    characterData = recovered.meta.character_data || {};
-    if (isCharacter()) buildCharacterEditor(characterData);
-    zoneData = recovered.meta.zone_data || {};
-    typeData = { ...recovered.meta.type_data };
-    if (isZone()) buildZoneEditor(zoneData);
-    if (typedNow()) buildTypeEditor(recovered.meta.type_data);
     show();
     fillHeader(recovered.meta);
     drawHeader();
@@ -6288,7 +6261,7 @@ $("rich").oninput = () => {
 };
 $("page").addEventListener("input", (e) => {
   if (!editing) return;
-  if (e.target.closest("#rich,#characterEditor,#pageDetails,#relationshipDetails,#headerTools")) {
+  if (e.target.closest("#rich,#advanced,#characterEditor,#pageDetails,#relationshipDetails,#headerTools")) {
     touched = true;
     scheduleAutosave();
   }
@@ -6375,9 +6348,10 @@ $("rich").onclick = (e) => {
   if (e.target.closest("a")) e.preventDefault();
 };
 $("rich").onkeydown = (e) => {
-  if (e.key === "Tab") e.preventDefault();
+  if (e.key === "Tab" && !e.target.closest("input,textarea")) e.preventDefault();
 };
 $("rich").onpaste = (e) => {
+  if (e.target.closest("input,textarea")) return;
   const f = [...e.clipboardData.files].find((f) => f.type.startsWith("image/"));
   if (f) {
     e.preventDefault();
@@ -7081,6 +7055,11 @@ function addToGallery(paths) {
 }
 $("galleryButton").onclick = () => openGalleryPicker(null);
 $("rich").addEventListener("click", (e) => {
+  const block = e.target.closest(".wb-remove")?.closest(".wiki-block");
+  if (block) {
+    block.remove();
+    return edited_();
+  }
   const fig = e.target.closest(".wiki-gallery");
   if (!fig) return;
   if (e.target.classList.contains("g-add")) return openGalleryPicker(fig);
@@ -7323,6 +7302,7 @@ async function start(verify = false) {
   last = location.hash;
   go();
   loadTypes();
+  loadTemplateNames();
   syncWorkspace();
   startWorkspaceSync();
 }
@@ -7403,8 +7383,6 @@ async function loadTypes() {
     drawList();
   } catch (e) {}
 }
-let typeData = {}, typeImageKey = "";
-const typedNow = () => (isTpl(cur) ? null : structured($("cat").value));
 const imgFor = (src, alt) => {
   const img = make("img");
   img.alt = alt;
@@ -7412,100 +7390,16 @@ const imgFor = (src, alt) => {
   else img.dataset.path = "../" + src.replace(/^\.\.\//, "");
   return img;
 };
-function buildTypeEditor(data = {}) {
-  typeData = { ...data };
-  const t = typedNow(), box = make("div", "ct"), details = [];
-  if (!t) return;
-  const facts = new Set(t.facts.map((f) => f.id));
-  for (const f of t.facts.concat(t.sections.map((s) => ({ ...s, kind: "long" })))) {
-    const value = typeData[f.id] || "";
-    if (f.kind === "image") {
-      const pick = make("button", "", (value ? "Change " : "Choose ") + f.label);
-      pick.type = "button";
-      pick.onclick = () => {
-        typeData = readTypeEditor();
-        typeImageKey = f.id;
-        portraitPickMode = true;
-        $("picker").showModal();
-        browse();
-      };
-      details.push(pick);
-      continue;
-    }
-    const wrap = make("label", "ct-field", f.label);
-    const el = document.createElement(f.kind === "choice" ? "select" : f.kind === "long" ? "textarea" : "input");
-    if (f.kind === "choice") {
-      const options = f.options.split(",").map((o) => o.trim()).filter(Boolean);
-      if (value && !options.includes(value)) options.push(value);
-      ["", ...options].forEach((o) => el.add(new Option(o || "Not set", o)));
-    }
-    if (f.kind === "page") el.setAttribute("list", "pageNames");
-    el.value = value;
-    el.dataset.typeField = f.id;
-    wrap.append(el);
-    if (facts.has(f.id)) details.push(wrap);
-    else box.append(wrap);
-  }
-  $("characterEditor").replaceChildren(box);
-  $("catDetails").replaceChildren(...details, ...addedInputs(t.id));
-}
-function readTypeEditor() {
-  const d = { ...typeData };
-  [...$("characterEditor").querySelectorAll("[data-type-field]"), ...$("catDetails").querySelectorAll("[data-type-field]")].forEach((el) => {
-    if (el.value.trim()) d[el.dataset.typeField] = el.value.trim();
-    else delete d[el.dataset.typeField];
-  });
-  return d;
-}
-function renderTyped(el, t, data, bodyText) {
-  const rich = (v) => Object.assign(make("div"), { innerHTML: md(String(v)) });
-  const info = make("aside", "wk-info");
-  info.append(make("h2", "wk-name", cur));
-  for (const f of t.facts) {
-    const value = data[f.id];
-    if (!value) continue;
-    if (f.kind === "image") {
-      info.append(imgFor(value, f.label));
-      continue;
-    }
-    const row = make("div", "ct-fact");
-    let shown = rich(value);
-    if (f.kind === "page") {
-      shown = make("a", "", value);
-      shown.href = safeLink(value);
-    }
-    row.append(make("span", "", f.label), shown);
-    info.append(row);
-  }
-  const block = (s) => {
-    if (!data[s.id]) return null;
-    const box = make("div", "ct-field");
-    box.append(make("h3", "", s.label), rich(data[s.id]));
-    return box;
-  };
-  const main = make("div", "wk-article ct");
-  main.append(...t.sections.filter((s) => !s.tab).map(block).filter(Boolean));
-  const names = [...new Set(t.sections.map((s) => s.tab).filter(Boolean))];
-  if (names.length)
-    main.append(tabs("typed", names.map((name) => {
-      const node = make("div", "ct-panel");
-      node.append(...t.sections.filter((s) => s.tab === name).map(block).filter(Boolean));
-      return { id: name, label: name, node };
-    })));
-  if (bodyText.trim()) main.append(rich(bodyText));
-  const layout = make("div", "wk-layout");
-  layout.append(main, info);
-  el.replaceChildren(layout);
-  loadImages(el);
-}
 /* the type editor window */
-function openTypes(id = "characters") {
-  const chars = id === "characters";
+function openTypes(id) {
+  // Characters and Zones are built in and run entirely on their templates
+  if (id === undefined || id === "characters" || id === "zones") id = plainTypes()[0]?.id || "";
+  const chars = false;
   const dialog = $("typeDialog"), current = chars ? charType() : typeOf(id), t = current || type("", "");
   const input = (value, placeholder) => Object.assign(make("input"), { value, placeholder, ariaLabel: placeholder });
   const button = (label, onclick) => Object.assign(make("button", "", label), { type: "button", onclick });
   const pick = make("select");
-  [["characters", "Characters"], ...plainTypes().map((x) => [x.id, x.name]), ["zones", "Zones"]].forEach(([v, n]) => pick.add(new Option(n, v)));
+  plainTypes().map((x) => [x.id, x.name]).forEach(([v, n]) => pick.add(new Option(n, v)));
   pick.add(new Option("+ New category", ""));
   pick.value = current ? id : "";
   // zones and character starting values are filled in on a normal page
@@ -7513,7 +7407,7 @@ function openTypes(id = "characters") {
     dialog.close();
     location.hash = encodeURIComponent("~template/" + page);
   };
-  pick.onchange = () => (pick.value === "zones" ? goTo("zones") : openTypes(pick.value));
+  pick.onchange = () => openTypes(pick.value);
   const name = input(t.name, "Category name");
   const rows = (items, build, blank, addLabel) => {
     const box = make("div");
@@ -7570,24 +7464,28 @@ function openTypes(id = "characters") {
   actions.append(button("Save", save), button("Cancel", () => dialog.close()));
   if (current && !chars) actions.append(button("Delete category", () => confirm("Delete this category? Its pages are kept and move to Other pages.") && commit(types.filter((x) => x.id !== t.id))));
   const box = make("div", "ct");
-  box.append(make("h2", "", "Categories"), pick, Object.assign(make("button", "link", "Edit shared properties"), { type: "button", onclick: openShared }));
-  if (chars)
-    box.append(
-      make("p", "", "Portrait, stats and backstory are always included. Removing a field only hides it; what was written is kept."),
-      make("h3", "", "Quick facts"), ...facts,
-      make("h3", "", "Writing sections"), ...sections,
-      button("Edit starting values for new characters", () => goTo("characters")),
-      actions,
-    );
-  else
-    box.append(name,
+  box.append(make("h2", "", "Categories"), make("p", "", "Categories group your pages and decide which properties show as table columns. Pick one to rename it or change its properties."), pick, Object.assign(make("button", "link", "Edit shared properties"), { type: "button", onclick: openShared }));
+  box.append(name,
       make("h3", "", "Properties (table columns)"), ...facts,
       make("h3", "", "Writing sections"), ...sections,
-      make("h3", "", "Starting text for new pages"), make("p", "", "For a plain text template, leave facts and sections empty."), starter, actions);
+      make("p", "", "Page layouts (infobox, tabs) are edited under Templates in the sidebar."),
+      actions);
   dialog.replaceChildren(box);
   if (!dialog.open) dialog.showModal();
 }
 $("typesButton").onclick = () => openTypes();
+$("templatesButton").onclick = () => {
+  const d = $("typeDialog"), box = make("div", "ct");
+  box.append(make("h2", "", "Templates"), make("p", "", "A template is the layout new pages in a category start with: an infobox, tabs, headings. Pick one to edit it like a normal page. Pages already made pick up added rows and tabs."));
+  for (const [id, name] of catPairs().filter((c) => c[0] !== "other")) {
+    const row = make("div", "zt-row");
+    row.append(make("strong", "", name), Object.assign(make("button", "", "Edit template"), { type: "button", onclick: () => { d.close(); location.hash = encodeURIComponent("~template/" + id); } }));
+    box.append(row);
+  }
+  box.append(Object.assign(make("button", "", "Close"), { type: "button", onclick: () => d.close() }));
+  d.replaceChildren(box);
+  d.showModal();
+};
 $("homeNewCategory").onclick = () => openTypes("");
 applyTypes();
 
@@ -8121,5 +8019,28 @@ $("bar").before($("characterEditor"));
 document.addEventListener("click", (e) => {
   const menu = $("pageMenu");
   if (!e.target.closest("#pageMenu summary")) menu.open = false;
+});
+
+/* drag an infobox row to move it */
+document.addEventListener("pointerdown", (e) => {
+  const grip = e.target.closest?.(".wb-grip");
+  if (!grip) return;
+  e.preventDefault();
+  const row = grip.closest(".wb-row"), list = row.parentNode;
+  row.classList.add("wb-dragging");
+  const move = (ev) => {
+    const over = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".wb-row");
+    if (!over || over === row || over.parentNode !== list) return;
+    const r = over.getBoundingClientRect();
+    ev.clientY < r.top + r.height / 2 ? over.before(row) : over.after(row);
+  };
+  const up = () => {
+    row.classList.remove("wb-dragging");
+    document.removeEventListener("pointermove", move);
+    document.removeEventListener("pointerup", up);
+    edited_();
+  };
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerup", up);
 });
 </script></body></html>
