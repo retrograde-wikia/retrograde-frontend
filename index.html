@@ -2495,6 +2495,12 @@ main:has(#atlas:not([hidden])){max-width:none}
 .ic-foot{display:flex;gap:8px;justify-content:flex-end}
 #atlas .at-label{fill:#fff;stroke:#000;stroke-opacity:.5;paint-order:stroke;font-weight:700;opacity:0;pointer-events:none;transition:opacity .4s ease}
 #atlas .at-area:hover+.at-label,#atlas .at-area.sel+.at-label{opacity:.6;transition-duration:1s}
+
+/* read view: tab text wraps around the infobox, then runs full width below it */
+#view figure[data-block="tabs"]{display:block}
+/* editing: infobox on top, tabs full width underneath */
+#rich:has(figure[data-block="tabs"]) .wb-infobox{float:none;margin:0 auto 20px}
+#rich figure[data-block="tabs"]{clear:both}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
