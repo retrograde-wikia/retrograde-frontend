@@ -705,89 +705,6 @@ dialog {
   top: 0;
   background: var(--bg);
 }
-#collectionFilters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
-}
-#collectionFilters input,
-#collectionFilters select {
-  width: 100%;
-  margin: 0;
-}
-#collectionCount {
-  opacity: 0.75;
-}
-.collection-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-}
-.collection-views {
-  display: flex;
-  gap: 4px;
-}
-.collection-views button {
-  margin: 0;
-  padding: 6px 11px;
-}
-.collection-views button[aria-pressed="true"] {
-  background: var(--hover);
-  border-color: var(--accent);
-  font-weight: 650;
-}
-#collectionGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 12px;
-  margin-top: 12px;
-}
-.collection-card {
-  display: block;
-  text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 14px;
-  background: var(--bg);
-  color: var(--fg);
-  text-decoration: none;
-  min-width: 0;
-}
-.collection-card:hover {
-  background: var(--hover);
-  text-decoration: none;
-}
-.collection-card strong {
-  display: block;
-  font-size: 16px;
-  margin-bottom: 8px;
-  overflow-wrap: anywhere;
-}
-.collection-card .card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 8px;
-}
-.collection-card .card-meta span {
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 2px 7px;
-  color: var(--muted);
-}
-.collection-card .card-zone,
-.collection-card .card-tags {
-  color: var(--muted);
-  margin-top: 5px;
-  overflow-wrap: anywhere;
-}
-#collectionTableWrap[hidden],
-#collectionGrid[hidden] {
-  display: none;
-}
 @media (max-width: 600px) {
   #collectionGrid {
     grid-template-columns: 1fr 1fr;
@@ -1096,6 +1013,7 @@ nav > * {
 }
 .nav-actions button,
 .nav-actions button:first-child,
+.nav-more summary,
 .nav-settings {
   display: flex;
   align-items: center;
@@ -2089,50 +2007,334 @@ main:has(#characterView:not([hidden])){max-width:1180px}
 .wk-article th{background:var(--panel)}
 :root[data-theme="maroon"]{color-scheme:dark;--bg:#150e14;--side:#100a0f;--panel:#1e131b;--fg:#e8dbe1;--muted:#a8919d;--line:#37242f;--hover:#ff6b7a12;--active:#e5485d26;--accent:#ee5a6c;--on-accent:#1b080c}
 :root[data-theme="pink"]{color-scheme: light;--bg: #fff5f9;--side: #ffe6f0;--panel: #ffeef5;--fg: #4a2638;--muted: #8a5a71;--line: #f7cbdc;--hover: #c2306b10;--active: #e0488a22;--accent: #c2306b;--on-accent: #fff;--shadow: 0 8px 30px #0000001f;}
+
+/* page type editor */
+#typeDialog{width:min(760px,94vw);max-height:90vh;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:20px 24px}
+#typeDialog .ct{max-width:none}
+#typeDialog .zt-row{align-items:center;margin-top:8px}
+.wk-article .ct-tabs:empty{display:none}
+#typeDialog .zt-row input,#typeDialog .zt-row select{flex:1 1 9em;width:auto;margin:0}
+#typeDialog .zt-row button{flex:none}
+
+/* who else is editing */
+#presence {
+  border: 2px solid #d97706;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 8px 0 12px;
+  font-weight: 600;
+}
+#list a.being-edited::after {
+  content: " ●";
+  color: #d97706;
+}
+/* image manager */
+#path span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#imgActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+#imgActions[hidden] {
+  display: none;
+}
+#imgActions button,
+#imgActions select {
+  padding: 8px 12px;
+}
+#imgActions.busy {
+  opacity: 0.5;
+  pointer-events: none;
+}
+#imgDelete {
+  color: #d64545;
+  margin-left: auto !important;
+}
+#picker.managing #ok {
+  display: none;
+}
+
+/* theme button: the real dropdown sits invisibly over the paint icon */
+.theme-pick { position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin-left: auto; border-radius: 8px; cursor: pointer; color: var(--muted); }
+.theme-pick:hover, .theme-pick:focus-within { background: var(--panel); color: var(--fg); outline: 1px solid var(--line); }
+.theme-pick svg { width: 20px; height: 20px; }
+.theme-pick #themeSelect { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+
+/* quieter editing screen */
+#headerTools { margin: 0 0 4px; }
+#headerTools button, .editor-details > summary, #rich .wiki-gallery button { color: var(--muted); }
+#headerTools > button { border: 0; background: none; padding: 6px 0; margin-right: 12px; }
+.editor-details { border: 0; background: none; padding: 0; margin: 0; }
+.editor-details > summary { padding: 6px 0; font-weight: 500; }
+.editor-details > summary:hover { color: var(--fg); }
+.editor-details[open] { padding-bottom: 12px; }
+#pageDetails #properties { border: 0; background: none; padding: 0; margin: 8px 0 0; }
+#bar { margin-top: 8px; align-items: center; }
+#bar { gap: 0; }
+#bar button, #moreTools summary { padding: 6px 6px; }
+#bar .tool-spacer { margin: 2px 3px; }
+#moreTools { position: relative; }
+#moreTools summary { list-style: none; cursor: pointer; color: var(--muted); border-radius: 8px; }
+#moreTools summary::-webkit-details-marker { display: none; }
+#moreTools summary::after { content: " ▾"; }
+#moreTools > div { position: absolute; right: 0; top: 100%; z-index: 7; display: grid; min-width: 170px; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px #0003; }
+#bar #moreTools button { text-align: left; }
+#rich .wiki-gallery { border: 1px solid transparent; padding: 0; }
+#rich .wiki-gallery:hover { border-color: var(--line); padding: 0; }
+#rich .wiki-gallery button { border: 0; background: none; padding: 6px 0; margin: 4px 16px 0 0; }
+#rich .wiki-gallery .g-remove { background: var(--panel); color: var(--fg); padding: 2px 10px; margin: 6px; }
+@media (hover: hover) {
+  #rich .g-item:not(:hover, :focus-within) .g-remove { opacity: 0; }
+}
+#characterEditor { border: 0; background: none; padding: 0; }
+.home-category[hidden] { display: none; }
+
+/* collections */
+#collectionViews, #collectionTools, .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#collectionViews { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+#collectionViews button { border: 0; background: none; margin: 0; padding: 8px 10px; border-radius: 0; color: var(--muted); border-bottom: 2px solid transparent; }
+#collectionViews button.on { color: var(--fg); border-bottom-color: var(--accent); }
+#collectionViews .quiet { margin-left: auto; }
+#collectionTools input, #collectionTools select, #collectionTools button, .col-menu summary, .filter-row select, .filter-row button { width: auto; margin: 0; padding: 7px 10px; }
+#collectionTools input[type="search"] { flex: 1 1 7em; }
+.filter-row { margin-top: 8px; }
+.filter-row .quiet { border: 0; background: none; color: var(--muted); }
+.col-menu { position: relative; }
+.col-menu summary { list-style: none; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; }
+.col-menu summary::after { content: " ▾"; }
+.col-menu > div { position: absolute; right: 0; top: 100%; z-index: 7; min-width: 200px; max-height: 50vh; overflow-y: auto; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px #0003; }
+.col-menu label { display: flex; gap: 8px; align-items: center; padding: 4px 0; margin: 0; }
+.col-menu input { width: auto; margin: 0; }
+#collectionCount { color: var(--muted); }
+#collectionResults { overflow-x: auto; }
+#collections th button { border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; }
+#collectionResults.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.collection-card { display: flex; flex-direction: column; gap: 4px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px; color: var(--fg); text-decoration: none; overflow-wrap: anywhere; }
+.collection-card:hover { background: var(--hover); text-decoration: none; }
+.collection-card span { color: var(--muted); }
+.card-picture { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--panel); color: var(--muted); font-size: 2.5rem; }
+.card-picture img { width: 100%; height: 100%; object-fit: cover; }
+
+#homeNewCategory { border: 0; background: none; color: var(--muted); padding: 4px 0; margin: 0 0 16px; width: auto; }
+.chip { display: inline-block; margin: 2px 4px 2px 0; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); }
+#collectionResults .new-row { border: 0; background: none; color: var(--muted); padding: 10px; margin: 0; width: auto; }
+.icon-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.icon-tile { display: flex; flex-direction: column; align-items: center; width: 116px; gap: 4px; padding: 6px; border-radius: 10px; color: var(--fg); text-decoration: none; text-align: center; overflow-wrap: anywhere; }
+.icon-tile:hover { background: var(--hover); text-decoration: none; }
+.icon-tile img { width: 100px; height: 120px; object-fit: contain; image-rendering: pixelated; }
+.icon-blank { display: grid; place-items: center; width: 100px; height: 120px; font-size: 2.5rem; color: var(--muted); }
+
+#catDetails, #moreDetails > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px 12px; margin: 8px 0; align-items: end; }
+#catDetails:empty { display: none; }
+#catDetails label, #moreDetails label { display: block; margin: 0; }
+#catDetails :is(input, select, textarea), #moreDetails :is(input, select) { display: block; width: 100%; margin: 4px 0 0; }
+#moreDetails > summary { cursor: pointer; color: var(--muted); padding: 6px 0; }
+#collections td.editable { cursor: text; min-width: 90px; }
+#collections td.editable:hover { background: var(--hover); }
+#collections td :is(input, select, textarea) { width: 100%; min-width: 120px; margin: 0; padding: 4px 6px; }
+
+#propGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px 12px; margin: 8px 0; align-items: end; }
+#propGrid > div { display: contents; }
+#propGrid label { display: block; margin: 0; min-width: 0; }
+#propGrid label[hidden] { display: none; }
+#propGrid :is(input, select, textarea) { display: block; width: 100%; min-width: 0; margin: 4px 0 0; }
+#editProps { border: 0; background: none; color: var(--muted); padding: 4px 0; margin: 0; width: auto; }
+.prop-window { display: flex; flex-direction: column; gap: 8px; }
+.prop-window h2, .prop-window h3 { margin: 4px 0; }
+.prop-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.prop-row input, .prop-row select { width: auto; flex: 1 1 8em; margin: 0; }
+.prop-row input[type="checkbox"] { flex: none; }
+.prop-row > span { flex: 1 1 8em; }
+.prop-row button { margin: 0; }
+.prop-row .quiet { border: 0; background: none; color: var(--muted); }
+
+/* one quiet toolbar */
+.coll-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+#collectionViews { border: 0; margin: 0; }
+#collectionTools { margin-left: auto; gap: 2px; }
+#collectionTools input[type="search"] { flex: 0 1 11em; }
+#collectionTools :is(input, select, button) { border-color: transparent; background: transparent; color: var(--muted); }
+#collectionTools :is(input, select, button):hover, #collectionTools input:focus { background: var(--hover); color: var(--fg); }
+#collectionTools select option { background: var(--panel); color: var(--fg); }
+
+/* properties windows */
+#typeDialog:has(.prop-window) { width: min(520px, 94vw); padding: 14px 18px; }
+.prop-window { gap: 2px; }
+.prop-head { display: flex; justify-content: space-between; align-items: center; }
+.prop-window h2 { font-size: 1.25rem; }
+.prop-window h3 { font-size: 1rem; color: var(--muted); margin: 14px 0 2px; font-weight: 500; }
+.prop-row { flex-wrap: nowrap; min-height: 34px; border-radius: 6px; padding: 0 4px; }
+.prop-row:hover { background: var(--hover); }
+.prop-row .prop-name, .prop-row input.bare { flex: 1 1 10em; min-width: 0; }
+.prop-row .muted { flex: 1 1 8em; min-width: 0; color: var(--muted); text-align: right; }
+.prop-window input.bare { border-color: transparent; background: transparent; padding: 3px 6px; }
+.prop-window input.bare:focus { border-color: var(--line); background: var(--bg); }
+.prop-window .prop-name { padding-left: 7px; }
+.prop-window button.x { flex: none; border: 0; background: none; color: var(--muted); padding: 0 8px; margin: 0; width: auto; font-size: 1.25rem; }
+.prop-window button.x:hover { color: var(--fg); }
+.prop-add summary { list-style: none; cursor: pointer; color: var(--muted); padding: 6px 4px; }
+.prop-add summary::-webkit-details-marker { display: none; }
+.prop-add .prop-row { flex-wrap: wrap; }
+.prop-add .prop-row:hover { background: none; }
+.prop-offer { display: flex; flex-wrap: wrap; gap: 4px; }
+.prop-offer button { border: 0; background: var(--panel); color: var(--muted); padding: 3px 10px; margin: 0; width: auto; }
+#typeDialog button.link { border: 0; background: none; color: var(--muted); padding: 8px 4px 0; margin: 0; width: auto; align-self: flex-start; text-decoration: underline; }
+
+/* page details as a property list, label beside value */
+#pageDetails { max-width: 620px; }
+#propGrid { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+#propGrid label, #pageDetails #catrow { display: grid; grid-template-columns: 11em minmax(0, 1fr); align-items: center; gap: 8px; color: var(--muted); }
+#propGrid label[hidden] { display: none; }
+#propGrid :is(input, select, textarea), #pageDetails #cat { width: 100%; margin: 0; border-color: transparent; background: transparent; padding: 5px 8px; color: var(--fg); }
+#propGrid :is(input, select, textarea):hover, #pageDetails #cat:hover { background: var(--hover); }
+#propGrid :is(input, textarea):focus { border-color: var(--line); background: var(--bg); }
+#propGrid select option, #pageDetails #cat option { background: var(--panel); }
+#catDetails > button { align-self: flex-start; width: auto; }
+#pageDetails p { margin: 4px 0 0; }
+
+/* history */
+#historyDialog { width: min(860px, 96vw); background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+#historyDialog h2 { font-size: 1.25rem; margin: 0; }
+#historyDialog button.x { border: 0; background: none; color: var(--muted); width: auto; margin: 0; font-size: 1.25rem; }
+.history-cols { display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 14px; margin-top: 10px; }
+.history-list { max-height: 60vh; overflow-y: auto; }
+.history-list button { display: block; width: 100%; text-align: left; border: 0; background: none; margin: 0; padding: 6px 8px; }
+.history-list button:hover, .history-list button.on { background: var(--hover); }
+.history-list small { display: block; font-size: 16px; color: var(--muted); }
+.history-cols pre { height: 52vh; overflow: auto; white-space: pre-wrap; font: inherit; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.history-cols .restore { width: auto; margin-top: 8px; }
+@media (max-width: 600px) { .history-cols { grid-template-columns: 1fr; } .history-list { max-height: 25vh; } }
+/* table of contents */
+.toc { display: flex; flex-direction: column; align-items: flex-start; margin: 12px 0; padding: 4px 0 4px 14px; border-left: 2px solid var(--line); }
+.toc button { border: 0; background: none; margin: 0; padding: 2px 0; width: auto; text-align: left; color: var(--muted); text-decoration: underline; }
+.toc .toc-h3 { padding-left: 16px; }
+.toc .toc-h4 { padding-left: 32px; }
+/* full-size pictures */
+#view img, #characterView img { cursor: zoom-in; }
+#lightbox { border: 0; background: transparent; padding: 0; max-width: 96vw; max-height: 96vh; overflow: hidden; cursor: zoom-out; }
+#lightbox::backdrop { background: #000d; }
+#lightbox img { display: block; max-width: 96vw; max-height: 96vh; }
+
+#presence { position: sticky; top: 0; z-index: 8; background: #d97706; color: #1b1200; border-color: #d97706; }
+.page-actions #edit.locked-out { background: transparent; color: var(--fg); border: 2px solid #d97706; }
+#collectionResults a.being-edited::after { content: " ● being edited"; color: #d97706; }
+
+#graphWorld .graph-edge { opacity: .4; stroke-width: 1.2; }
+#peek { position: fixed; z-index: 30; width: 280px; padding: 12px; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 28px #0005; pointer-events: none; }
+#peek[hidden] { display: none; }
+#peek img { width: 100%; height: 130px; object-fit: cover; object-position: top; border-radius: 6px; margin-bottom: 8px; }
+#peek strong, #peek small { display: block; }
+#peek small { font-size: 16px; color: var(--muted); }
+#peek p { margin: 6px 0 0; }
+#graphWorld .graph-node text { font-size: calc(16px * var(--k, 1)); }
+#graph #graphCanvas { height: 70vh; min-height: 420px; max-height: none; }
+#graph #graphSvg { height: 100%; min-height: 0; max-height: none; width: 100%; }
+
+/* text colours (set in the editor as {red:text}) */
+:root{--c-red:#c62828;--c-orange:#d86a00;--c-yellow:#a67c00;--c-green:#2e7d32;--c-blue:#1565c0;--c-purple:#7b3fc4;--c-pink:#c2185b;}
+:root:is([data-theme="dark"],[data-theme="mocha"],[data-theme="cocoa"],[data-theme="maroon"]){--c-red:#ff7b7b;--c-orange:#ffa04d;--c-yellow:#f2cc4d;--c-green:#6fd48b;--c-blue:#6cb4ff;--c-purple:#c39bff;--c-pink:#ff8fc0;}
+.c-red{color:var(--c-red)}
+.c-orange{color:var(--c-orange)}
+.c-yellow{color:var(--c-yellow)}
+.c-green{color:var(--c-green)}
+.c-blue{color:var(--c-blue)}
+.c-purple{color:var(--c-purple)}
+.c-pink{color:var(--c-pink)}
+#colorTools{position:relative}#colorTools summary{list-style:none;cursor:pointer;padding:6px;border-radius:8px}
+#colorTools>div{position:absolute;z-index:6;display:flex;gap:4px;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px #0003}
+#colorTools .swatch{font-weight:700;padding:4px 10px}
+
+/* calmer layout */
+.menu{position:relative}
+.menu summary,.nav-more summary{cursor:pointer;list-style:none}
+.menu summary{padding:6px 14px;border:1px solid var(--line);border-radius:8px}
+.menu>div{position:absolute;right:0;top:calc(100% + 4px);z-index:30;display:flex;flex-direction:column;min-width:180px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0003}
+.menu>div button{border:0;background:transparent;text-align:left}
+.nav-more summary{padding:6px 10px;color:var(--muted)}
+.nav-more button{width:100%}
+#homeCategories{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+#homeCategories>*{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:0;min-width:0;width:auto;padding:8px 14px}
+#homeCategories>[hidden]{display:none}
+#homeCategories>* *{margin:0}
+.connections summary{cursor:pointer;color:var(--muted)}
+
+.nav-more{grid-column:1/-1}
+.nav-more summary{padding:9px 10px;border:1px solid transparent}
+/* swatches show their colour */
+#bar #colorTools button.swatch{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--line);font-size:0}
+#bar #colorTools button.swatch[data-color]{background:currentColor}
+#bar #colorTools button.swatch.c-red{color:var(--c-red)}
+#bar #colorTools button.swatch.c-orange{color:var(--c-orange)}
+#bar #colorTools button.swatch.c-yellow{color:var(--c-yellow)}
+#bar #colorTools button.swatch.c-green{color:var(--c-green)}
+#bar #colorTools button.swatch.c-blue{color:var(--c-blue)}
+#bar #colorTools button.swatch.c-purple{color:var(--c-purple)}
+#bar #colorTools button.swatch.c-pink{color:var(--c-pink)}
+/* dividers follow the theme */
+#view hr,#rich hr,#characterView hr{border:0;height:18px;margin:8px 0;background:linear-gradient(var(--accent),var(--accent)) center/100% 2px no-repeat;opacity:.55}
+#rich hr{cursor:pointer}
+#rich hr.sel{opacity:1;outline:2px solid var(--accent);border-radius:4px}
+#removeRule{position:absolute;z-index:40;width:150px;margin:0}
+#removeRule[hidden]{display:none}
+/* the line sits above Subpages */
+#subpages{border-top:2px solid var(--line);padding-top:16px}
+#side{border-top:0}
+.nav-actions .nav-more summary{border:0;padding:6px 8px;min-height:0}
 </style></head><body class="locked">
 <nav id="sidebar">
-  <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div></div>
+  <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
   <div class="nav-search-wrap"><input id="search" type="search" placeholder="Search…" aria-label="Search pages"></div>
-  <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button></div>
+  <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button><details class="nav-more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" stroke-linecap="round"/></svg>More</summary><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="imagesButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Images</button></details></div>
   <div class="nav-section-head">Pages <span id="navTotal"></span></div><div id="list"></div>
-  <div class="nav-bottom"><details class="nav-footer"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Templates</summary><a href="#~template%2Fcompanies">Company</a><a href="#~template%2Fcharacters">Character</a><a href="#~template%2Fzones">Zone</a><a href="#~template%2Fsociety">Society</a><a href="#~template%2Fbasics">Basics</a></details><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select><button id="setup" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button></div>
+  <div class="nav-bottom"><button id="typesButton" type="button" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Categories</button><button id="setup" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button></div>
 </nav>
 <main><div class="topbar"><button id="sidebarToggle" class="icon-btn" type="button" aria-expanded="true" aria-label="Show or hide sidebar" title="Show or hide sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button><div id="status"></div><div id="syncStatus" aria-live="polite">Syncing with GitHub…</div></div>
 <section id="home" hidden>
-  <header class="home-head"><h1 class="home-heading">Retrograde</h1><div class="home-actions"><button id="homeNew" type="button">+ New page</button><button id="homeSearch" type="button">Search pages</button></div></header>
-  <div id="homeCategories" class="home-categories"></div>
+  <header class="home-head"><h1 class="home-heading">Retrograde</h1><div class="home-actions"><button id="homeNew" type="button">+ New page</button><button id="homeSearch" type="button" hidden>Search pages</button></div></header>
+  <div id="homeCategories" class="home-categories"></div><button id="homeNewCategory" type="button" hidden>+ New category</button>
   <div class="home-grid"><section class="home-section"><h2>Recently edited</h2><div id="homeRecent" class="home-list"></div></section>
   <section class="home-section"><h2>Checklist</h2><div id="checkList" class="home-list"></div>
   <div class="check-add"><input id="checkNew" placeholder="Add an item" aria-label="New checklist item"><button id="checkAdd" type="button">Add</button></div><p id="checkStatus" aria-live="polite"></p></section></div>
 </section>
 <form id="config" hidden><h2>Connect</h2><p>The app connects directly to GitHub. Your key is stored in this browser, not sent to a separate service.</p><p><a href="https://github.com/settings/personal-access-tokens/new?name=Retrograde+wiki&target_name=retrograde-wikia&contents=write&expires_in=366" target="_blank" rel="noopener noreferrer">1. Create a fine-grained key</a>. Grant only Contents: Read and write, choose “Only select repositories,” and select retrograde-worldbuilding. Set an expiration, then generate and copy it.</p><p>2. Paste it here.</p><input id="token" type="password" placeholder="Your key" required><label class="remember-key"><input id="rememberKey" type="checkbox" checked> Remember this key on this device</label><button>Connect</button><button id="forgetKey" type="button">Forget saved key</button><p class="detail-hint">Uncheck this to keep the key only until this browser tab is closed.</p></form>
-<section id="collections" hidden><h1 id="collectionHeading">Collections</h1><p id="collectionDescription">Browse your pages by category and metadata. Select a page to open it.</p>
-<div id="collectionFilters"><input id="collectionSearch" placeholder="Search pages"><select id="collectionCategory"><option value="">All categories</option><option value="characters">Characters</option><option value="companies">Companies</option><option value="zones">Zones</option><option value="society">Society</option><option value="basics">Basics</option><option value="other">Other</option></select><select id="collectionCanon"><option value="">Any canon status</option><option>canon</option><option>provisional</option><option>non-canon</option></select><select id="collectionDevelopment"><option value="">Any development status</option><option>established</option><option>in-development</option><option>needs-review</option><option>idea</option></select><input id="collectionZone" placeholder="Filter by Zone"></div>
-<div class="collection-toolbar"><p id="collectionCount"></p><div class="collection-views" role="group" aria-label="Collection view"><button id="collectionTableButton" type="button" aria-pressed="true">Table</button><button id="collectionGridButton" type="button" aria-pressed="false">Grid</button></div></div><div id="collectionTableWrap"><table><thead><tr><th>Page</th><th>Category</th><th>Canon</th><th>Development</th><th>Zone</th><th>Tags</th></tr></thead><tbody id="collectionRows"></tbody></table></div><div id="collectionGrid" hidden></div></section>
+<section id="collections" hidden><h1 id="collectionHeading">Collections</h1><div class="coll-bar"><div id="collectionViews" role="group" aria-label="Saved views"></div><div id="collectionTools"></div></div><div id="collectionFilterRows"></div><div id="collectionResults"></div><p id="collectionCount"></p></section>
 <section id="graph" hidden>
   <h1>Connection Graph</h1>
-  <p>Every page in your wiki, connected by wiki links and typed relationships. Drag nodes to arrange them; positions are saved separately from your notes.</p>
+  <p>Drag pages to arrange them.</p>
   <div id="graphTools"><input id="graphSearch" placeholder="Find a page…"><select id="graphCategory"><option value="">All page types</option><option value="characters">Characters</option><option value="companies">Companies</option><option value="zones">Zones</option><option value="society">Society</option><option value="basics">Basics</option><option value="other">Other</option></select><button id="graphSave">Save layout</button><button id="graphReset">Reset positions</button><button id="graphFit">Fit graph</button><span id="graphStatus">Layout not loaded</span></div>
-  <div class="graph-legend"><span style="--dot:#d97706">Characters</span><span style="--dot:#dc4444">Companies</span><span style="--dot:#279b68">Zones</span><span style="--dot:#8b5cf6">Society</span><span style="--dot:#64748b">Basics</span><span style="--dot:#4285d4">Other pages</span><span style="--dot:var(--accent)">Typed relationship</span></div>
+  <div class="graph-legend"></div>
   <div id="graphCanvas"><svg id="graphSvg" viewBox="0 0 1800 1200" aria-label="Wiki connection graph"><g id="graphWorld"></g></svg></div>
 </section>
 <section id="notepad" hidden><h1>Notepad</h1><p>Temporary ideas. Shared with everyone. Saves as you type.</p><p id="notepadStatus" aria-live="polite"></p><textarea id="notepadText" aria-label="Notepad" placeholder="Write anything…"></textarea></section>
 <div id="pageHeader" hidden><img alt=""></div>
-<section id="page" hidden><div class="title-row"><h1 id="title"></h1><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><button id="rename">Rename</button><button id="trash">Move to trash</button></div></div><p id="editedAt"></p><div id="headerTools" hidden><input id="headerImage" type="hidden"><button id="headerChoose" type="button">Add header image</button><label id="headerPosRow">Move image up or down<input id="headerPos" type="range" min="0" max="100"></label><button id="headerRemove" type="button">Remove header</button></div><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
-<details id="pageDetails" class="editor-details" hidden><summary>Page details <span class="detail-hint">Category, canon status, tags, and other metadata</span></summary>
+<dialog id="typeDialog"></dialog><dialog id="historyDialog"></dialog><dialog id="lightbox" aria-label="Picture"><img alt=""></dialog>
+<section id="page" hidden><p id="presence" role="status" hidden></p><div class="title-row"><h1 id="title"></h1><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><details class="menu" id="pageMenu"><summary aria-label="More page actions">⋯</summary><div><button id="historyButton" type="button">History</button><button id="exportText" type="button">Export text</button><button id="rename">Rename</button><button id="trash">Move to trash</button></div></details></div></div><p id="editedAt"></p><div id="headerTools" hidden><input id="headerImage" type="hidden"><input id="iconImage" type="hidden"><button id="iconChoose" type="button">Add icon</button><button id="iconRemove" type="button" hidden>Remove icon</button><button id="headerChoose" type="button">Add header image</button><label id="headerPosRow">Move image up or down<input id="headerPos" type="range" min="0" max="100"></label><button id="headerRemove" type="button">Remove header</button></div><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
+<details id="pageDetails" class="editor-details" hidden><summary>Page details</summary>
 <p><label id="catrow">Category <select id="cat"><option value="">None</option><option value="companies">Companies</option><option value="characters">Characters</option><option value="zones">Zones</option><option value="society">Society</option><option value="basics">Basics</option></select></label><span id="catname"></span></p>
-<div id="properties" hidden><label>Canon status<select id="canonStatus"><option value="">Not set</option><option value="canon">Canon</option><option value="provisional">Provisional</option><option value="non-canon">Non-canon</option></select></label><label>Development status<select id="developmentStatus"><option value="">Not set</option><option value="established">Established</option><option value="in-development">In development</option><option value="needs-review">Needs review</option><option value="idea">Idea</option></select></label><label>Zone<input id="zoneProperty" placeholder="e.g. Kappa"></label><label>Tags<input id="tagsProperty" placeholder="Separate tags with commas"></label><label>Affiliations<input id="affiliationsProperty" placeholder="Separate affiliations with commas"></label><label>Parent page<input id="parentProperty" list="pageNames" placeholder="Optional parent page"></label></div>
+<div id="propGrid"><div id="catDetails"></div>
+<div id="properties" hidden><label>Aliases<input id="aliasesProperty" placeholder="Other names, separated by commas"></label><label>Zone<input id="zoneProperty" placeholder="e.g. Kappa"></label><label>Tags<input id="tagsProperty" placeholder="Separate tags with commas"></label></div>
+<div id="moreDetails"><label>Canon status<select id="canonStatus"><option value="">Not set</option><option value="canon">Canon</option><option value="provisional">Provisional</option><option value="non-canon">Non-canon</option></select></label><label>Development status<select id="developmentStatus"><option value="">Not set</option><option value="established">Established</option><option value="in-development">In development</option><option value="needs-review">Needs review</option><option value="idea">Idea</option></select></label><label>Affiliations<input id="affiliationsProperty" placeholder="Separate affiliations with commas"></label><label>Parent page<input id="parentProperty" list="pageNames" placeholder="Optional parent page"></label></div>
+</div>
+<button id="editProps" type="button">Edit properties</button>
 </details>
-<details id="relationshipDetails" class="editor-details" hidden><summary>Relationships <span class="detail-hint">Connect this page to other pages</span></summary>
+<details id="relationshipDetails" class="editor-details" hidden><summary>Relationships</summary>
 <div id="relationshipEditor" hidden><p>Connections also appear on the target page.</p><div id="relationshipRows"></div><datalist id="pageNames"></datalist><button id="addRelationship" type="button">+ Add relationship</button></div></details>
-<div id="bar" hidden><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><span class="tool-spacer" aria-hidden="true"></span><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><button data-b="blockquote">Quote</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><button data-c="strikeThrough"><s>Strike</s></button><button id="codeInline" type="button">Code</button><button id="extLink" type="button">Web link</button><button data-c="removeFormat">Clear format</button><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><button id="insertRule">Divider</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><button id="galleryButton" type="button">Gallery</button><button id="tableButton" type="button">Table</button><button id="codeBlock" type="button">Code block</button><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div>
-<section id="characterEditor" hidden></section><div id="characterView" hidden></div><div id="view"></div><div id="rich" contenteditable="true" hidden></div><section id="subpages" class="subpages" hidden><div class="subpages-head"><h2>Subpages</h2><button id="addSubpage" type="button">+ New subpage</button></div><div id="subpageList"></div></section><div id="side"></div></section>
-<div id="sug" hidden></div><div id="dropline" hidden></div>
+<div id="bar" hidden><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div><button type="button" data-color="red" class="swatch c-red" title="Red" aria-label="Red">A</button><button type="button" data-color="orange" class="swatch c-orange" title="Orange" aria-label="Orange">A</button><button type="button" data-color="yellow" class="swatch c-yellow" title="Yellow" aria-label="Yellow">A</button><button type="button" data-color="green" class="swatch c-green" title="Green" aria-label="Green">A</button><button type="button" data-color="blue" class="swatch c-blue" title="Blue" aria-label="Blue">A</button><button type="button" data-color="purple" class="swatch c-purple" title="Purple" aria-label="Purple">A</button><button type="button" data-color="pink" class="swatch c-pink" title="Pink" aria-label="Pink">A</button><button type="button" data-color="" title="Remove colour">Clear</button></div></details><button id="extLink" type="button">Web link</button><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><button id="galleryButton" type="button">Gallery</button><button id="tableButton" type="button">Table</button><details id="moreTools"><summary>More</summary><div><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><button data-c="strikeThrough"><s>Strike</s></button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button data-b="blockquote">Quote</button><button id="tocButton" type="button">Table of contents</button><button id="insertRule">Divider</button><button data-c="removeFormat">Clear format</button></div></details><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div>
+<section id="characterEditor" hidden></section><div id="characterView" hidden></div><div id="view"></div><div id="rich" contenteditable="true" hidden></div><section id="subpages" class="subpages" hidden><div class="subpages-head"><h2>Subpages</h2><button id="addSubpage" type="button">+ New subpage</button></div><div id="subpageList"></div></section><div id="side"></div></section><button id="removeRule" type="button" hidden>Remove divider</button>
+<div id="sug" hidden></div><div id="peek" role="tooltip" hidden></div><div id="dropline" hidden></div>
 </main>
-<dialog id="picker"><input id="isearch" placeholder="Search images"><div id="path"><button id="up">← Back</button><span id="where"></span></div><p id="pmsg"></p><div id="grid"></div>
+<dialog id="picker"><input id="isearch" placeholder="Search images"><div id="path"><button id="up">← Back</button><span id="where"></span><button id="multiToggle" type="button">Select several</button></div><p id="pmsg"></p><div id="grid"></div>
+<div id="imgActions" hidden><span id="imgCount"></span><button id="imgReplace" type="button">Replace</button><select id="imgMove" aria-label="Move to folder"></select><button id="imgDelete" type="button">Delete</button></div>
 <div class="row"><button id="add">Upload</button><button id="folder">New folder</button></div><div class="row end"><button id="close">Cancel</button><button id="ok">Confirm</button></div></dialog>
 
 <input id="file" type="file" accept="image/*" hidden>
+<input id="replaceFile" type="file" accept="image/*" hidden>
 <script>
 const CATS = ["characters", "companies", "zones", "society", "basics"];
 const $ = (id) => document.getElementById(id);
@@ -2181,7 +2383,7 @@ async function api(p, method = "GET", body) {
     e.status = r.status;
     throw e;
   }
-  return r.json();
+  return r.status === 204 ? null : r.json();
 }
 let syncTimer = null,
   syncBusy = false,
@@ -2194,6 +2396,7 @@ function syncLabel(message, remote = false) {
   el.classList.toggle("remote", remote);
 }
 async function syncWorkspace() {
+  if (!$("typeDialog").open) loadTypes();
   if (syncBusy || !cfg.token || $("config").hidden === false || document.visibilityState === "hidden") return;
   if (!$("home").hidden) loadChecklist();
   syncBusy = true;
@@ -2287,10 +2490,19 @@ function parseImageOptions(raw = "") {
     o[m[1]] = m[2] ?? m[3] ?? m[4];
   return o;
 }
+const COLOR_NAMES = ["red", "orange", "yellow", "green", "blue", "purple", "pink"];
+const colorPattern = new RegExp("(?<!\\\\)\\{(" + COLOR_NAMES.join("|") + "):([^{}]*)\\}");
 function inline(s) {
+  const colored = s.match(colorPattern);
+  if (colored)
+    return (
+      inline(s.slice(0, colored.index)) +
+      `<span class="c-${colored[1]}">${inline(colored[2])}</span>` +
+      inline(s.slice(colored.index + colored[0].length))
+    );
   return s
     .split(
-      /(\\[\\`*\[\]#>.!-]|!\[[^\]]*\]\([^\s)]+\)(?:\{[^}]*\})?|\[\[[^\]]+\]\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|`[^`]+`)/,
+      /(\\[\\`*\[\]{#>.!-]|!\[[^\]]*\]\([^\s)]+\)(?:\{[^}]*\})?|\[\[[^\]]+\]\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|`[^`]+`)/,
     )
     .map((part, i) => {
       if (i % 2) {
@@ -2406,8 +2618,18 @@ function galleryHtml(lines) {
 const BLOCK = /^(P|DIV|H[1-6]|UL|OL|BLOCKQUOTE|PRE|TABLE|HR)$/;
 const wrap = (t, m) =>
   t.trim() ? t.replace(/^(\s*)([\s\S]*?)(\s*)$/, (_, a, x, b) => a + m + x + m + b) : t;
+/* nested colours are flattened: {red:a {green:b} c} is saved as {red:a }{green:b}{red: c} */
+function colorWrap(inner, color) {
+  const piece = (t) => (t.trim() ? `{${color}:${t}}` : t);
+  let out = "", last = 0;
+  for (const m of inner.matchAll(new RegExp(colorPattern.source, "g"))) {
+    out += piece(inner.slice(last, m.index)) + m[0];
+    last = m.index + m[0].length;
+  }
+  return out + piece(inner.slice(last));
+}
 function span(n) {
-  if (n.nodeType === 3) return n.nodeValue.replace(/\u00a0/g, " ").replace(/[\\`*\[\]]/g, "\\$&");
+  if (n.nodeType === 3) return n.nodeValue.replace(/\u00a0/g, " ").replace(/[\\`*\[\]{]/g, "\\$&");
   if (n.nodeType !== 1) return "";
   const t = n.tagName;
   if (t === "BR") return "\n";
@@ -2450,6 +2672,8 @@ function span(n) {
     return "```" + lang + "\n" + (c?.textContent || n.textContent).replace(/\n$/, "") + "\n```";
   }
   const inner = [...n.childNodes].map(span).join("");
+  const color = t === "SPAN" && COLOR_NAMES.find((name) => n.classList.contains("c-" + name));
+  if (color) return colorWrap(inner, color);
   if (t === "B" || t === "STRONG") return wrap(inner, "**");
   if (t === "I" || t === "EM") return wrap(inner, "*");
   if (t === "S" || t === "STRIKE" || t === "DEL") return wrap(inner, "~~");
@@ -2740,14 +2964,7 @@ function drawList() {
     terms = [...new Set(raw.split(/\s+/).filter(Boolean))],
     out = [];
   let total = 0;
-  for (const [cat, label] of [
-    ["characters", "Characters"],
-    ["companies", "Companies"],
-    ["zones", "Zones"],
-    ["society", "Society"],
-    ["basics", "Basics"],
-    ["", "Other pages"],
-  ]) {
+  for (const [cat, label] of [...catPairs(), ["", "Other pages"]]) {
     const found = [];
     const candidates = [];
     for (const n of pages) {
@@ -2765,6 +2982,8 @@ function drawList() {
         body +
         " " +
         (p.meta.tags || []).join(" ") +
+        " " +
+        p.meta.aliases.join(" ") +
         " " +
         (p.meta.affiliations || []).join(" ")
       ).toLowerCase();
@@ -2889,145 +3108,609 @@ document.addEventListener("keydown", (e) => {
     $("search").select();
   }
 });
-let collectionView = "table";
-function setCollectionView(view) {
-  collectionView = view;
-  $("collectionTableWrap").hidden = view !== "table";
-  $("collectionGrid").hidden = view !== "grid";
-  $("collectionTableButton").setAttribute("aria-pressed", String(view === "table"));
-  $("collectionGridButton").setAttribute("aria-pressed", String(view === "grid"));
+/* Collections: one table or gallery per category, with chosen columns, sorting, filters and shared saved views */
+const VIEWS_PATH = "/contents/shared/views.json";
+const BASE_PROPS = [["canon_status", "Canon"], ["development_status", "Development"], ["zone", "Zone"], ["tags", "Tags"], ["affiliations", "Affiliations"], ["parent", "Parent page"]];
+let view = { cat: "", layout: "table", cols: [], sort: { key: "name", dir: 1 }, filters: [], q: "", saved: "" },
+  savedViews = [];
+const DEFAULT_HIDDEN = ["canon_status", "development_status", "zone", "affiliations", "parent"];
+const BUILT_CHOICES = { canon_status: ["canon", "provisional", "non-canon"], development_status: ["established", "in-development", "needs-review", "idea"] };
+const sharedEntry = () => typeOf("_shared") || { id: "_shared", name: "Shared", facts: [], sections: [], starter: "", props: [], labels: {}, choices: {} };
+const sharedProps = () => sharedEntry().props || [];
+const builtChoices = (key) => sharedEntry().choices?.[key] || BUILT_CHOICES[key];
+const builtLabel = (key, fallback) => sharedEntry().labels?.[key] || fallback;
+const baseProps = () => BASE_PROPS.map(([key, label]) => [key, builtLabel(key, label)]);
+// the page editor uses the shared names and choices too
+function applyShared() {
+  for (const [key, id] of [["canon_status", "canonStatus"], ["development_status", "developmentStatus"], ["zone", "zoneProperty"], ["tags", "tagsProperty"], ["affiliations", "affiliationsProperty"], ["parent", "parentProperty"]]) {
+    const el = $(id),
+      text = el.closest("label").firstChild;
+    text.textContent = builtLabel(key, BASE_PROPS.find((p) => p[0] === key)[1]);
+    if (!BUILT_CHOICES[key]) continue;
+    const value = el.value;
+    el.replaceChildren(new Option("Not set", ""), ...[...new Set([...builtChoices(key), value].filter(Boolean))].map((v) => new Option(v.replaceAll("-", " "), v)));
+    el.value = value;
+  }
 }
-$("collectionTableButton").onclick = () => setCollectionView("table");
-$("collectionGridButton").onclick = () => setCollectionView("grid");
-function showCategoryCollection(cat, label) {
-  if (dirty() && !confirm("Discard unsaved changes?")) return;
-  editing = false;
-  $("page").hidden = true;
-  $("home").hidden = true;
-  $("config").hidden = true;
-  $("graph").hidden = $("notepad").hidden = true;
-  $("collections").hidden = false;
-  $("collectionHeading").textContent = label;
-  $("collectionDescription").textContent = "Browse " + label.toLowerCase() + ". Select a page to open it.";
-  $("collectionCategory").value = cat;
-  $("collectionSearch").value = "";
-  $("collectionCanon").value = "";
-  $("collectionDevelopment").value = "";
-  $("collectionZone").value = "";
+const hiddenOf = (cat) => (cat && cat !== "other" ? typeOf(cat)?.hidden || DEFAULT_HIDDEN : []);
+const isSheet = (cat) => cat === "characters" || cat === "zones";
+// properties people added to Characters or Zones (other categories keep theirs in "facts")
+const addedTo = (cat) => [...(isSheet(cat) ? typeOf(cat)?.props || [] : []), ...sharedProps().filter((p) => typeOf(cat)?.shared?.includes(p.id))];
+const factFor = (cat, key) =>
+  key.startsWith("t:") ? addedTo(cat).find((f) => f.id === key.slice(2)) : !isSheet(cat) && key.startsWith("f:") ? typeOf(cat)?.facts.find((f) => f.id === key.slice(2)) : undefined;
+function propsFor(cat) {
+  let own = [];
+  if (cat === "characters")
+    own = [...DETAIL_KEYS.map((k) => ["f:database." + k, DB_LABELS[k]]), ...charType().facts.filter((f) => f.id !== "name").map((f) => ["f:" + f.id, f.label]), ["f:signature", "Signature"]];
+  else if (cat === "zones") own = ZONE_FACTS.map(([k, label]) => ["f:" + k, label]);
+  else if (typeOf(cat)) own = typeOf(cat).facts.filter((f) => f.kind !== "image").map((f) => ["f:" + f.id, f.label]);
+  own.push(...addedTo(cat).map((f) => ["t:" + f.id, f.label]));
+  const base = [...(cat ? [] : [["category", "Category"]]), ...baseProps()],
+    hidden = hiddenOf(cat),
+    seen = new Set();
+  // the category's own properties come first; a repeated key or name is listed once
+  return [...own, ...base].filter(([key, label]) => {
+    if (hidden.includes(key) || seen.has(key) || seen.has(label)) return false;
+    seen.add(key).add(label);
+    return true;
+  });
+}
+const catOf = (p) => (CATS.includes(p.cat) ? p.cat : "other");
+const detailsOf = (p) => (p.cat === "characters" ? p.meta.character_data : p.cat === "zones" ? p.meta.zone_data : p.meta.type_data) || {};
+function valuesOf(item, key) {
+  let v;
+  if (key === "name") v = item.n;
+  else if (key === "category") v = catPairs().find((c) => c[0] === item.p.cat)?.[1] || "Other";
+  else if (key.startsWith("t:")) v = item.p.meta.type_data?.[key.slice(2)];
+  else if (key.startsWith("f:")) v = key.slice(2).split(".").reduce((o, k) => o?.[k], detailsOf(item.p));
+  else v = item.p.meta[key];
+  if (typeof v === "string" && isList(item.p.cat, key)) v = v.split(",").map((x) => x.trim());
+  return (Array.isArray(v) ? v : [v]).filter((x) => x !== undefined && x !== null && x !== "").map(String);
+}
+const LIST_FACTS = ["f:economic_focus", "f:environments", "f:climate", "f:languages"];
+const isList = (cat, key) => LIST_FACTS.includes(key) || factFor(cat, key)?.kind === "multi";
+// short, repeating values are shown as colored labels
+function isLabel(cat, key) {
+  if (["canon_status", "development_status", "tags", "affiliations", "zone"].includes(key)) return true;
+  if (cat === "zones" && ["f:population", "f:size", "f:income"].includes(key)) return true;
+  if (cat === "characters" && key.startsWith("f:database.")) return !key.endsWith("organizations");
+  return isList(cat, key) || factFor(cat, key)?.kind === "choice";
+}
+function choicesFor(cat, key) {
+  if (BUILT_CHOICES[key]) return builtChoices(key);
+  if (cat === "characters" && key.startsWith("f:database.")) return DB_OPTIONS[key.slice(11)];
+  if (cat === "zones" && key.startsWith("f:")) return ZONE_OPTIONS[key.slice(2)];
+  const fact = factFor(cat, key);
+  if (fact?.kind === "choice") return fact.options.split(",").map((o) => o.trim()).filter(Boolean);
+}
+// writes one property of a page without opening it
+function setProp(n, key, value) {
+  const { sha: base, text } = cache[n],
+    page = parse(text),
+    meta = { ...page.meta, category: page.cat };
+  if (key.startsWith("f:") || key.startsWith("t:")) {
+    const field = key.startsWith("t:") ? "type_data" : page.cat === "characters" ? "character_data" : page.cat === "zones" ? "zone_data" : "type_data",
+      bag = structuredClone(meta[field] || {}),
+      parts = key.slice(2).split("."),
+      last = parts.pop(),
+      at = parts.reduce((o, k) => (o[k] ||= {}), bag);
+    if (value) at[last] = value;
+    else delete at[last];
+    meta[field] = bag;
+  } else meta[key] = key === "tags" || key === "affiliations" ? value.split(",").map((x) => x.trim()).filter(Boolean) : value;
+  for (const k of ["character_data", "type_data"]) if (meta[k] && !Object.keys(meta[k]).length) delete meta[k];
+  const next = compose(meta, page.body, page.rest);
+  if (next === text) return;
+  cache[n] = { sha: base, text: next };
+  pendingSaves++;
+  syncLabel("Saving…");
+  queue = queue.then(() => pushPage(n, next, base));
+}
+let cellOpen = false;
+function editCell(td, item, key) {
+  if (cellOpen || !cache[item.n]) return;
+  cellOpen = true;
+  const raw = key.startsWith("t:") ? item.p.meta.type_data?.[key.slice(2)] : key.startsWith("f:") ? key.slice(2).split(".").reduce((o, k) => o?.[k], detailsOf(item.p)) : item.p.meta[key],
+    value = Array.isArray(raw) ? raw.join(", ") : String(raw ?? ""),
+    choices = choicesFor(item.p.cat, key),
+    fact = factFor(item.p.cat, key),
+    el = document.createElement(choices ? "select" : fact?.kind === "long" ? "textarea" : "input");
+  if (choices) [...new Set(["", ...choices, value])].forEach((v) => el.add(new Option(v.replaceAll("-", " ") || "Not set", v)));
+  if (fact?.kind === "page") el.setAttribute("list", "pageNames");
+  el.value = value;
+  el.ariaLabel = "Edit value";
+  let done = false;
+  const finish = (save) => {
+    if (done) return;
+    done = true;
+    cellOpen = false;
+    if (save && el.value.trim() !== value) setProp(item.n, key, el.value.trim());
+    drawCollections();
+  };
+  el.onblur = () => finish(true);
+  if (choices) el.onchange = () => finish(true);
+  el.onkeydown = (e) => {
+    if (e.key === "Enter" && el.tagName !== "TEXTAREA") finish(true);
+    if (e.key === "Escape") finish(false);
+  };
+  el.onclick = (e) => e.stopPropagation();
+  td.replaceChildren(el);
+  el.focus();
+}
+function showValues(el, item, key) {
+  const list = valuesOf(item, key);
+  if (!isLabel(item.p.cat, key)) return void el.append(list.join(", "));
+  for (const v of list) {
+    el.append(make("span", "chip", v.replaceAll("-", " ")));
+  }
+}
+function pictureOf(p) {
+  const d = detailsOf(p),
+    fact = typeOf(p.cat)?.facts.find((f) => f.kind === "image" && d[f.id]);
+  return d.portrait || d.art || (fact && d[fact.id]) || p.meta.header || p.body.match(/!\[[^\]]*\]\(([^)\s]+)\)/)?.[1] || "";
+}
+const viewKey = () => "retrograde-collection-" + (view.cat || "all");
+function remember() {
+  const { layout, cols, sort, filters, group } = view;
+  try {
+    localStorage.setItem(viewKey(), JSON.stringify({ layout, cols, sort, filters, group }));
+  } catch (e) {}
+}
+function openCategory(cat) {
+  view = { cat, layout: cat === "society" ? "gallery" : "table", cols: cat === "characters" ? ["f:database.status", "f:occupation", "f:database.reference", "f:database.organizations", "tags"] : cat === "society" ? [] : cat ? [...propsFor(cat).filter((p) => p[0].startsWith("f:")).slice(0, 5).map((p) => p[0]), "zone", "tags"] : ["category", "development_status", "tags"], group: "", sort: { key: "name", dir: 1 }, filters: [], q: "", saved: "" };
+  try {
+    Object.assign(view, JSON.parse(localStorage.getItem(viewKey()) || "{}"));
+  } catch (e) {}
+}
+// any change makes it differ from the saved view that was picked
+function changed(controls = true) {
+  view.saved = "";
+  remember();
+  if (controls) drawControls();
   drawCollections();
+}
+async function readViews() {
+  try {
+    const f = await api(VIEWS_PATH);
+    return { sha: f.sha, list: JSON.parse(unb64(f.content)) };
+  } catch (e) {
+    if (e.status !== 404) throw e;
+    return { list: [] };
+  }
+}
+// re-reads first, so views saved by someone else are kept
+async function updateViews(change) {
+  try {
+    const { sha, list } = await readViews(),
+      next = change(list);
+    await api(VIEWS_PATH, "PUT", { message: "Edit saved views", content: b64(JSON.stringify(next, null, 2)), ...(sha && { sha }) });
+    savedViews = next;
+    drawControls();
+  } catch (e) {
+    say("View not saved: " + e.message);
+  }
+}
+const elButton = (label, onclick, cls) => Object.assign(make("button", cls, label), { type: "button", onclick });
+const elSelect = (pairs, value, label, onchange) => {
+  const s = make("select");
+  s.ariaLabel = label;
+  pairs.forEach(([v, n]) => s.add(new Option(n, v)));
+  s.value = value;
+  s.onchange = () => onchange(s.value);
+  return s;
+};
+function items() {
+  return pages.map((n) => ({ n, p: parse(cache[n]?.text || "") })).filter((i) => !view.cat || catOf(i.p) === view.cat);
+}
+function drawControls() {
+  const props = propsFor(view.cat);
+  $("collectionHeading").textContent = view.cat ? catPairs().find((c) => c[0] === view.cat)?.[1] || "Other pages" : "Collections";
+
+  const chips = savedViews
+    .filter((v) => v.cat === view.cat)
+    .map((v) =>
+      elButton(v.name, () => {
+        Object.assign(view, structuredClone(v), { saved: v.id, q: "" });
+        remember();
+        drawControls();
+        drawCollections();
+      }, v.id === view.saved ? "on" : ""),
+    );
+  const all = elButton("All", () => {
+    view.filters = [];
+    changed();
+  }, !view.saved && !view.filters.length ? "on" : "");
+  const manage = view.saved
+    ? elButton("Delete view", () => confirm("Delete this saved view? No pages are touched.") && updateViews((list) => list.filter((v) => v.id !== view.saved)).then(() => changed()), "quiet")
+    : elButton("+ Save view", () => {
+        const name = (prompt("Name this view") || "").trim();
+        if (!name) return;
+        const { cat, layout, cols, sort, filters, group } = view,
+          v = { id: Date.now().toString(36), name, cat, layout, cols, sort, filters, group };
+        view.saved = v.id;
+        updateViews((list) => [...list, v]);
+      }, "quiet");
+  $("collectionViews").replaceChildren(...(chips.length ? [all, ...chips] : []));
+
+  const search = make("input");
+  Object.assign(search, { type: "search", placeholder: "Search", value: view.q, ariaLabel: "Search this collection" });
+  search.oninput = () => {
+    view.q = search.value;
+    drawCollections();
+  };
+  const layout = elSelect([["table", "Table"], ["gallery", "Gallery"], ["icons", "Icons"]], view.layout, "Layout", (v) => {
+    view.layout = v;
+    changed();
+  });
+  const sort = elSelect([["name", "Sort by name"], ...props.map(([k, n]) => [k, "Sort by " + n.toLowerCase()])], view.sort.key, "Sort", (key) => {
+    view.sort = { key, dir: 1 };
+    changed();
+  });
+  const filter = elButton("Filter", () => {
+    view.filters.push({ key: props[0][0], value: "" });
+    changed();
+  });
+  const tools = [search, ...(view.layout === "table" ? [] : [sort]), filter, layout];
+  if (view.cat && view.cat !== "other") tools.push(elButton("Properties", () => openProps(view.cat, true)));
+  if (view.layout === "icons")
+    tools.push(
+      elSelect([["", "No grouping"], ...props.map(([k, n]) => [k, "Group by " + n.toLowerCase()])], view.group || "", "Group", (group) => {
+        view.group = group;
+        changed();
+      }),
+    );
+  if (!view.cat) tools.push(elButton("+ New category", () => openTypes("")));
+  if (view.saved || view.filters.length) tools.push(manage);
+  if (!view.cat)
+    tools.unshift(elSelect([["", "All categories"], ...catPairs(), ["other", "Other pages"]], "", "Category", (cat) => {
+      openCategory(cat);
+      drawControls();
+      drawCollections();
+    }));
+  $("collectionTools").replaceChildren(...tools);
+
+  const pool = items();
+  $("collectionFilterRows").replaceChildren(
+    ...view.filters.map((f, i) => {
+      const row = make("div", "filter-row"),
+        values = [...new Set(pool.flatMap((item) => valuesOf(item, f.key)))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      if (f.value && !values.includes(f.value)) values.push(f.value);
+      row.append(
+        elSelect(props, f.key, "Filter property", (key) => {
+          view.filters[i] = { key, value: "" };
+          changed();
+        }),
+        make("span", "", "is"),
+        elSelect([["", "anything"], ...values.map((v) => [v, v])], f.value, "Filter value", (value) => {
+          view.filters[i].value = value;
+          changed();
+        }),
+        elButton("Remove", () => {
+          view.filters.splice(i, 1);
+          changed();
+        }, "quiet"),
+      );
+      return row;
+    }),
+  );
 }
 function drawCollections() {
-  const rows = $("collectionRows"),
-    grid = $("collectionGrid");
-  if (!rows || !grid) return;
-  const q = $("collectionSearch").value.trim().toLowerCase(),
-    cat = $("collectionCategory").value,
-    canon = $("collectionCanon").value,
-    dev = $("collectionDevelopment").value,
-    zone = $("collectionZone").value.trim().toLowerCase(),
-    out = [];
-  for (const n of pages) {
-    const p = parse(cache[n]?.text || ""),
-      m = p.meta,
-      c = CATS.includes(p.cat) ? p.cat : "other";
-    if (cat && c !== cat) continue;
-    if (canon && (m.canon_status || "") !== canon) continue;
-    if (dev && (m.development_status || "") !== dev) continue;
-    if (
-      zone &&
-      !String(m.zone || "")
-        .toLowerCase()
-        .includes(zone)
-    )
-      continue;
-    const hay = (
-      n +
-      " " +
-      p.body +
-      " " +
-      (m.tags || []).join(" ") +
-      " " +
-      (m.affiliations || []).join(" ")
-    ).toLowerCase();
-    if (q && !hay.includes(q)) continue;
-    const tr = document.createElement("tr"),
-      td = (v) => {
-        const x = document.createElement("td");
-        x.textContent = v || "—";
-        return x;
-      },
-      name = document.createElement("td"),
-      a = document.createElement("a");
-    a.href = "#" + encodeURIComponent(n);
-    a.textContent = n;
-    name.append(a);
-    tr.append(
-      name,
-      td(c),
-      td(m.canon_status),
-      td(m.development_status),
-      td(m.zone),
-      td((m.tags || []).join(", ")),
+  // a background sync must not wipe a cell that is being typed in
+  if ($("collections").hidden || cellOpen) return;
+  const props = propsFor(view.cat),
+    cols = props.filter((p) => view.cols.includes(p[0])),
+    q = view.q.trim().toLowerCase(),
+    { key, dir } = view.sort;
+  const list = items()
+    .filter((i) => view.filters.every((f) => !f.value || valuesOf(i, f.key).includes(f.value)))
+    .filter((i) => !q || (i.n + " " + i.p.body + " " + props.map((p) => valuesOf(i, p[0]).join(" ")).join(" ")).toLowerCase().includes(q))
+    .sort((a, b) => {
+      const x = valuesOf(a, key).join(", "),
+        y = valuesOf(b, key).join(", ");
+      // empty values stay at the bottom in both directions
+      return (!x - !y) || dir * x.localeCompare(y, undefined, { numeric: true }) || a.n.localeCompare(b.n);
+    });
+  const link = (n, cls) => Object.assign(make("a", cls), { href: "#" + encodeURIComponent(n) });
+  const gallery = view.layout === "gallery",
+    out = $("collectionResults");
+  out.className = gallery ? "gallery" : "";
+  if (view.layout === "icons") {
+    const groups = new Map();
+    for (const i of list) {
+      const name = view.group ? valuesOf(i, view.group)[0] || "None" : "";
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(i);
+    }
+    out.replaceChildren(
+      ...[...groups.keys()].sort((a, b) => (a === "None") - (b === "None") || a.localeCompare(b)).map((name) => {
+        const section = make("section"),
+          row = make("div", "icon-row");
+        if (name) section.append(make("h2", "", name));
+        section.append(row);
+        for (const i of groups.get(name)) {
+          const tile = link(i.n, "icon-tile"),
+            src = i.p.meta.icon;
+          tile.append(src ? imgFor(src, "") : make("span", "icon-blank", i.n.slice(0, 1)), make("span", "", i.n));
+          row.append(tile);
+          lazy.observe(tile);
+        }
+        return section;
+      }),
     );
-    out.push(tr);
-    const card = document.createElement("a");
-    card.className = "collection-card";
-    card.href = "#" + encodeURIComponent(n);
-    const title = document.createElement("strong");
-    title.textContent = n;
-    card.append(title);
-    const meta = document.createElement("div");
-    meta.className = "card-meta";
-    for (const v of [m.canon_status, m.development_status])
-      if (v) {
-        const tag = document.createElement("span");
-        tag.textContent = String(v).replaceAll("-", " ");
-        meta.append(tag);
+  } else if (gallery) {
+    out.replaceChildren(
+      ...list.map((i) => {
+        const card = link(i.n, "collection-card"),
+          frame = make("div", "card-picture", i.n.slice(0, 1)),
+          src = pictureOf(i.p);
+        if (src) frame.replaceChildren(imgFor(src, ""));
+        card.append(frame, make("strong", "", i.n));
+        for (const [k, name] of cols) {
+          const v = valuesOf(i, k).join(", ");
+          if (v) card.append(make("span", "", name + ": " + v));
+        }
+        lazy.observe(card);
+        return card;
+      }),
+    );
+  } else {
+    const table = make("table"),
+      head = table.createTHead().insertRow(),
+      body = table.createTBody();
+    for (const [k, name] of [["name", "Page"], ...cols]) {
+      const th = make("th");
+      th.ariaSort = k === key ? (dir > 0 ? "ascending" : "descending") : "none";
+      th.append(elButton(name + (k === key ? (dir > 0 ? " ↑" : " ↓") : ""), () => {
+        view.sort = { key: k, dir: k === key ? -dir : 1 };
+        changed();
+      }));
+      head.append(th);
+    }
+    for (const i of list) {
+      const tr = body.insertRow(),
+        a = link(i.n);
+      a.textContent = i.n;
+      tr.insertCell().append(a);
+      for (const [k] of cols) {
+        const td = tr.insertCell();
+        showValues(td, i, k);
+        if (k === "category") continue;
+        td.className = "editable";
+        td.tabIndex = 0;
+        td.title = "Click to edit";
+        td.onclick = () => editCell(td, i, k);
+        td.onkeydown = (e) => {
+  e.key === "Enter" && e.target === td && (e.preventDefault(), editCell(td, i, k));
+};
       }
-    if (meta.childNodes.length) card.append(meta);
-    if (m.zone) {
-      const z = document.createElement("div");
-      z.className = "card-zone";
-      z.textContent = "Zone: " + m.zone;
-      card.append(z);
     }
-    if (m.tags?.length) {
-      const t = document.createElement("div");
-      t.className = "card-tags";
-      t.textContent = m.tags.join(" · ");
-      card.append(t);
-    }
-    grid.append(card);
+    out.replaceChildren(table);
   }
-  rows.replaceChildren(...out);
-  $("collectionCount").textContent = `${out.length} page${out.length === 1 ? "" : "s"}`;
-  if (!out.length) {
-    const empty = document.createElement("p");
-    empty.className = "nav-empty";
-    empty.textContent = "No pages match these filters.";
-    grid.append(empty);
-  }
-  setCollectionView(collectionView);
+  if (view.cat && view.cat !== "other") out.append(elButton("+ New page", () => newIn(view.cat), "new-row"));
+  $("collectionCount").textContent = list.length ? "" : "No pages match.";
 }
-[
-  "collectionSearch",
-  "collectionCategory",
-  "collectionCanon",
-  "collectionDevelopment",
-  "collectionZone",
-].forEach((id) => $(id).addEventListener("input", drawCollections));
-$("browse").onclick = () => {
+async function showCollections(cat) {
   if (dirty() && !confirm("Discard unsaved changes?")) return;
-  $("collectionHeading").textContent = "Collections";
-  $("collectionDescription").textContent =
-    "Browse your pages by category and metadata. Select a page to open it.";
-  $("collectionCategory").value = "";
-  $("home").hidden = true;
-  $("page").hidden = true;
-  $("config").hidden = true;
-  $("graph").hidden = $("notepad").hidden = true;
+  editing = false;
+  for (const id of ["page", "home", "config", "graph", "notepad"]) $(id).hidden = true;
   $("collections").hidden = false;
+  cellOpen = false;
+  openCategory(cat);
+  drawControls();
   drawCollections();
+  try {
+    savedViews = (await readViews()).list;
+    drawControls();
+  } catch (e) {
+    say("Saved views did not load: " + e.message);
+  }
+}
+const showCategoryCollection = (cat) => showCollections(cat);
+$("browse").onclick = () => showCollections("");
+
+const PROP_KINDS = [["short", "Text"], ["long", "Long text"], ["choice", "Dropdown"], ["multi", "List"], ["page", "Link to a page"]];
+async function saveCategory(cat, change) {
+  await loadTypes(); // start from the latest, in case someone else changed it
+  const entry = structuredClone(cat === "characters" ? charType() : cat === "_shared" ? sharedEntry() : typeOf(cat) || { id: cat, name: "Zones", facts: [], sections: [], starter: "" });
+  change(entry);
+  const next = types.some((x) => x.id === cat) ? types.map((x) => (x.id === cat ? entry : x)) : [...types, entry];
+  const r = await api("/contents/types.json", "PUT", { message: "Edit properties", content: b64(JSON.stringify(next, null, 2)), ...(typesSha && { sha: typesSha }) });
+  typesSha = r.content.sha;
+  types = next;
+  try {
+    localStorage.setItem("retrograde-types", JSON.stringify(types));
+  } catch (e) {}
+  applyTypes();
+}
+const newPropId = (label) => label.toLowerCase().replace(/\W+/g, "_") + "_" + Date.now().toString(36).slice(-4);
+const kindName = (kind) => PROP_KINDS.find((k) => k[0] === kind)?.[1] || "Text";
+function addForm(onAdd) {
+  const form = make("details", "prop-add"),
+    row = make("div", "prop-row"),
+    name = make("input"),
+    options = make("input");
+  Object.assign(name, { placeholder: "Name", ariaLabel: "New property name" });
+  Object.assign(options, { placeholder: "Choices, comma separated", ariaLabel: "New choices", hidden: true });
+  const kind = elSelect(PROP_KINDS, "short", "Property type", (v) => (options.hidden = v !== "choice"));
+  const add = () => {
+    const label = name.value.trim();
+    if (!label) return name.focus();
+    onAdd({ id: newPropId(label), label, kind: kind.value, options: options.value });
+  };
+  name.onkeydown = options.onkeydown = (e) => {
+  e.key === "Enter" && add();
+};
+  row.append(name, kind, options, elButton("Add", add));
+  form.append(make("summary", "", "+ New property"), row);
+  return form;
+}
+// one line per property: toggle, name, detail, remove
+function propRow({ check, label, onRename, detail, onDetail, onRemove }) {
+  const row = make("div", "prop-row");
+  if (check) row.append(check);
+  if (onRename) {
+    const name = make("input", "bare");
+    Object.assign(name, { value: label, ariaLabel: "Property name" });
+    name.onchange = () => name.value.trim() && onRename(name.value.trim());
+    row.append(name);
+  } else row.append(make("span", "prop-name", label));
+  if (onDetail) {
+    const input = make("input", "bare muted");
+    Object.assign(input, { value: detail, placeholder: "Choices, comma separated", title: detail, ariaLabel: "Choices for " + label });
+    input.onchange = () => onDetail(input.value);
+    row.append(input);
+  } else row.append(make("span", "muted", detail || ""));
+  if (onRemove) {
+    const remove = elButton("×", onRemove, "x");
+    remove.title = "Remove";
+    remove.ariaLabel = "Remove " + label;
+    row.append(remove);
+  }
+  return row;
+}
+function windowFrame(title, parts) {
+  const dialog = $("typeDialog"),
+    box = make("div", "prop-window"),
+    head = make("div", "prop-head"),
+    close = elButton("×", () => dialog.close(), "x");
+  close.ariaLabel = "Close";
+  head.append(make("h2", "", title), close);
+  box.append(head, ...parts);
+  dialog.replaceChildren(box);
+  if (!dialog.open) dialog.showModal();
+}
+function openProps(cat, inTable = false) {
+  const note = make("p", "muted");
+  const change = async (edit) => {
+    note.textContent = "Saving…";
+    try {
+      await saveCategory(cat, edit);
+      openProps(cat, inTable);
+      if (inTable) {
+        drawControls();
+        drawCollections();
+      } else if (editing) rebuildEditor();
+    } catch (e) {
+      note.textContent = "Not saved: " + e.message;
+    }
+  };
+  const listKey = isSheet(cat) ? "props" : "facts";
+  const hide = (entry, key, on) => {
+    const hidden = new Set(entry.hidden || DEFAULT_HIDDEN);
+    on ? hidden.add(key) : hidden.delete(key);
+    entry.hidden = [...hidden];
+  };
+  const toggle = (key, label) => {
+    if (!inTable) return null;
+    const check = make("input");
+    Object.assign(check, { type: "checkbox", checked: view.cols.includes(key), title: "Show in table", ariaLabel: "Show " + label });
+    check.onchange = () => {
+      view.cols = propsFor(cat).map((p) => p[0]).filter((k) => (k === key ? check.checked : view.cols.includes(k)));
+      changed(false);
+    };
+    return check;
+  };
+  const own = [],
+    shared = [];
+  for (const [key, label] of propsFor(cat)) {
+    const sharedProp = key.startsWith("t:") && sharedProps().find((p) => p.id === key.slice(2)),
+      builtIn = BASE_PROPS.some((p) => p[0] === key);
+    if (sharedProp || builtIn) {
+      shared.push(
+        propRow({
+          check: toggle(key, label),
+          label,
+          onRemove: () => change((e) => (sharedProp ? (e.shared = e.shared.filter((id) => id !== sharedProp.id)) : hide(e, key, true))),
+        }),
+      );
+      continue;
+    }
+    const profile = cat === "characters" && charType().facts.find((f) => "f:" + f.id === key),
+      fact = factFor(cat, key) || profile,
+      list = profile ? "facts" : listKey,
+      find = (e) => e[list].find((f) => f.id === fact.id);
+    own.push(
+      propRow({
+        check: toggle(key, label),
+        label,
+        onRename: fact && ((value) => change((e) => (find(e).label = value))),
+        detail: fact?.kind === "choice" ? fact.options : fact && !profile ? kindName(fact.kind) : "",
+        onDetail: fact?.kind === "choice" && ((value) => change((e) => (find(e).options = value))),
+        onRemove: () => {
+          if (!confirm(`Remove "${label}" from every page in this category? What was written is kept.`)) return;
+          change((e) => (fact ? (e[list] = e[list].filter((f) => f.id !== fact.id)) : hide(e, key, true)));
+        },
+      }),
+    );
+  }
+  // things that can be switched on: shared properties, and built-in fields removed earlier
+  const offer = [
+    ...baseProps().filter(([key]) => hiddenOf(cat).includes(key)).map(([key, label]) => [label, (e) => hide(e, key, false)]),
+    ...sharedProps().filter((p) => !typeOf(cat)?.shared?.includes(p.id)).map((p) => [p.label, (e) => (e.shared = [...(e.shared || []), p.id])]),
+    ...[...DETAIL_KEYS.map((k) => ["f:database." + k, DB_LABELS[k]]), ...ZONE_FACTS.map(([k, n]) => ["f:" + k, n]), ["f:signature", "Signature"]]
+      .filter(([key]) => hiddenOf(cat).includes(key))
+      .map(([key, label]) => [label, (e) => hide(e, key, false)]),
+  ];
+  const chips = make("div", "prop-offer");
+  chips.append(...offer.map(([label, edit]) => elButton("+ " + label, () => change(edit))));
+  const name = catPairs().find((c) => c[0] === cat)?.[1] || cat;
+  windowFrame(name + " properties", [
+    ...own,
+    addForm((prop) => {
+      if (inTable) {
+        view.cols.push((isSheet(cat) ? "t:" : "f:") + prop.id);
+        remember();
+      }
+      change((e) => (e[listKey] = [...(e[listKey] || []), prop]));
+    }),
+    make("h3", "", "Shared"),
+    ...shared,
+    chips,
+    elButton("Edit shared properties", openShared, "link"),
+    note,
+  ]);
+}
+// properties any category can switch on; renamed or changed here for all of them at once
+function openShared() {
+  const note = make("p", "muted", "Switch these on for a category from its Properties button.");
+  const change = async (edit) => {
+    note.textContent = "Saving…";
+    try {
+      await saveCategory("_shared", edit);
+      applyShared();
+      openShared();
+      if (!$("collections").hidden) {
+        drawControls();
+        drawCollections();
+      }
+    } catch (e) {
+      note.textContent = "Not saved: " + e.message;
+    }
+  };
+  const list = (v) => v.split(",").map((o) => o.trim()).filter(Boolean);
+  const built = baseProps().map(([key, label]) =>
+    propRow({
+      label,
+      onRename: (value) => change((e) => (e.labels = { ...e.labels, [key]: value })),
+      detail: BUILT_CHOICES[key] ? builtChoices(key).join(", ") : "",
+      onDetail: BUILT_CHOICES[key] && ((value) => change((e) => (e.choices = { ...e.choices, [key]: list(value) }))),
+    }),
+  );
+  const custom = sharedProps().map((p) =>
+    propRow({
+      label: p.label,
+      onRename: (value) => change((e) => (e.props.find((x) => x.id === p.id).label = value)),
+      detail: p.kind === "choice" ? p.options : kindName(p.kind),
+      onDetail: p.kind === "choice" && ((value) => change((e) => (e.props.find((x) => x.id === p.id).options = value))),
+      onRemove: () => confirm(`Delete "${p.label}" from every category? What was written is kept.`) && change((e) => (e.props = e.props.filter((x) => x.id !== p.id))),
+    }),
+  );
+  windowFrame("Shared properties", [...built, ...custom, addForm((prop) => change((e) => (e.props = [...(e.props || []), prop]))), note]);
+}
+$("editProps").onclick = () => {
+  const cat = $("cat").value;
+  if (!cat) return say("Pick a category first.");
+  openProps(cat);
 };
 // Global, manually arranged page graph. Node coordinates live in graph-layout.json, not page Markdown.
 let graphPositions = {},
@@ -3045,7 +3728,7 @@ const graphColor = (cat) =>
     other: "#4285d4",
     society: "#8b5cf6",
     basics: "#64748b",
-  })[cat] || "#4285d4";
+    ...Object.fromEntries(plainTypes().map((t, i) => [t.id, TYPE_COLORS[i % 8]])) })[cat] || "#4285d4";
 const graphCategory = (n) => {
   const c = parse(cache[n]?.text || "").cat;
   return CATS.includes(c) ? c : "other";
@@ -3056,25 +3739,44 @@ let autoLayout = { key: "", pos: {} };
 function layoutGraph(nodes, edges) {
   const key = JSON.stringify([nodes.map((n) => n.name), edges.map((e) => [e.from, e.to])]);
   if (key === autoLayout.key) return autoLayout.pos;
+  const near = new Map(nodes.map((n) => [n.name, []]));
+  for (const e of edges) {
+    near.get(e.from).push(e.to);
+    near.get(e.to).push(e.from);
+  }
+  // start from the busiest page and walk outwards, so linked pages begin side by side
+  const order = [],
+    seen = new Set();
+  for (const start of [...near.keys()].sort((a, b) => near.get(b).length - near.get(a).length)) {
+    if (seen.has(start) || !near.get(start).length) continue;
+    const wave = [start];
+    seen.add(start);
+    while (wave.length) {
+      const name = wave.shift();
+      order.push(name);
+      for (const next of near.get(name)) if (!seen.has(next)) seen.add(next), wave.push(next);
+    }
+  }
+  const sizes = Object.fromEntries(nodes.map((n) => [n.name, n]));
   const at = Object.fromEntries(
-    nodes.map((n, i) => {
+    order.map((name, i) => {
       const angle = i * 2.39996,
-        radius = 60 * Math.sqrt(i + 1);
-      return [n.name, { x: Math.cos(angle) * radius * 1.4, y: Math.sin(angle) * radius, w: n.w, h: n.h }];
+        radius = 60 * Math.sqrt(i);
+      return [name, { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius, w: sizes[name].w, h: sizes[name].h }];
     }),
   );
   const list = Object.values(at),
-    steps = 300;
+    steps = 500;
   for (let step = 0; step < steps; step++) {
-    const heat = 40 * (1 - step / steps) + 1;
-    for (const a of list) (a.dx = -a.x * 0.05), (a.dy = -a.y * 0.1);
+    const heat = 30 * (1 - step / steps) + 0.5;
+    for (const a of list) (a.dx = -a.x * 0.03), (a.dy = -a.y * 0.04);
     for (let i = 0; i < list.length; i++)
       for (let j = i + 1; j < list.length; j++) {
         const a = list[i],
           b = list[j],
           x = a.x - b.x || 1,
           y = a.y - b.y || 1,
-          f = 1500 / (x * x + y * y);
+          f = 6000 / (x * x + y * y);
         (a.dx += x * f), (a.dy += y * f), (b.dx -= x * f), (b.dy -= y * f);
       }
     for (const e of edges) {
@@ -3083,7 +3785,8 @@ function layoutGraph(nodes, edges) {
         x = b.x - a.x,
         y = b.y - a.y,
         d = Math.hypot(x, y) || 1,
-        f = ((d - 130) / d) * 0.1;
+        // pages with many links pull less, which keeps hubs from dragging everything into a knot
+        f = ((d - 100) / d) * (0.3 / Math.sqrt(Math.min(near.get(e.from).length, near.get(e.to).length) + near.get(e.from).length / 4));
       (a.dx += x * f), (a.dy += y * f), (b.dx -= x * f), (b.dy -= y * f);
     }
     for (const a of list) {
@@ -3092,20 +3795,27 @@ function layoutGraph(nodes, edges) {
       a.y += (a.dy / d) * Math.min(d, heat);
     }
   }
-  // pull apart any labels that still overlap
-  for (let pass = 0; pass < 60; pass++)
+  for (let pass = 0; pass < 80; pass++)
     for (let i = 0; i < list.length; i++)
       for (let j = i + 1; j < list.length; j++) {
         const a = list[i],
           b = list[j],
-          ox = (a.w + b.w) / 2 + 16 - Math.abs(a.x - b.x),
-          oy = (a.h + b.h) / 2 + 10 - Math.abs(a.y - b.y);
+          ox = (a.w + b.w) / 2 + 24 - Math.abs(a.x - b.x),
+          oy = (a.h + b.h) / 2 + 16 - Math.abs(a.y - b.y);
         if (ox <= 0 || oy <= 0) continue;
         const axis = ox < oy ? "x" : "y",
-          push = ((Math.min(ox, oy) / 2) * (a[axis] < b[axis] ? -1 : 1));
+          push = (Math.min(ox, oy) / 2) * (a[axis] < b[axis] ? -1 : 1);
         a[axis] += push;
         b[axis] -= push;
       }
+  // pages with no connections sit in tidy rows underneath
+  const alone = nodes.filter((n) => !near.get(n.name).length);
+  const left = list.length ? Math.min(...list.map((a) => a.x)) : 0,
+    right = list.length ? Math.max(...list.map((a) => a.x)) : 800,
+    step = Math.max(120, ...alone.map((n) => n.w + 30)),
+    perRow = Math.max(1, Math.floor((right - left) / step) + 1),
+    top = list.length ? Math.max(...list.map((a) => a.y)) + 110 : 0;
+  alone.forEach((n, i) => (at[n.name] = { x: left + (i % perRow) * step, y: top + Math.floor(i / perRow) * 70, w: n.w, h: n.h }));
   autoLayout = { key, pos: at };
   return at;
 }
@@ -3328,6 +4038,8 @@ function fitGraph() {
     maxY = Math.max(...n.map((p) => p.y)) + 60;
   const box = $("graphWorld").ownerSVGElement.getBoundingClientRect(),
     k = Math.max(1, (maxX - minX) / box.width, (maxY - minY) / box.height);
+  // names stay readable however far out the graph is fitted
+  $("graphWorld").style.setProperty("--k", Math.min(k, 3));
   graphView.w = box.width * k;
   graphView.h = box.height * k;
   graphView.x = (minX + maxX - graphView.w) / 2;
@@ -3835,6 +4547,8 @@ function zoneSheet(data, edit) {
 function buildZoneEditor(data = {}) {
   zoneData = { ...data };
   $("characterEditor").replaceChildren(zoneSheet(zoneData, true));
+  typeData = readTypeEditor();
+  $("catDetails").replaceChildren(...addedInputs("zones"));
 }
 function readZoneEditor() {
   const root = $("characterEditor"),
@@ -3865,12 +4579,12 @@ function zonePeople() {
     if (n === cur || !groups[page.cat]) continue;
     const d = page.meta.character_data || {},
       db = d.database || {};
-    const places = [page.meta.zone, d.nationality, d.residence, d.birthplace, db.home_zone];
+    const places = [page.meta.zone, d.nationality, d.residence, d.birthplace, db.home_zone, ...Object.values(page.meta.type_data || {})];
     const word = new RegExp("(^|\\W)" + wanted.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|\\W)", "i");
     if (places.some((v) => v && word.test(String(v)))) groups[page.cat].push({ n, d });
   }
   const box = make("div");
-  for (const [cat, title] of [["characters", "People connected to " + cur], ["companies", "Companies here"]]) {
+  for (const [cat, title] of [["characters", "People connected to " + cur], ["companies", "Organizations here"]]) {
     if (!groups[cat].length) continue;
     const grid = make("div", "zt-people");
     for (const { n, d } of groups[cat]) {
@@ -3936,11 +4650,16 @@ function renderZone(el, data) {
 }
 /* A chosen or uploaded image goes to whichever sheet is open */
 function setSheetArt(p, target) {
-  if (target === "header") {
+  if (target === "icon") {
+    $("iconImage").value = p;
+    $("iconChoose").textContent = "Change icon";
+    $("iconRemove").hidden = false;
+  } else if (target === "header") {
     $("headerImage").value = p;
     $("headerPos").value = 50;
     drawHeader();
-  } else if (isZone()) buildZoneEditor({ ...readZoneEditor(), art: p });
+  } else if (typedNow()) buildTypeEditor({ ...readTypeEditor(), [typeImageKey]: p });
+  else if (isZone()) buildZoneEditor({ ...readZoneEditor(), art: p });
   else {
     characterData.portrait = p;
     buildCharacterEditor(characterData);
@@ -3997,7 +4716,23 @@ function statBar(key, stored) {
   row.append(make("span", "", cap(key)), track, make("strong", "", String(value)), make("span", "ct-mod", statMod(stored)));
   return row;
 }
-const labelOf = (k) => CHAR_SCHEMA.flatMap((g) => g.fields).find((f) => f[0] === k)[1];
+const schemaLabel = (k) => CHAR_SCHEMA.flatMap((g) => g.fields).find((f) => f[0] === k)?.[1] || cap(k.replace(/_/g, " "));
+const defaultCharType = () => {
+  const item = (tab) => (id) => ({ id, label: schemaLabel(id), tab });
+  return {
+    id: "characters",
+    name: "Characters",
+    facts: ["name", "nicknames", "gender", "pronouns", "sexuality", "age", "species", "ethnicity", "birthplace", "nationality", "residence", "birthday", "occupation"].map(item("")),
+    sections: [
+      ...["important_notes", "signature", "other_details", "trivia"].map(item("")),
+      ...["core_drive", "lie", "core_belief", "coping", "goals", "values", "tastes", "hobbies", "presentation", "relationships_style", "dialogue", "voice_reference", "habits", "temperament", "lifestyle", "strengths", "weaknesses"].map(item("Personality")),
+      ...["starting_point", "development", "reinforcement", "outcome", "challenges"].map(item("Arc")),
+      item("Abilities and stats")("abilities"),
+    ],
+  };
+};
+const charType = () => types.find((x) => x.id === "characters") || defaultCharType();
+const labelOf = (k) => [...charType().facts, ...charType().sections].find((f) => f.id === k)?.label || schemaLabel(k);
 const make = (tag, cls, text) =>
   Object.assign(document.createElement(tag), { className: cls || "", textContent: text || "" });
 function tidyCharacter(data) {
@@ -4076,21 +4811,8 @@ function characterSheet(data, edit, bodyText) {
   };
   const longs = (keys) => keys.map((k) => field(k));
 
-  const facts = [
-    "name",
-    "nicknames",
-    "gender",
-    "pronouns",
-    "sexuality",
-    "age",
-    "species",
-    "ethnicity",
-    "birthplace",
-    "nationality",
-    "residence",
-    "birthday",
-    "occupation",
-  ];
+  const template = charType(),
+    facts = template.facts.map((f) => f.id);
   let portrait = null;
   if (edit) {
     portrait = make("button", "", d.portrait ? "Change portrait" : "Choose portrait");
@@ -4111,42 +4833,24 @@ function characterSheet(data, edit, bodyText) {
     portrait,
     grid([
       ...facts.map((k) => field(k, true)),
-      ...["organizations", "income", ...(edit ? ["status", "reference"] : [])].map((k) =>
+      ...(edit ? [] : ["organizations", "income"]).map((k) =>
         field(k, true, true),
       ),
     ]),
-    ...longs(["important_notes", "signature", "other_details", "trivia"]),
   );
-  const mind = tabs(
-    "mind",
-    [
-      ["core", "Core", ["core_drive", "lie", "core_belief", "coping"]],
-      ["inner", "Inner", ["goals", "values", "tastes", "hobbies"]],
-      [
-        "outward",
-        "Outward",
-        [
-          "presentation",
-          "relationships_style",
-          "dialogue",
-          "voice_reference",
-          "habits",
-          "temperament",
-          "lifestyle",
-        ],
-      ],
-      ["arc", "Arc", ["starting_point", "development", "reinforcement", "outcome", "challenges"]],
-    ]
-      .map(([id, label, keys]) => ({ id, label, node: panel(...longs(keys)) }))
-      .concat({
-        id: "traits",
-        label: "Strengths & Weaknesses",
-        node: panel(field("enneagram", true, true), ...longs(["strengths", "weaknesses"])),
-      }),
-    "ct-sub",
-  );
+  // sections go to the tab named in the template; a blank tab means Overview
+  const extra = new Map();
+  const inTab = (name) => longs(template.sections.filter((s) => (s.tab || "").toLowerCase() === name.toLowerCase()).map((s) => s.id));
+  overview.append(...[...inTab(""), ...inTab("Overview")].filter(Boolean));
+  if (overview.children.length > 1) overview.querySelector(":scope > .ct-empty")?.remove();
+  const builtIn = ["", "overview", "abilities and stats", "backstory", "connections"];
+  for (const s of template.sections) {
+    const name = s.tab || "";
+    if (!builtIn.includes(name.toLowerCase()) && !extra.has(name.toLowerCase())) extra.set(name.toLowerCase(), name);
+  }
 
-  const story = make("div", "ct-panel");
+  const story = make("div", "ct-panel"),
+    storyBox = make("div", "ct-panel");
   const drawStory = () => {
     const list = d.backstory || [];
     const items = list.map((s, i) => {
@@ -4237,16 +4941,66 @@ function characterSheet(data, edit, bodyText) {
   });
   const sheet = tabs("main", [
     { id: "overview", label: "Overview", node: overview },
-    { id: "personality", label: "Personality", node: panel(mind) },
-    { id: "backstory", label: "Backstory", node: story },
-    { id: "abilities", label: "Abilities and stats", node: panel(...longs(["abilities"]), make("h3", "", "Stats"), statBlock()) },
+    ...[...extra.values()].map((name) => ({ id: name.toLowerCase(), label: name, node: panel(...inTab(name)) })),
+    { id: "backstory", label: "Backstory", node: (storyBox.append(...inTab("Backstory").filter(Boolean), story), storyBox) },
+    { id: "abilities", label: "Abilities and stats", node: panel(...inTab("Abilities and stats"), make("h3", "", "Stats"), statBlock()) },
     { id: "connections", label: "Connections", node: edit ? make("div") : panel(...rel) },
   ]);
   sheet.className = "ct";
   return sheet;
 }
+const DETAIL_KEYS = ["status", "reference", "organizations", "income", "enneagram"];
+function addedInputs(cat) {
+  return addedTo(cat).map((f) => {
+    const label = make("label", "", f.label),
+      el = document.createElement(f.kind === "choice" ? "select" : f.kind === "long" ? "textarea" : "input"),
+      value = typeData[f.id] || "";
+    if (f.kind === "choice") [...new Set(["", ...f.options.split(",").map((o) => o.trim()).filter(Boolean), value])].forEach((v) => el.add(new Option(v || "Not set", v)));
+    if (f.kind === "page") el.setAttribute("list", "pageNames");
+    el.value = value;
+    el.dataset.typeField = f.id;
+    label.append(el);
+    return label;
+  });
+}
+function hideRemoved() {
+  const hidden = hiddenOf($("cat").value);
+  for (const [key, id] of [["zone", "zoneProperty"], ["tags", "tagsProperty"], ["canon_status", "canonStatus"], ["development_status", "developmentStatus"], ["affiliations", "affiliationsProperty"], ["parent", "parentProperty"]])
+    $(id).closest("label").hidden = hidden.includes(key);
+}
+// switches the editing fields to match the chosen category without losing what was typed
+function rebuildEditor() {
+  const cat = $("cat").value;
+  typeData = readTypeEditor();
+  if ($("characterEditor").querySelector("[data-char-field]")) characterData = readCharacterEditor();
+  if ($("characterEditor").querySelector(".zt, [data-zone-field]")) zoneData = readZoneEditor();
+  $("characterEditor").replaceChildren();
+  $("catDetails").replaceChildren();
+  if (cat === "characters") buildCharacterEditor(characterData);
+  else if (cat === "zones") buildZoneEditor(zoneData);
+  else {
+    if (structured(cat)) buildTypeEditor(typeData);
+    else $("catDetails").replaceChildren(...addedInputs(cat));
+  }
+  show();
+}
 function buildCharacterEditor(data = {}) {
   characterData = tidyCharacter(data);
+  typeData = readTypeEditor();
+  $("catDetails").replaceChildren(
+    ...DETAIL_KEYS.filter((k) => !hiddenOf("characters").includes("f:database." + k)).map((k) => {
+      const value = characterData.database?.[k] ?? "",
+        options = DB_OPTIONS[k],
+        el = document.createElement(options ? "select" : "input"),
+        label = make("label", "", DB_LABELS[k]);
+      if (options) [...new Set(["", ...options, value])].forEach((v) => el.add(new Option(v || "Not set", v)));
+      el.value = value;
+      el.dataset.dbField = k;
+      label.append(el);
+      return label;
+    }),
+    ...addedInputs("characters"),
+  );
   $("characterEditor").replaceChildren(characterSheet(characterData, true, ""));
 }
 function readCharacterEditor() {
@@ -4257,7 +5011,7 @@ function readCharacterEditor() {
     if (el.value.trim()) d[el.dataset.charField] = el.value.trim();
     else delete d[el.dataset.charField];
   });
-  root.querySelectorAll("[data-db-field]").forEach((el) => {
+  [...root.querySelectorAll("[data-db-field]"), ...$("catDetails").querySelectorAll("[data-db-field]")].forEach((el) => {
     if (el.value !== "") database[el.dataset.dbField] = el.type === "number" ? Number(el.value) : el.value;
     else delete database[el.dataset.dbField];
   });
@@ -4303,7 +5057,7 @@ function renderCharacter(el, data, bodyText) {
   main.append(sheet);
   const cards = make("div", "wk-cards");
   for (const key of ["core_drive", "lie", "core_belief", "coping"]) {
-    if (!d[key]) continue;
+    if (!d[key] || !charType().sections.some((s) => s.id === key)) continue;
     const card = make("section"),
       text = make("div");
     text.innerHTML = md(String(d[key]));
@@ -4343,6 +5097,7 @@ function renderPageProperties(text) {
       .replace(/[-_]/g, " ")
       .replace(/\b\w/g, (c) => c.toUpperCase());
   const add = (key, value) => {
+    if (key === "category") value = catPairs().find((p) => p[0] === String(value).toLowerCase())?.[1] || value;
     if (value === undefined || value === null || value === "" || (Array.isArray(value) && !value.length))
       return;
     const item = document.createElement("div");
@@ -4370,6 +5125,10 @@ function renderPageProperties(text) {
     items.push(item);
   };
   add("category", meta.category);
+  for (const f of addedTo(meta.category)) {
+    labelMap[f.id] = f.label;
+    add(f.id, meta.type_data?.[f.id]);
+  }
   add("canon_status", meta.canon_status);
   add("development_status", meta.development_status);
   add("zone", meta.zone);
@@ -4401,6 +5160,7 @@ function renderPage() {
   render($("view"), page.body);
   if (page.cat === "characters") renderCharacter($("characterView"), page.meta.character_data || {}, page.body);
   if (page.cat === "zones") renderZone($("characterView"), page.meta.zone_data || {});
+  if (structured(page.cat)) renderTyped($("characterView"), structured(page.cat), page.meta.type_data || {}, page.body);
   autoLink($("view"));
   autoLink($("characterView"));
 }
@@ -4412,16 +5172,24 @@ function mode(on) {
   selectImage(null);
   const o = parse(original);
   characterData = o.meta.character_data || {};
+  $("catDetails").replaceChildren();
+  $("characterEditor").replaceChildren();
+  typeData = { ...o.meta.type_data };
   $("cat").value = o.cat;
-  $("canonStatus").value = o.meta.canon_status || "";
-  $("developmentStatus").value = o.meta.development_status || "";
+  applyShared();
+  for (const [id, v] of [["canonStatus", o.meta.canon_status], ["developmentStatus", o.meta.development_status]]) {
+    if (v && ![...$(id).options].some((x) => x.value === v)) $(id).add(new Option(v, v));
+    $(id).value = v || "";
+  }
   $("zoneProperty").value = o.meta.zone || "";
   $("tagsProperty").value = o.meta.tags.join(", ");
+  $("aliasesProperty").value = o.meta.aliases.join(", ");
   $("affiliationsProperty").value = o.meta.affiliations.join(", ");
   $("parentProperty").value = o.meta.parent || "";
   zoneData = o.meta.zone_data || {};
   fillHeader(o.meta);
-  if (on && o.cat === "zones") buildZoneEditor(zoneData);
+  if (on && structured(o.cat)) buildTypeEditor(o.meta.type_data);
+  else if (on && o.cat === "zones") buildZoneEditor(zoneData);
   else if (on) buildCharacterEditor(characterData);
   else renderPage();
   renderRelationshipEditor(o.meta.relationships);
@@ -4435,11 +5203,14 @@ function mode(on) {
 function fillHeader(meta) {
   $("headerImage").value = meta.header || "";
   $("headerPos").value = meta.header_pos ?? 50;
+  $("iconImage").value = meta.icon || "";
+  $("iconChoose").textContent = meta.icon ? "Change icon" : "Add icon";
+  $("iconRemove").hidden = !meta.icon;
 }
 function readHeader() {
   const header = $("headerImage").value,
     pos = Number($("headerPos").value);
-  return { header, header_pos: header && pos !== 50 ? pos : "" };
+  return { header, header_pos: header && pos !== 50 ? pos : "", icon: $("iconImage").value };
 }
 function drawHeader() {
   const path = isTpl(cur) ? "" : $("headerImage").value,
@@ -4466,6 +5237,21 @@ $("headerChoose").onclick = () => {
   $("file").multiple = false;
   $("picker").showModal();
   browse();
+};
+$("iconChoose").onclick = () => {
+  portraitPickMode = "icon";
+  chosen = null;
+  $("file").multiple = false;
+  $("picker").showModal();
+  browse();
+};
+$("iconRemove").onclick = () => {
+  $("iconImage").value = "";
+  $("iconChoose").textContent = "Add icon";
+  $("iconRemove").hidden = true;
+  document.querySelectorAll(".page-icon").forEach((el) => (el.hidden = true));
+  touched = true;
+  scheduleAutosave();
 };
 $("headerRemove").onclick = () => {
   $("headerImage").value = "";
@@ -4494,13 +5280,16 @@ function show() {
   $("relationshipDetails").hidden = !editing || isTpl(cur);
   renderPageProperties(original);
   drawSubpages();
-  $("pageDetails").open = false;
+  if (!isCharacter() && !isZone() && !typedNow() && !$("catDetails").querySelector("[data-type-field]")) $("catDetails").replaceChildren(...(isTpl(cur) ? [] : addedInputs($("cat").value)));
+  applyShared();
+  hideRemoved();
+  $("pageDetails").open = !sha;
   $("relationshipDetails").open = isCharacter();
   $("relationshipEditor").hidden = !editing || isTpl(cur);
   $("properties").hidden = !editing || isTpl(cur);
   $("rich").hidden = !editing;
   const ch = isCharacter();
-  const sheeted = ch || isZone();
+  const sheeted = ch || isZone() || !!typedNow();
   $("page").classList.toggle("is-char", ch);
   $("page").classList.toggle("is-zone", isZone());
   $("characterEditor").hidden = !editing || !sheeted;
@@ -4508,6 +5297,8 @@ function show() {
   $("view").hidden = editing || sheeted;
   $("catrow").hidden = false;
   $("rename").hidden = editing || !sha || isTpl(cur);
+  $("historyButton").hidden = !sha || isTpl(cur);
+  $("exportText").hidden = isTpl(cur);
   $("sug").hidden = true;
   const c = $("cat").selectedOptions[0];
   $("catname").textContent = !editing && c && c.value ? c.textContent : "";
@@ -4524,11 +5315,14 @@ const META_KEYS = [
   "zone",
   "tags",
   "affiliations",
+  "aliases",
   "relationships",
   "character_data",
   "zone_data",
+  "type_data",
   "header",
   "header_pos",
+  "icon",
   "parent",
 ];
 function readMetaValue(v) {
@@ -4588,14 +5382,15 @@ function parse(t) {
       ...meta,
       tags: list(meta.tags),
       affiliations: list(meta.affiliations),
+      aliases: list(meta.aliases),
       relationships,
       character_data:
         meta.character_data && typeof meta.character_data === "object" ? meta.character_data : {},
     },
   };
 }
-function compose(meta, body) {
-  const prior = parse(original).rest,
+function compose(meta, body, rest = parse(original).rest) {
+  const prior = rest,
     values = {
       category: meta.category,
       canon_status: meta.canon_status,
@@ -4603,11 +5398,14 @@ function compose(meta, body) {
       zone: meta.zone,
       tags: meta.tags,
       affiliations: meta.affiliations,
+      aliases: meta.aliases,
       relationships: meta.relationships,
       character_data: meta.character_data,
       zone_data: meta.zone_data && Object.keys(meta.zone_data).length ? meta.zone_data : undefined,
+      type_data: meta.type_data && Object.keys(meta.type_data).length ? meta.type_data : undefined,
       header: meta.header,
       header_pos: meta.header_pos,
+      icon: meta.icon,
       parent: meta.parent,
     };
   const lines = [];
@@ -4737,6 +5535,7 @@ function currentMeta() {
       .value.split(",")
       .map((x) => x.trim())
       .filter(Boolean),
+    aliases: $("aliasesProperty").value.split(",").map((x) => x.trim()).filter(Boolean),
     affiliations: $("affiliationsProperty")
       .value.split(",")
       .map((x) => x.trim())
@@ -4753,6 +5552,7 @@ const value = () => {
     old = o.meta;
   m.character_data = isCharacter() ? readCharacterEditor() : old.character_data || {};
   m.zone_data = isZone() ? readZoneEditor() : old.zone_data;
+  m.type_data = isTpl(cur) ? old.type_data : readTypeEditor();
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   return b === o.body &&
     m.category === o.cat &&
@@ -4761,12 +5561,15 @@ const value = () => {
     m.zone === (old.zone || "") &&
     same(m.tags, old.tags) &&
     same(m.affiliations, old.affiliations) &&
+    same(m.aliases, old.aliases) &&
     same(m.relationships, old.relationships) &&
     same(m.character_data, old.character_data || {}) &&
     same(m.zone_data || {}, old.zone_data || {}) &&
+    same(m.type_data || {}, old.type_data || {}) &&
     m.parent === (old.parent || "") &&
     m.header === (old.header || "") &&
-    m.header_pos === (old.header_pos ?? "")
+    m.header_pos === (old.header_pos ?? "") &&
+    m.icon === (old.icon || "")
     ? original
     : compose(m, b);
 };
@@ -4786,6 +5589,7 @@ const file = (n) => (isTpl(n) ? path("templates", n.slice(10)) : path("pages", n
 let lastTpl = "";
 async function getTpl(cat) {
   if (cat === "characters" || cat === "zones") return ""; // these have their own sheet
+  if (structured(cat) || typeOf(cat)?.starter) return typeOf(cat).starter || "";
   try {
     return await (await raw(path("templates", cat))).text();
   } catch (e) {
@@ -4796,7 +5600,12 @@ async function getTpl(cat) {
   $(id).addEventListener("input", () => {}),
 );
 $("cat").onchange = async () => {
-  if (sha || isTpl(cur)) return;
+  if (isTpl(cur)) return;
+  if (sha) {
+    rebuildEditor();
+    touched = true;
+    return scheduleAutosave();
+  }
   const b = body();
   if (b.trim() && b !== lastTpl) return;
   const name = cur,
@@ -4806,9 +5615,7 @@ $("cat").onchange = async () => {
   render($("rich"), t);
   $("rich").setAttribute("data-placeholder", "Start writing…");
   touched = true;
-  if (cat === "characters") buildCharacterEditor(characterData);
-  if (cat === "zones") buildZoneEditor(zoneData);
-  show();
+  rebuildEditor();
   scheduleAutosave();
   lastTpl = body();
 };
@@ -4863,6 +5670,13 @@ async function open(name) {
   $("home").hidden = true;
   $("page").hidden = false;
   mode(!s);
+  if (!s && pendingCat && !isTpl(name)) {
+    $("cat").value = pendingCat;
+    pendingCat = "";
+    await $("cat").onchange();
+    touched = true;
+    scheduleAutosave();
+  }
   if (!s && pendingParent) {
     $("parentProperty").value = pendingParent;
     pendingParent = "";
@@ -4883,7 +5697,9 @@ async function open(name) {
     characterData = recovered.meta.character_data || {};
     if (isCharacter()) buildCharacterEditor(characterData);
     zoneData = recovered.meta.zone_data || {};
+    typeData = { ...recovered.meta.type_data };
     if (isZone()) buildZoneEditor(zoneData);
+    if (typedNow()) buildTypeEditor(recovered.meta.type_data);
     show();
     fillHeader(recovered.meta);
     drawHeader();
@@ -4912,13 +5728,11 @@ function insert(html, mdText) {
   scheduleAutosave();
   loadImages(el);
 }
-async function upload(file, dir = "images", asPortrait = false, collect = null) {
-  if (!file || !file.type.startsWith("image/")) return;
-  say("Uploading image…");
-  try {
+// shrinks large photos before they are stored
+async function prepareImage(file) {
     let blob = file,
       ext = (file.type.split("/")[1] || "png").replace(/\W.*/, "");
-    if (!/gif|svg/.test(file.type)) {
+    if (!/gif|svg/.test(file.type) && !(file.type === "image/png" && file.size < 300000)) {
       const bm = await createImageBitmap(file),
         k = Math.min(1, 1600 / Math.max(bm.width, bm.height)),
         c = document.createElement("canvas");
@@ -4936,6 +5750,13 @@ async function upload(file, dir = "images", asPortrait = false, collect = null) 
       f.onload = () => ok(f.result.split(",")[1]);
       f.readAsDataURL(blob);
     });
+    return { blob, ext, data };
+}
+async function upload(file, dir = "images", asPortrait = false, collect = null) {
+  if (!file || !file.type.startsWith("image/")) return;
+  say("Uploading image…");
+  try {
+    const { blob, ext, data } = await prepareImage(file);
     const stem =
       file.name
         .replace(/\.[^.]*$/, "")
@@ -4997,7 +5818,30 @@ function tile(label, paths, folder) {
   return b;
 }
 let chosen = null, // a Set while choosing images for a gallery
-  galleryTarget = null;
+  galleryTarget = null,
+  multi = null; // a Set while selecting several images to move or delete
+const selection = () => (chosen ? [] : multi ? [...multi] : picked ? [picked] : []);
+function showActions() {
+  const list = selection();
+  $("imgActions").hidden = !list.length;
+  $("imgReplace").hidden = list.length !== 1;
+  $("imgCount").textContent = list.length > 1 ? list.length + " selected" : "";
+  const folders = new Set(["images", dir]);
+  for (const p of files) {
+    const parts = p.split("/").slice(0, -1);
+    while (parts.length) {
+      folders.add(parts.join("/"));
+      parts.pop();
+    }
+  }
+  $("imgMove").replaceChildren(
+    new Option("Move to…", ""),
+    ...[...folders].sort().map((f) => new Option(f, f)),
+    new Option("New folder…", "+"),
+  );
+  $("multiToggle").hidden = !!chosen || $("picker").classList.contains("managing");
+  $("multiToggle").textContent = multi ? "Done selecting" : "Select several";
+}
 function pick(p, b) {
   if (chosen) {
     if (p) {
@@ -5005,6 +5849,17 @@ function pick(p, b) {
       b?.classList.toggle("sel", chosen.has(p));
     }
     $("ok").disabled = !chosen.size;
+    showActions();
+    return;
+  }
+  if (multi) {
+    if (p) {
+      multi.has(p) ? multi.delete(p) : multi.add(p);
+      b?.classList.toggle("sel", multi.has(p));
+    }
+    picked = null;
+    $("ok").disabled = true;
+    showActions();
     return;
   }
   picked = p;
@@ -5013,7 +5868,22 @@ function pick(p, b) {
     .querySelectorAll(".sel")
     .forEach((x) => x.classList.remove("sel"));
   if (b) b.classList.add("sel");
+  showActions();
 }
+// drag images onto a folder (or the Back button) to move them
+let dragged = [];
+function dropTarget(el, folder) {
+  el.ondragover = (e) => {
+    if (dragged.length) e.preventDefault();
+  };
+  el.ondrop = (e) => {
+    e.preventDefault();
+    const list = dragged;
+    dragged = [];
+    if (list.length) moveImages(list, folder());
+  };
+}
+dropTarget($("up"), () => dir.split("/").slice(0, -1).join("/") || "images");
 function draw() {
   const q = $("isearch").value.trim().toLowerCase(),
     inside = files.filter((p) => p.startsWith(dir + "/"));
@@ -5031,12 +5901,15 @@ function draw() {
             .map((p) => p.split("/")[0]),
         ),
       ].sort();
-  for (const f of folders)
-    tile(f, inside.filter((p) => p.startsWith(dir + "/" + f + "/") && isImg(p)).slice(0, 4), true).onclick =
-      () => {
-        dir += "/" + f;
-        draw();
-      };
+  for (const f of folders) {
+    const target = dir + "/" + f,
+      b = tile(f, inside.filter((p) => p.startsWith(target + "/") && isImg(p)).slice(0, 4), true);
+    b.onclick = () => {
+      dir = target;
+      draw();
+    };
+    dropTarget(b, () => target);
+  }
   const shown = inside
     .filter(
       (p) =>
@@ -5052,15 +5925,19 @@ function draw() {
         .replace(/\.[^.]*$/, ""),
       [p],
     );
-    if (chosen?.has(p)) b.classList.add("sel");
+    if (chosen?.has(p) || multi?.has(p)) b.classList.add("sel");
     b.onclick = () => pick(p, b);
+    b.draggable = !chosen;
+    b.ondragstart = () => (dragged = multi?.has(p) ? [...multi] : [p]);
+    b.ondragend = () => (dragged = []);
     b.ondblclick = () => {
-      if (chosen) return;
+      if (chosen || multi) return;
       pick(p, b);
       $("ok").click();
     };
   }
   $("pmsg").textContent = folders.length + shown.length ? "" : q ? "No matches." : "No images here yet.";
+  showActions();
 }
 async function browse() {
   const mine = ++listing;
@@ -5213,13 +6090,33 @@ $("up").onclick = () => {
   dir = dir.split("/").slice(0, -1).join("/") || "images";
   draw();
 };
+$("multiToggle").onclick = () => {
+  multi = multi ? null : new Set(picked ? [picked] : []);
+  draw();
+};
+$("imagesButton").onclick = () => {
+  chosen = null;
+  portraitPickMode = false;
+  multi = new Set();
+  $("picker").classList.add("managing");
+  $("close").textContent = "Close";
+  $("file").multiple = true;
+  $("picker").showModal();
+  browse();
+};
 $("close").onclick = () => {
   portraitPickMode = false;
   chosen = null;
   $("picker").close();
 };
 // closing with Esc must not leave "choose art" mode on for the next image
-$("picker").addEventListener("close", () => (portraitPickMode = false));
+$("picker").addEventListener("close", () => {
+  portraitPickMode = false;
+  multi = null;
+  dragged = [];
+  $("picker").classList.remove("managing");
+  $("close").textContent = "Cancel";
+});
 $("add").onclick = () => $("file").click();
 $("file").onchange = async () => {
   const list = [...$("file").files];
@@ -5227,9 +6124,16 @@ $("file").onchange = async () => {
   if (chosen) {
     $("pmsg").textContent = "Uploading…";
     const set = chosen;
-    for (const f of list) await upload(f, "images", false, set);
+    for (const f of list) await upload(f, dir, false, set);
     if (chosen === set) $("ok").onclick();
-  } else if (list[0]) upload(list[0], "images", portraitPickMode);
+  } else if ($("picker").classList.contains("managing")) {
+    $("pmsg").textContent = "Uploading…";
+    const added = new Set();
+    for (const f of list) await upload(f, dir, false, added);
+    files.push(...added);
+    draw();
+    if (added.size < list.length) $("pmsg").textContent = $("status").textContent;
+  } else if (list[0]) upload(list[0], dir, portraitPickMode);
 };
 $("folder").onclick = () => {
   const n = (prompt("Folder name") || "").trim().replace(/[\/\\.]+/g, "-");
@@ -5245,6 +6149,10 @@ document.addEventListener("selectionchange", () => {
   if (s.rangeCount && $("rich").contains(s.anchorNode)) range = s.getRangeAt(0).cloneRange();
 });
 $("bar").onmousedown = (e) => e.preventDefault();
+// the "More" menu closes after picking something or clicking elsewhere
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#moreTools > summary")) $("moreTools").open = false;
+});
 $("bar")
   .querySelectorAll("[data-b],[data-c]")
   .forEach(
@@ -5257,6 +6165,102 @@ $("bar")
         scheduleAutosave();
       }),
   );
+/* Text colour: the browser colours the selection with a marker colour (so Undo works),
+   then each marker span is turned into a class like c-red */
+$("bar").addEventListener("mousedown", (e) => e.target.closest("#colorTools button") && e.preventDefault());
+const colored = (el) =>
+  el.style.color || el.hasAttribute("color") || COLOR_NAMES.some((c) => el.classList.contains("c-" + c));
+function uncolor(node) {
+  const box = $("rich");
+  for (let el = node.parentElement; el && el !== box; ) {
+    const up = el.parentElement;
+    if (colored(el) && /^(SPAN|FONT)$/.test(el.tagName)) {
+      // keep the colour on the text before and after the selection, remove it from this piece
+      const before = document.createRange(),
+        after = document.createRange();
+      before.setStart(el, 0);
+      before.setEndBefore(node);
+      after.setStartAfter(node);
+      after.setEnd(el, el.childNodes.length);
+      for (const [part, place] of [[before.extractContents(), "before"], [after.extractContents(), "after"]]) {
+        if (!part.textContent) continue;
+        const copy = el.cloneNode(false);
+        copy.append(part);
+        el[place](copy);
+      }
+      el.replaceWith(...el.childNodes);
+    }
+    el = up;
+  }
+}
+function paint(range, name) {
+  const box = $("rich"),
+    walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT),
+    picked = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (!range.intersectsNode(node)) continue;
+    const from = node === range.startContainer ? range.startOffset : 0,
+      to = node === range.endContainer ? range.endOffset : node.length;
+    if (to > from) picked.push({ node, from, to });
+  }
+  const done = picked.map(({ node, from, to }) => {
+    if (to < node.length) node.splitText(to);
+    return from ? node.splitText(from) : node;
+  });
+  for (const node of done) {
+    uncolor(node);
+    if (!name) continue;
+    const span = make("span", "c-" + name);
+    node.replaceWith(span);
+    span.append(node);
+  }
+  if (!done.length) return;
+  const again = document.createRange();
+  again.setStartBefore(done[0]);
+  again.setEndAfter(done[done.length - 1]);
+  getSelection().removeAllRanges();
+  getSelection().addRange(again);
+}
+$("colorTools").querySelectorAll("button").forEach((b) => {
+  b.onclick = () => {
+    const sel = getSelection();
+    if (!sel.rangeCount || sel.isCollapsed || !$("rich").contains(sel.anchorNode)) return say("Select some text first.");
+    paint(sel.getRangeAt(0), b.dataset.color);
+    $("colorTools").open = false;
+    touched = true;
+    scheduleAutosave();
+  };
+});
+/* Dividers: click one to select it, then Delete, Backspace or the button removes it */
+let pickedRule = null;
+function pickRule(hr) {
+  pickedRule?.classList.remove("sel");
+  pickedRule = hr;
+  const button = $("removeRule");
+  button.hidden = !hr;
+  if (!hr) return;
+  hr.classList.add("sel");
+  const at = hr.getBoundingClientRect();
+  button.style.top = at.top + window.scrollY - 14 + "px";
+  button.style.left = at.right + window.scrollX - 150 + "px";
+}
+function dropRule() {
+  pickedRule.remove();
+  pickRule(null);
+  touched = true;
+  scheduleAutosave();
+}
+document.addEventListener("click", (e) => {
+  if (e.target.id === "removeRule") return pickedRule?.isConnected && dropRule();
+  pickRule(e.target.tagName === "HR" && $("rich").contains(e.target) && !$("rich").hidden ? e.target : null);
+});
+document.addEventListener("keydown", (e) => {
+  if (!pickedRule?.isConnected || (e.key !== "Delete" && e.key !== "Backspace")) return;
+  e.preventDefault();
+  dropRule();
+}, true);
+window.addEventListener("hashchange", () => pickRule(null));
 $("insertRule").onclick = () => {
   $("rich").focus();
   document.execCommand("insertHTML", false, "<hr><p><br></p>");
@@ -5399,7 +6403,7 @@ $("rich").ondrop = (e) => {
 };
 const route = () => {
   try {
-    return decodeURIComponent(location.hash.slice(1));
+    return resolveAlias(decodeURIComponent(location.hash.slice(1)));
   } catch (e) {
     return "";
   }
@@ -5440,7 +6444,13 @@ $("sidebarToggle").onclick = () => {
   const hidden = document.body.classList.toggle("sidebar-hidden");
   $("sidebarToggle").setAttribute("aria-expanded", String(!hidden));
 };
-$("new").onclick = () => {
+let pendingCat = "";
+function newIn(cat) {
+  pendingCat = cat;
+  $("new").onclick(null, true);
+}
+$("new").onclick = (e, keep) => {
+  if (!keep) pendingCat = "";
   const n = (prompt("Page name") || "").trim();
   if (!n) return;
   if (!okName(n)) return say("Names cannot contain / \\ [ ] | or start with ~");
@@ -5517,14 +6527,7 @@ function drawHome() {
   $("homeRecent").replaceChildren(
     ...(recent.length ? recent.map(homeRow) : [make("div", "home-empty", "Loading edit times…")]),
   );
-  const categories = [
-    ["characters", "Characters"],
-    ["companies", "Companies"],
-    ["zones", "Zones"],
-    ["society", "Society"],
-    ["basics", "Basics"],
-    ["other", "Other pages"],
-  ];
+  const categories = [...catPairs(), ["other", "Other pages"]];
   $("homeCategories").replaceChildren(
     ...categories.map(([cat, label]) => {
       const count = pages.filter((n) => {
@@ -5543,6 +6546,8 @@ function drawHome() {
       return b;
     }),
   );
+  for (const card of $("homeCategories").children)
+    if (/(^|\D)0 pages/.test(card.textContent)) card.hidden = true;
 }
 function showHome() {
   $("page").hidden = true;
@@ -5560,10 +6565,11 @@ const CHECK_PATH = "/contents/shared/checklist.json";
 let checks = [],
   checkOps = [],
   checkSha = null,
+  checkSaved = [],
   checkOld = new Map(),
   checkBusy = false;
 try {
-  checks = JSON.parse(localStorage.getItem("retrograde-checklist") || "[]");
+  checks = [].concat(JSON.parse(localStorage.getItem("retrograde-checklist") || "[]")).filter((i) => i && i.id);
 } catch (e) {}
 function applyCheck(list, op) {
   if (op.type === "add") return list.some((i) => i.id === op.item.id) ? list : [...list, op.item];
@@ -5573,9 +6579,10 @@ function applyCheck(list, op) {
 async function fetchChecklist() {
   try {
     const f = await api(CHECK_PATH);
-    return { sha: f.sha, list: JSON.parse(unb64(f.content)) };
+    if (Date.now() - checkOld.get(f.sha) < 90000) return { sha: checkSha, list: checkSaved };
+    return { sha: f.sha, list: [].concat(JSON.parse(unb64(f.content))).filter((i) => i && i.id) };
   } catch (e) {
-    if (e.status === 404) return { sha: null, list: [] };
+    if (e.status === 404) return { sha: checkSha, list: checkSaved };
     throw e;
   }
 }
@@ -5593,6 +6600,7 @@ async function loadChecklist() {
     const r = await fetchChecklist();
     if (checkBusy || checkOps.length || Date.now() - checkOld.get(r.sha) < 90000) return;
     checkSha = r.sha;
+    checkSaved = r.list;
     setChecks(r.list);
     $("checkStatus").textContent = "";
   } catch (e) {
@@ -5614,6 +6622,7 @@ async function pushChecklist() {
       });
       if (r.sha) checkOld.set(r.sha, Date.now());
       checkSha = saved.content.sha;
+      checkSaved = list;
       checkOps.splice(0, count);
       setChecks(list);
     }
@@ -5650,7 +6659,9 @@ function drawChecklist() {
           value ? { type: "edit", id: item.id, change: { text: value } } : { type: "remove", id: item.id },
         );
       };
-      text.onkeydown = (e) => e.key === "Enter" && text.blur();
+      text.onkeydown = (e) => {
+  e.key === "Enter" && text.blur();
+};
       del.onclick = () => changeCheck({ type: "remove", id: item.id });
       row.append(tick, text, del);
       return row;
@@ -5665,7 +6676,9 @@ function addCheck() {
   changeCheck({ type: "add", item: { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, done: false } });
 }
 $("checkAdd").onclick = addCheck;
-$("checkNew").onkeydown = (e) => e.key === "Enter" && !e.isComposing && addCheck();
+$("checkNew").onkeydown = (e) => {
+  e.key === "Enter" && !e.isComposing && addCheck();
+};
 
 /* Shared notepad. Edits by different people are merged by line, so nothing gets overwritten. */
 const PAD_PATH = "/contents/shared/notepad.md";
@@ -5869,7 +6882,7 @@ function linksOf(n) {
   })([parsed.meta.character_data, parsed.meta.zone_data]);
   const wiki = /(?<!\\)\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g;
   for (const t of texts) {
-    for (const m of t.matchAll(wiki)) found.add(m[1].trim());
+    for (const m of t.matchAll(wiki)) found.add(resolveAlias(m[1].trim()));
     if (!re) continue;
     const plain = t.replace(wiki, " ").replace(/```[\s\S]*?```|`[^`]*`|!?\[[^\]]*\]\([^)]*\)(\{[^}]*\})?|https?:\/\/\S+/g, " ");
     for (const m of plain.matchAll(re)) {
@@ -5897,6 +6910,11 @@ function side() {
   const related = Object.keys(score)
     .sort((a, b) => score[b] - score[a])
     .slice(0, 6);
+  const total = new Set([...back, ...out, ...related]).size;
+  if (!total) return;
+  const group = make("details", "connections");
+  group.append(make("summary", "", "Connections (" + total + ")"));
+  $("side").append(group);
   for (const [title, list] of [
     ["Linked from", back],
     ["Links to", out],
@@ -5905,12 +6923,12 @@ function side() {
     if (!list.length) continue;
     const h = document.createElement("h3");
     h.textContent = title;
-    $("side").append(h);
+    group.append(h);
     for (const n of list) {
       const a = document.createElement("a");
       a.href = "#" + encodeURIComponent(n);
       a.textContent = n;
-      $("side").append(a);
+      group.append(a);
     }
   }
   const own = parse(cache[cur]?.text || original).meta.relationships || [];
@@ -5923,7 +6941,7 @@ function side() {
   if (own.length || incoming.length) {
     const h = document.createElement("h3");
     h.textContent = "Relationships";
-    $("side").append(h);
+    group.append(h);
     const add = (label, name) => {
       const p = document.createElement("p"),
         a = document.createElement("a");
@@ -5932,7 +6950,7 @@ function side() {
       p.append(a);
       const t = document.createTextNode(" — " + label);
       p.append(t);
-      $("side").append(p);
+      group.append(p);
     };
     own.forEach((r) => add(r.type + " →", r.target));
     incoming.forEach((r) => add("— " + r.type + " → " + cur, r.from));
@@ -6304,6 +7322,7 @@ async function start(verify = false) {
   say("");
   last = location.hash;
   go();
+  loadTypes();
   syncWorkspace();
   startWorkspaceSync();
 }
@@ -6336,8 +7355,771 @@ $("forgetKey").onclick = () => {
   lock(true);
   say("Saved key forgotten. Paste a key to reconnect.");
 };
+/* Page types: templates made in the app and shared through types.json */
+const KINDS = [["short", "Short text"], ["long", "Long text"], ["choice", "Dropdown"], ["multi", "List (comma separated)"], ["page", "Link to a page"], ["image", "Image"]];
+const fact = (label, kind = "short", options = "") => ({ id: label.toLowerCase().replace(/\W+/g, "_"), label, kind, options });
+const section = (label) => ({ id: label.toLowerCase().replace(/\W+/g, "_"), label, tab: "" });
+const type = (id, name, facts = [], sections = []) => ({ id, name, facts, sections, starter: "" });
+let types = [
+  type("companies", "Organizations", [{ ...fact("Type", "choice", "Company, Monolith, Institution, Network, Agency, Gang, Other"), id: "kind" }, fact("Known members", "multi"), fact("Based in", "page"), fact("Led by", "page"), fact("Founded")], [section("Overview"), section("History")]),
+  type("locations", "Locations", [fact("Kind", "choice", "City, District, Building, Landmark"), fact("Part of", "page"), fact("Image", "image")], [section("Overview")]),
+  type("events", "Events", [fact("Date"), fact("Where", "page")], [section("What happened"), section("Aftermath")]),
+  type("species", "Species"), type("concepts", "Concepts"), type("technology", "Technology"), type("society", "Society"), type("basics", "Basics"),
+];
+let typesSha = null;
+try {
+  types = JSON.parse(localStorage.getItem("retrograde-types")) || types;
+} catch (e) {}
+const typeOf = (id) => types.find((t) => t.id === id);
+const structured = (id) => {
+  const t = !["characters", "zones", "_shared"].includes(id) && typeOf(id);
+  return t && (t.facts.length || t.sections.length) ? t : null;
+};
+const plainTypes = () => types.filter((t) => !["characters", "zones", "_shared"].includes(t.id));
+const catPairs = () => [["characters", "Characters"], ...plainTypes().map((t) => [t.id, t.name]), ["zones", "Zones"]];
+const TYPE_COLORS = ["#dc4444", "#0d9488", "#c026d3", "#65a30d", "#8b5cf6", "#0284c7", "#64748b", "#b45309"];
+function applyTypes() {
+  CATS.splice(0, CATS.length, ...catPairs().map((p) => p[0]));
+  for (const [id, first] of [["cat", "None"], ["graphCategory", "All page types"]]) {
+    const select = $(id), keep = select.value;
+    select.replaceChildren(new Option(first, ""), ...catPairs().map(([v, n]) => new Option(n, v)), ...(id === "cat" ? [] : [new Option("Other", "other")]));
+    select.value = keep;
+  }
+  const legend = document.querySelector(".graph-legend");
+  legend.replaceChildren(...[...catPairs(), ["other", "Other pages"]].map(([id, name]) => {
+    const item = make("span", "", name);
+    item.style.setProperty("--dot", graphColor(id));
+    return item;
+  }));
+}
+async function loadTypes() {
+  try {
+    const r = await api("/contents/types.json");
+    if (r.sha === typesSha) return;
+    typesSha = r.sha;
+    types = JSON.parse(unb64(r.content));
+    localStorage.setItem("retrograde-types", JSON.stringify(types));
+    applyTypes();
+    drawList();
+  } catch (e) {}
+}
+let typeData = {}, typeImageKey = "";
+const typedNow = () => (isTpl(cur) ? null : structured($("cat").value));
+const imgFor = (src, alt) => {
+  const img = make("img");
+  img.alt = alt;
+  if (src.startsWith("https://")) img.src = src;
+  else img.dataset.path = "../" + src.replace(/^\.\.\//, "");
+  return img;
+};
+function buildTypeEditor(data = {}) {
+  typeData = { ...data };
+  const t = typedNow(), box = make("div", "ct"), details = [];
+  if (!t) return;
+  const facts = new Set(t.facts.map((f) => f.id));
+  for (const f of t.facts.concat(t.sections.map((s) => ({ ...s, kind: "long" })))) {
+    const value = typeData[f.id] || "";
+    if (f.kind === "image") {
+      const pick = make("button", "", (value ? "Change " : "Choose ") + f.label);
+      pick.type = "button";
+      pick.onclick = () => {
+        typeData = readTypeEditor();
+        typeImageKey = f.id;
+        portraitPickMode = true;
+        $("picker").showModal();
+        browse();
+      };
+      details.push(pick);
+      continue;
+    }
+    const wrap = make("label", "ct-field", f.label);
+    const el = document.createElement(f.kind === "choice" ? "select" : f.kind === "long" ? "textarea" : "input");
+    if (f.kind === "choice") {
+      const options = f.options.split(",").map((o) => o.trim()).filter(Boolean);
+      if (value && !options.includes(value)) options.push(value);
+      ["", ...options].forEach((o) => el.add(new Option(o || "Not set", o)));
+    }
+    if (f.kind === "page") el.setAttribute("list", "pageNames");
+    el.value = value;
+    el.dataset.typeField = f.id;
+    wrap.append(el);
+    if (facts.has(f.id)) details.push(wrap);
+    else box.append(wrap);
+  }
+  $("characterEditor").replaceChildren(box);
+  $("catDetails").replaceChildren(...details, ...addedInputs(t.id));
+}
+function readTypeEditor() {
+  const d = { ...typeData };
+  [...$("characterEditor").querySelectorAll("[data-type-field]"), ...$("catDetails").querySelectorAll("[data-type-field]")].forEach((el) => {
+    if (el.value.trim()) d[el.dataset.typeField] = el.value.trim();
+    else delete d[el.dataset.typeField];
+  });
+  return d;
+}
+function renderTyped(el, t, data, bodyText) {
+  const rich = (v) => Object.assign(make("div"), { innerHTML: md(String(v)) });
+  const info = make("aside", "wk-info");
+  info.append(make("h2", "wk-name", cur));
+  for (const f of t.facts) {
+    const value = data[f.id];
+    if (!value) continue;
+    if (f.kind === "image") {
+      info.append(imgFor(value, f.label));
+      continue;
+    }
+    const row = make("div", "ct-fact");
+    let shown = rich(value);
+    if (f.kind === "page") {
+      shown = make("a", "", value);
+      shown.href = safeLink(value);
+    }
+    row.append(make("span", "", f.label), shown);
+    info.append(row);
+  }
+  const block = (s) => {
+    if (!data[s.id]) return null;
+    const box = make("div", "ct-field");
+    box.append(make("h3", "", s.label), rich(data[s.id]));
+    return box;
+  };
+  const main = make("div", "wk-article ct");
+  main.append(...t.sections.filter((s) => !s.tab).map(block).filter(Boolean));
+  const names = [...new Set(t.sections.map((s) => s.tab).filter(Boolean))];
+  if (names.length)
+    main.append(tabs("typed", names.map((name) => {
+      const node = make("div", "ct-panel");
+      node.append(...t.sections.filter((s) => s.tab === name).map(block).filter(Boolean));
+      return { id: name, label: name, node };
+    })));
+  if (bodyText.trim()) main.append(rich(bodyText));
+  const layout = make("div", "wk-layout");
+  layout.append(main, info);
+  el.replaceChildren(layout);
+  loadImages(el);
+}
+/* the type editor window */
+function openTypes(id = "characters") {
+  const chars = id === "characters";
+  const dialog = $("typeDialog"), current = chars ? charType() : typeOf(id), t = current || type("", "");
+  const input = (value, placeholder) => Object.assign(make("input"), { value, placeholder, ariaLabel: placeholder });
+  const button = (label, onclick) => Object.assign(make("button", "", label), { type: "button", onclick });
+  const pick = make("select");
+  [["characters", "Characters"], ...plainTypes().map((x) => [x.id, x.name]), ["zones", "Zones"]].forEach(([v, n]) => pick.add(new Option(n, v)));
+  pick.add(new Option("+ New category", ""));
+  pick.value = current ? id : "";
+  // zones and character starting values are filled in on a normal page
+  const goTo = (page) => {
+    dialog.close();
+    location.hash = encodeURIComponent("~template/" + page);
+  };
+  pick.onchange = () => (pick.value === "zones" ? goTo("zones") : openTypes(pick.value));
+  const name = input(t.name, "Category name");
+  const rows = (items, build, blank, addLabel) => {
+    const box = make("div");
+    const add = (item) => {
+      const row = make("div", "zt-row");
+      row.item = item;
+      row.append(...build(item), button("Remove", () => row.remove()));
+      box.append(row);
+    };
+    items.forEach(add);
+    return [box, button(addLabel, () => add({ ...blank }))];
+  };
+  const facts = rows(t.facts, (f) => {
+    if (chars) return [input(f.label, "Field name")];
+    const kind = make("select");
+    KINDS.forEach(([v, n]) => kind.add(new Option(n, v)));
+    kind.value = f.kind;
+    return [input(f.label, "Field name"), kind, input(f.options, "Dropdown choices, comma separated")];
+  }, { label: "", kind: "short", options: "" }, "+ Add property");
+  const sections = rows(t.sections, (s) => [input(s.label, "Heading"), input(s.tab, "Tab (optional)")], { label: "", tab: "" }, "+ Add section");
+  const starter = Object.assign(make("textarea"), { value: t.starter || "", ariaLabel: "Starting text" });
+  const newId = (label) => label.toLowerCase().replace(/\W+/g, "_") + "_" + Date.now().toString(36).slice(-4);
+  const collect = (box, fields) => [...box.children].map((row) => {
+    const values = [...row.querySelectorAll("input,select")].map((el) => el.value.trim());
+    const item = { ...row.item };
+    fields.forEach((key, i) => (item[key] = values[i]));
+    item.id ||= newId(item.label);
+    return item;
+  }).filter((item) => item.label);
+  const commit = async (next) => {
+    try {
+      const r = await api("/contents/types.json", "PUT", { message: "Edit page types", content: b64(JSON.stringify(next, null, 2)), ...(typesSha && { sha: typesSha }) });
+      typesSha = r.content.sha;
+      types = next;
+      localStorage.setItem("retrograde-types", JSON.stringify(types));
+      applyTypes();
+      drawList();
+      dialog.close();
+      if (route()) open(route());
+      else if (!$("collections").hidden) {
+        drawControls();
+        drawCollections();
+      } else drawHome();
+    } catch (e) {
+      alert("Not saved: " + e.message + ". If someone else just edited page types, reload and try again.");
+    }
+  };
+  const save = () => {
+    if (!name.value.trim()) return name.focus();
+    const saved = { ...t, id: t.id || newId(name.value), name: chars ? "Characters" : name.value.trim(), facts: collect(facts[0], chars ? ["label"] : ["label", "kind", "options"]), sections: collect(sections[0], ["label", "tab"]), starter: starter.value };
+    commit(types.some((x) => x.id === saved.id) ? types.map((x) => (x.id === saved.id ? saved : x)) : [...types, saved]);
+  };
+  const actions = make("div", "zt-row");
+  actions.append(button("Save", save), button("Cancel", () => dialog.close()));
+  if (current && !chars) actions.append(button("Delete category", () => confirm("Delete this category? Its pages are kept and move to Other pages.") && commit(types.filter((x) => x.id !== t.id))));
+  const box = make("div", "ct");
+  box.append(make("h2", "", "Categories"), pick, Object.assign(make("button", "link", "Edit shared properties"), { type: "button", onclick: openShared }));
+  if (chars)
+    box.append(
+      make("p", "", "Portrait, stats and backstory are always included. Removing a field only hides it; what was written is kept."),
+      make("h3", "", "Quick facts"), ...facts,
+      make("h3", "", "Writing sections"), ...sections,
+      button("Edit starting values for new characters", () => goTo("characters")),
+      actions,
+    );
+  else
+    box.append(name,
+      make("h3", "", "Properties (table columns)"), ...facts,
+      make("h3", "", "Writing sections"), ...sections,
+      make("h3", "", "Starting text for new pages"), make("p", "", "For a plain text template, leave facts and sections empty."), starter, actions);
+  dialog.replaceChildren(box);
+  if (!dialog.open) dialog.showModal();
+}
+$("typesButton").onclick = () => openTypes();
+$("homeNewCategory").onclick = () => openTypes("");
+applyTypes();
+
+/* Moving, deleting and replacing images. Each is one commit that also fixes every page using the image. */
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const refPattern = (p) => `((?:\\.\\./)*)(?:${[...new Set([enc(p), p])].map(reEsc).join("|")})(?![\\w%./-])`;
+// moves: Map of old path -> new path, or null to delete
+function rewriteImages(text, moves) {
+  let out = text,
+    removed = false;
+  for (const [from, to] of moves) {
+    const ref = "(?<![\\w%./-])" + refPattern(from);
+    if (to) out = out.replace(new RegExp(ref, "g"), (m, up) => up + (up ? enc(to) : to));
+    else {
+      const before = out;
+      out = out
+        .replace(new RegExp(`!\\[[^\\]\\n]*\\]\\(${ref}\\)(\\{[^}\\n]*\\})?`, "g"), "")
+        .replace(new RegExp(ref, "g"), "");
+      removed ||= out !== before;
+    }
+  }
+  return removed ? out.replace(/^```gallery\s*\n```[ \t]*\n?/gm, "") : out;
+}
+async function scanImages(paths) {
+  const branch = (await api("")).default_branch,
+    head = (await api("/git/ref/heads/" + branch)).object.sha;
+  const base = (await api("/git/commits/" + head)).tree.sha,
+    all = (await api(`/git/trees/${base}?recursive=1`)).tree,
+    docs = [];
+  const wanted = all.filter((f) => f.type === "blob" && /^(pages|templates|trash|shared)\/.*\.(md|json)$/.test(f.path));
+  for (let i = 0; i < wanted.length; i += 8)
+    await Promise.all(
+      wanted.slice(i, i + 8).map(async (f) => {
+        const n = f.path.slice(6, -3),
+          known = f.path.startsWith("pages/") && cache[n] && cache[n].sha === f.sha;
+        const text = known ? cache[n].text : unb64((await api("/git/blobs/" + f.sha)).content);
+        docs.push({ path: f.path, sha: f.sha, text });
+      }),
+    );
+  const uses = new Map(paths.map((p) => [p, new RegExp("(?<![\\w%./-])" + refPattern(p))]));
+  const usedBy = docs.filter((d) => !d.path.startsWith("trash/") && [...uses.values()].some((r) => r.test(d.text)));
+  return { branch, head, base, all, docs, usedBy };
+}
+const docName = (p) =>
+  p.startsWith("pages/") ? p.slice(6, -3) : p.startsWith("templates/") ? p.slice(10, -3) + " template" : "the notepad";
+async function commitImages(scan, message, moves, added) {
+  const changes = [],
+    changed = [],
+    entry = (path, sha) => changes.push({ path, mode: "100644", type: "blob", sha });
+  for (const [from, to] of moves) {
+    const old = scan.all.find((f) => f.path === from);
+    if (!old) throw new Error("That image is no longer there.");
+    if (to && !added) {
+      if (scan.all.some((f) => f.path.toLowerCase() === to.toLowerCase()))
+        throw new Error("That folder already has an image with the same name.");
+      entry(to, old.sha);
+    }
+    entry(from, null);
+  }
+  if (added) entry(added.path, added.sha);
+  for (const d of scan.docs) {
+    const next = rewriteImages(d.text, moves);
+    if (next === d.text) continue;
+    changes.push({ path: d.path, mode: "100644", type: "blob", content: next });
+    changed.push({ ...d, text: next });
+  }
+  const tree = (await api("/git/trees", "POST", { base_tree: scan.base, tree: changes })).sha;
+  const commit = (await api("/git/commits", "POST", { message, tree, parents: [scan.head] })).sha;
+  await api("/git/refs/heads/" + scan.branch, "PATCH", { sha: commit, force: false });
+  return { tree, changed };
+}
+let imageBusy = false;
+// ask() gets the pages using the images and returns false to stop
+async function changeImages(paths, message, plan, ask) {
+  if (imageBusy) return;
+  imageBusy = true;
+  const note = (m) => ($("pmsg").textContent = m);
+  $("imgActions").classList.add("busy");
+  note("Checking which pages use this…");
+  try {
+    if (editing) await saveDraft(true);
+    await queue;
+    if (saveFailed) throw new Error("Your last page save failed. Sort that out first.");
+    let scan = await scanImages(paths);
+    if (!ask(scan.usedBy)) return note("");
+    note("Saving…");
+    const { moves, added } = await plan();
+    let done;
+    try {
+      done = await commitImages(scan, message, moves, added);
+    } catch (e) {
+      // someone saved in between: read again and retry once
+      if (e.status !== 409 && e.status !== 422) throw e;
+      scan = await scanImages(paths);
+      done = await commitImages(scan, message, moves, added);
+    }
+    for (const [from, to] of moves) {
+      if (to && blobs[from] && !added) blobs[to] = blobs[from];
+      delete blobs[from];
+      delete loading[from];
+      files = files.filter((p) => p !== from);
+      if (to) files.push(to);
+      multi?.delete(from);
+    }
+    picked = null;
+    draw();
+    note("Done.");
+    await refreshAfterImages(done);
+  } catch (e) {
+    note("Nothing was changed: " + e.message);
+  } finally {
+    imageBusy = false;
+    $("imgActions").classList.remove("busy");
+  }
+}
+async function refreshAfterImages({ tree, changed }) {
+  if (!changed.length) return;
+  const now = (await api(`/git/trees/${tree}?recursive=1`)).tree;
+  for (const d of changed) {
+    if (!d.path.startsWith("pages/")) continue;
+    const n = d.path.slice(6, -3),
+      sha_ = now.find((f) => f.path === d.path)?.sha;
+    if (!sha_) continue;
+    const m = (mine[n] ||= { sha: null, replaced: new Set() });
+    m.replaced.add(d.sha);
+    m.sha = sha_;
+    m.at = Date.now();
+    cache[n] = { sha: sha_, text: d.text };
+  }
+  persist();
+  drawList();
+  const openPath = cur && !$("page").hidden && (isTpl(cur) ? `templates/${cur.slice(10)}.md` : `pages/${cur}.md`);
+  if (changed.some((d) => d.path === openPath)) {
+    const was = editing;
+    await open(cur);
+    if (was) mode(true);
+  }
+}
+const docList = (docs) => docs.map((d) => docName(d.path)).join(", ");
+const busyWarning = (docs) => {
+  const busy = docs.filter((d) => others[docName(d.path)]);
+  return busy.length ? `\n\nSomeone is editing ${docList(busy)} right now. Their unsaved changes may not save.` : "";
+};
+function moveImages(list, folder) {
+  const moves = new Map(
+    list.map((p) => [p, folder + "/" + p.split("/").pop()]).filter(([from, to]) => from !== to),
+  );
+  if (!moves.size) return;
+  changeImages(
+    [...moves.keys()],
+    `Move ${moves.size} image(s) to ${folder}`,
+    async () => ({ moves }),
+    (used) => {
+      const warning = busyWarning(used);
+      return !warning || confirm("Move anyway?" + warning);
+    },
+  );
+}
+$("imgMove").onchange = () => {
+  let folder = $("imgMove").value;
+  $("imgMove").value = "";
+  if (folder === "+") {
+    const n = (prompt("New folder name") || "").trim().replace(/[\/\\."']+/g, "-");
+    if (!n) return;
+    folder = dir + "/" + n;
+  }
+  if (folder) moveImages(selection(), folder);
+};
+$("imgDelete").onclick = () => {
+  const list = selection(),
+    what = list.length > 1 ? list.length + " images" : "this image";
+  if (!list.length) return;
+  changeImages(
+    list,
+    "Delete " + list.map((p) => p.split("/").pop()).join(", "),
+    async () => ({ moves: new Map(list.map((p) => [p, null])) }),
+    (used) =>
+      confirm(
+        `Delete ${what}?` +
+          (used.length ? `\n\nUsed on: ${docList(used)}. It will be removed from there too.` : "\n\nNo page uses it.") +
+          busyWarning(used),
+      ),
+  );
+};
+let replacing = null;
+$("imgReplace").onclick = () => {
+  replacing = selection()[0];
+  if (replacing) $("replaceFile").click();
+};
+$("replaceFile").onchange = () => {
+  const file = $("replaceFile").files[0],
+    old = replacing;
+  $("replaceFile").value = "";
+  if (!file || !old || !file.type.startsWith("image/")) return;
+  changeImages(
+    [old],
+    "Replace " + old.split("/").pop(),
+    async () => {
+      const { blob, ext, data } = await prepareImage(file);
+      // same folder and name as before; a fresh suffix stops browsers showing the old picture
+      const stem = old.replace(/\.[^./]*$/, "").replace(/-(?=[a-z]*\d)[0-9a-z]{8}$/, ""),
+        path = stem + "-" + Date.now().toString(36) + "." + ext;
+      const { sha } = await api("/git/blobs", "POST", { content: data, encoding: "base64" });
+      blobs[path] = URL.createObjectURL(blob);
+      return { moves: new Map([[old, path]]), added: { path, sha } };
+    },
+    (used) =>
+      confirm(
+        "Replace this image?" +
+          (used.length ? `\n\nThe new one will show on: ${docList(used)}.` : "") +
+          busyWarning(used),
+      ),
+  );
+};
+
+/* Who else is editing. Each open editor leaves a small marker on GitHub (a ref, so no commits
+   and nothing in the history). It is refreshed while editing and ignored after a few minutes. */
+const SESSION = Math.random().toString(36).slice(2, 8),
+  STALE = 3 * 60000,
+  IDLE = 10 * 60000;
+let others = {},
+  myRef = "",
+  myPage = null,
+  lastBeat = 0,
+  lastRead = 0,
+  lastInput = Date.now(),
+  myName = "",
+  headSha = "",
+  presenceBusy = false;
+const b64url = (s) => b64(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64url = (s) => unb64(s.replace(/-/g, "+").replace(/_/g, "/"));
+for (const type of ["keydown", "pointerdown", "input"])
+  document.addEventListener(type, () => (lastInput = Date.now()), true);
+async function whoAmI() {
+  const r = await fetch("https://api.github.com/user", {
+    headers: { Authorization: "Bearer " + cfg.token, Accept: "application/vnd.github+json" },
+  });
+  return r.ok ? (await r.json()).login : "Someone";
+}
+function showPresence() {
+  const who = !$("page").hidden && others[cur];
+  $("presence").hidden = !who;
+  if (who)
+    $("presence").textContent =
+      `● ${who.join(" and ")} ${who.length > 1 ? "are" : "is"} editing this page right now. ` +
+      "Wait before changing it, so you don't overwrite each other.";
+  $("edit").classList.toggle("locked-out", !!who && !editing);
+  if (who && !editing) $("edit").textContent = "Edit anyway";
+  else if (!editing) $("edit").textContent = "Edit";
+  for (const a of document.querySelectorAll('#list a, #collectionResults a[href^="#"]')) {
+    const busy = others[decodeURIComponent(a.hash.slice(1))];
+    a.classList.toggle("being-edited", !!busy);
+    a.title = busy ? busy.join(", ") + " is editing" : "";
+  }
+}
+async function presenceTick() {
+  if (presenceBusy || !cfg.token || document.body.classList.contains("locked")) return;
+  presenceBusy = true;
+  try {
+    const want = editing && cur && !$("page").hidden && Date.now() - lastInput < IDLE ? cur : null;
+    if (want !== myPage || (want && Date.now() - lastBeat > 45000)) {
+      let next = "";
+      if (want) {
+        myName ||= await whoAmI();
+        headSha ||= (await api("/git/ref/heads/" + (await api("")).default_branch)).object.sha;
+        next = `refs/presence/${b64url(want)}/${b64url(myName)}/${SESSION}-${Date.now().toString(36)}`;
+        await api("/git/refs", "POST", { ref: next, sha: headSha });
+      }
+      const old = myRef;
+      myRef = next;
+      myPage = want;
+      lastBeat = Date.now();
+      if (old) await api("/git/" + old, "DELETE").catch(() => {});
+    }
+    if (!document.hidden && Date.now() - lastRead > 8000) {
+      lastRead = Date.now();
+      const found = {};
+      for (const { ref } of await api("/git/matching-refs/presence/")) {
+        const [, , page, who, stamp] = ref.split("/");
+        if (!stamp) continue;
+        const [session, time] = stamp.split("-"),
+          age = Date.now() - parseInt(time, 36);
+        if (age > 86400000) api("/git/" + ref, "DELETE").catch(() => {});
+        if (session === SESSION || !(Math.abs(age) < STALE)) continue;
+        const name = unb64url(who),
+          label = name === myName ? name + " (another window)" : name,
+          list = (found[unb64url(page)] ||= []);
+        if (!list.includes(label)) list.push(label);
+      }
+      others = found;
+    }
+  } catch (e) {
+    headSha = "";
+    syncLabel("Can’t check who is editing: " + e.message);
+  } finally {
+    presenceBusy = false;
+    showPresence();
+  }
+}
+setInterval(presenceTick, 2000);
+for (const id of ["list", "collectionResults"]) new MutationObserver(showPresence).observe($(id), { childList: true, subtree: true });
+window.addEventListener("pagehide", () => {
+  if (!myRef) return;
+  fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/${myRef}`, {
+    method: "DELETE",
+    keepalive: true,
+    headers: { Authorization: "Bearer " + cfg.token },
+  });
+  myRef = "";
+  myPage = null;
+});
+$("edit").addEventListener(
+  "click",
+  (e) => {
+    if (editing || !others[cur]) return;
+    if (!confirm(others[cur].join(" and ") + " is editing this page. Edit anyway?")) e.stopImmediatePropagation();
+  },
+  true,
+);
+
+/* Page history: every save is already a commit, so old versions are read straight from GitHub */
+function toPlain(name, text) {
+  const page = parse(text),
+    meta = page.meta,
+    out = [name, "=".repeat(name.length), ""];
+  const pretty = (k) => k.replace(/_[a-z0-9]{4}$/, "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+  const strip = (s) =>
+    String(s)
+      .replace(/!\[([^\]]*)\]\([^)]*\)(\{[^}]*\})?/g, "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2")
+      .replace(/\[\[([^\]]+)\]\]/g, "$1")
+      .replace(/^```.*$|^\[TOC\]$|^\\\[TOC\\\]$/gm, "")
+      .replace(/^#{1,6}\s+|^>\s?/gm, "")
+      .replace(/(\*\*|__|~~|`)/g, "")
+      .replace(/(^|[^\\*])\*([^*\n]+)\*/g, "$1$2")
+      .replace(/\\(.)/g, "$1")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  const line = (label, v) => {
+    if (v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length)) return;
+    const s = strip(Array.isArray(v) ? v.join(", ") : v);
+    if (s) out.push(s.includes("\n") ? `\n${label}:\n${s}\n` : `${label}: ${s}`);
+  };
+  line("Category", catPairs().find((c) => c[0] === page.cat)?.[1]);
+  line("Also known as", meta.aliases);
+  for (const [key, label] of baseProps()) line(label, meta[key]);
+  for (const r of meta.relationships) line(pretty(r.type), r.target);
+  const known = [...(typeOf(page.cat)?.facts || []), ...(typeOf(page.cat)?.sections || []), ...addedTo(page.cat)];
+  for (const [k, v] of Object.entries(meta.type_data || {})) line(known.find((f) => f.id === k)?.label || pretty(k), v);
+  for (const [k, v] of Object.entries(meta.zone_data || {}))
+    if (k !== "art") line(ZONE_FACTS.find((f) => f[0] === k)?.[1] || pretty(k), typeof v === "object" ? Object.values(v).map((x) => (typeof x === "object" ? Object.values(x).join(": ") : x)) : v);
+  const { portrait, database, backstory, ...fields } = meta.character_data || {};
+  for (const [k, v] of Object.entries(fields)) line(labelOf(k), v);
+  for (const [k, v] of Object.entries(database || {})) line(DB_LABELS[k] || pretty(k.replace("stat_", "")), v);
+  for (const s of backstory || []) line(s.title || "Backstory", s.text);
+  const body = strip(page.body);
+  if (body) out.push("", body);
+  return out.join("\n") + "\n";
+}
+$("exportText").onclick = async () => {
+  if (editing) await saveDraft(true);
+  const link = make("a");
+  link.href = URL.createObjectURL(new Blob([toPlain(cur, original)], { type: "text/plain" }));
+  link.download = cur.replace(/[^\p{L}\p{N} _-]+/gu, "-") + ".txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+$("historyButton").onclick = async () => {
+  if (editing) await saveDraft(true);
+  await queue;
+  const name = cur,
+    dialog = $("historyDialog"),
+    list = make("div", "history-list"),
+    preview = make("pre", "", "Pick a version to read it."),
+    restore = elButton("Restore this version", null, "restore"),
+    close = elButton("×", () => dialog.close(), "x"),
+    head = make("div", "prop-head"),
+    cols = make("div", "history-cols"),
+    side = make("div");
+  close.ariaLabel = "Close";
+  head.append(make("h2", "", "History of " + name), close);
+  restore.hidden = true;
+  list.textContent = "Loading…";
+  side.append(preview, restore);
+  cols.append(list, side);
+  dialog.replaceChildren(head, cols);
+  dialog.showModal();
+  try {
+    const commits = await api("/commits?per_page=100&path=" + encodeURIComponent(`pages/${name}.md`));
+    // autosaves come every few seconds, so keep one version per person for each 10 minutes
+    const kept = [];
+    let last;
+    for (const c of commits) {
+      const who = c.commit.author.name,
+        at = Date.parse(c.commit.committer.date);
+      if (!last || last.who !== who || last.at - at > 10 * 60000) kept.push((last = { who, at, sha: c.sha }));
+    }
+    list.replaceChildren(
+      ...kept.map((v, i) => {
+        const button = elButton(full(v.at) + (i ? "" : " (current)"), async () => {
+          for (const b of list.children) b.classList.toggle("on", b === button);
+          restore.hidden = true;
+          preview.textContent = "Loading…";
+          try {
+            const f = await api("/contents/" + path("pages", name) + "?ref=" + v.sha),
+              text = unb64(f.content);
+            if (!button.classList.contains("on")) return;
+            preview.textContent = toPlain(name, text);
+            restore.hidden = !i;
+            restore.onclick = () => restoreVersion(name, text);
+          } catch (e) {
+            preview.textContent = "Could not load it: " + e.message;
+          }
+        });
+        button.append(make("small", "", v.who));
+        return button;
+      }),
+    );
+    if (!kept.length) list.textContent = "No saved versions yet.";
+  } catch (e) {
+    list.textContent = "Could not load history: " + e.message;
+  }
+};
+async function restoreVersion(name, text) {
+  if (!confirm("Restore this version? The current one stays in history.")) return;
+  $("historyDialog").close();
+  await queue;
+  if (cur !== name || !cache[name]) return;
+  const base = cache[name].sha;
+  editing = false;
+  cache[name] = { sha: base, text };
+  pendingSaves++;
+  queue = queue.then(() => pushPage(name, text, base));
+  await queue;
+  if (!saveFailed) await open(name);
+}
+
+/* [TOC] on its own line becomes a list of the page's headings when reading */
+function buildContents(root) {
+  for (const p of root.querySelectorAll("p")) {
+    if (p.textContent.trim() !== "[TOC]") continue;
+    const nav = make("nav", "toc");
+    nav.append(make("strong", "", "Contents"));
+    for (const h of root.querySelectorAll("h1,h2,h3,h4")) {
+      if (h.classList.contains("wk-name")) continue;
+      nav.append(elButton(h.textContent, () => h.scrollIntoView({ behavior: "smooth", block: "start" }), "toc-" + h.tagName.toLowerCase()));
+    }
+    p.replaceWith(nav);
+  }
+}
+for (const id of ["view", "characterView"]) new MutationObserver(() => buildContents($(id))).observe($(id), { childList: true, subtree: true });
+$("tocButton").onclick = () => insert("<p>[TOC]</p><p><br></p>");
+
+/* click a picture to see it large; click anywhere or press Esc to leave */
+let shots = [],
+  shot = 0;
+function showShot(i) {
+  shot = (i + shots.length) % shots.length;
+  const box = $("lightbox");
+  box.querySelector("img").src = shots[shot].src;
+  box.querySelector("img").alt = shots[shot].alt;
+}
+function openShot(img) {
+  if (!img.src) return;
+  const group = img.closest(".wiki-gallery");
+  shots = group ? [...group.querySelectorAll("img")].filter((i) => i.src) : [img];
+  showShot(shots.indexOf(img));
+  $("lightbox").showModal();
+}
+$("page").addEventListener("click", (e) => {
+  const img = e.target.closest("#view img, #characterView img");
+  if (img && !img.closest("a")) openShot(img);
+});
+// while editing, one click moves and resizes pictures, so it takes a double click
+$("rich").addEventListener("dblclick", (e) => e.target.tagName === "IMG" && openShot(e.target));
+$("lightbox").onclick = () => $("lightbox").close();
+$("lightbox").onkeydown = (e) => {
+  if (e.key === "ArrowRight") showShot(shot + 1);
+  if (e.key === "ArrowLeft") showShot(shot - 1);
+};
+
+/* Aliases: other names a page answers to, so [[nickname]] opens the right page */
+function resolveAlias(name) {
+  if (!name || cache[name] || pages.includes(name)) return name;
+  const wanted = name.toLowerCase();
+  return pages.find((p) => cache[p]?.text.includes("\naliases:") && parse(cache[p].text).meta.aliases.some((a) => a.toLowerCase() === wanted)) || name;
+}
+
+/* Link previews: rest the mouse on a link to see what is there */
+let peekTimer = 0;
+const hidePeek = () => {
+  clearTimeout(peekTimer);
+  $("peek").hidden = true;
+};
+document.addEventListener("pointerover", (e) => {
+  const a = e.target.closest?.('#view a[href^="#"], #characterView a[href^="#"], #side a[href^="#"], #collectionResults a[href^="#"]');
+  if (!a || e.pointerType === "touch") return;
+  clearTimeout(peekTimer);
+  peekTimer = setTimeout(() => {
+    let name = "";
+    try {
+      name = resolveAlias(decodeURIComponent(a.hash.slice(1)));
+    } catch (x) {}
+    if (!a.isConnected || !cache[name]) return;
+    const page = parse(cache[name].text),
+      box = $("peek"),
+      src = pictureOf(page),
+      text = page.body || Object.values(page.meta.character_data || {}).concat(Object.values(page.meta.zone_data || {}), Object.values(page.meta.type_data || {})).filter((v) => typeof v === "string" && v.length > 40 && !v.startsWith("images/"))[0] || "",
+      plain = toPlain("", text).replace(/^\s*=*\s*/, "").replace(/\s+/g, " ").trim();
+    box.replaceChildren();
+    if (src) box.append(imgFor(src, ""));
+    box.append(make("strong", "", name), make("small", "", catPairs().find((c) => c[0] === page.cat)?.[1] || ""), make("p", "", plain.length > 180 ? plain.slice(0, 180) + "…" : plain || "Nothing written yet."));
+    loadImages(box);
+    box.hidden = false;
+    const at = a.getBoundingClientRect(),
+      below = at.bottom + 8 + box.offsetHeight < innerHeight;
+    box.style.left = Math.max(8, Math.min(at.left, innerWidth - box.offsetWidth - 8)) + "px";
+    box.style.top = Math.max(8, below ? at.bottom + 8 : at.top - box.offsetHeight - 8) + "px";
+  }, 350);
+});
+document.addEventListener("pointerout", (e) => e.target.closest?.("a") && hidePeek());
+for (const type of ["click", "scroll", "hashchange"]) window.addEventListener(type, hidePeek, true);
+
 cfg.token ? start() : showConfig();
 
 // keep the text toolbar next to the notes it edits
 $("bar").before($("characterEditor"));
+
+// the "..." menu closes after a choice or a click elsewhere
+document.addEventListener("click", (e) => {
+  const menu = $("pageMenu");
+  if (!e.target.closest("#pageMenu summary")) menu.open = false;
+});
 </script></body></html>
