@@ -2281,7 +2281,7 @@ main:has(#characterView:not([hidden])){max-width:1180px}
 /* advanced (Markdown) editor and generic blocks */
 #advanced{display:block;width:100%;min-height:60vh;box-sizing:border-box;padding:12px 14px;font:16px/1.55 ui-monospace,Menlo,Consolas,monospace;tab-size:2;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}
 #advanced[hidden]{display:none}
-#bar.is-advanced > :not(#advancedToggle){display:none}
+#bar.is-advanced #barMore,#bar.is-advanced #barMain > :not(#advancedToggle){display:none}
 .wiki-block{margin:14px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;clear:both}
 .wb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px;color:var(--muted)}
 .wb-remove{display:none}
@@ -2365,6 +2365,13 @@ main:has(.wb-infobox){max-width:1180px}
 #rich .wb-grip{display:block;position:absolute;left:-14px;top:50%;transform:translateY(-50%);cursor:grab;touch-action:none;color:var(--muted);user-select:none}
 #rich .wb-infobox{overflow:visible}
 .wb-dragging{opacity:.5;background:var(--hover)}
+
+#barMain,#barMore{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+#barMore{margin-top:4px;padding-top:4px;border-top:1px solid var(--line)}
+#barMain #advancedToggle{margin-left:auto}
+.wb-imgctl{display:flex;gap:6px;align-items:center;min-width:0}
+.wb-imgctl .wb-v{flex:1}
+.wb-imgctl .wb-pick{flex:none;white-space:nowrap}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
@@ -2404,7 +2411,7 @@ main:has(.wb-infobox){max-width:1180px}
 </details>
 <details id="relationshipDetails" class="editor-details" hidden><summary>Relationships</summary>
 <div id="relationshipEditor" hidden><p>Connections also appear on the target page.</p><div id="relationshipRows"></div><datalist id="pageNames"></datalist><button id="addRelationship" type="button">+ Add relationship</button></div></details>
-<div id="bar" hidden><button id="advancedToggle" type="button" title="Edit this page as Markdown text">Advanced editor</button><span class="tool-spacer" aria-hidden="true"></span><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div><button type="button" data-color="red" class="swatch c-red" title="Red" aria-label="Red">A</button><button type="button" data-color="orange" class="swatch c-orange" title="Orange" aria-label="Orange">A</button><button type="button" data-color="yellow" class="swatch c-yellow" title="Yellow" aria-label="Yellow">A</button><button type="button" data-color="green" class="swatch c-green" title="Green" aria-label="Green">A</button><button type="button" data-color="blue" class="swatch c-blue" title="Blue" aria-label="Blue">A</button><button type="button" data-color="purple" class="swatch c-purple" title="Purple" aria-label="Purple">A</button><button type="button" data-color="pink" class="swatch c-pink" title="Pink" aria-label="Pink">A</button><button type="button" data-color="" title="Remove colour">Clear</button></div></details><button id="extLink" type="button">Web link</button><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><button id="galleryButton" type="button">Gallery</button><button id="tableButton" type="button">Table</button><button id="blockInfobox" type="button">Infobox</button><button id="blockTabs" type="button">Tabs</button><button id="blockColumns" type="button">Columns</button><button id="blockStats" type="button">Stats</button><details id="moreTools"><summary>More</summary><div><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><button data-c="strikeThrough"><s>Strike</s></button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button data-b="blockquote">Quote</button><button id="tocButton" type="button">Table of contents</button><button id="insertRule">Divider</button><button data-c="removeFormat">Clear format</button></div></details><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div>
+<div id="bar" hidden><div id="barMain"><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div><button type="button" data-color="red" class="swatch c-red" title="Red" aria-label="Red">A</button><button type="button" data-color="orange" class="swatch c-orange" title="Orange" aria-label="Orange">A</button><button type="button" data-color="yellow" class="swatch c-yellow" title="Yellow" aria-label="Yellow">A</button><button type="button" data-color="green" class="swatch c-green" title="Green" aria-label="Green">A</button><button type="button" data-color="blue" class="swatch c-blue" title="Blue" aria-label="Blue">A</button><button type="button" data-color="purple" class="swatch c-purple" title="Purple" aria-label="Purple">A</button><button type="button" data-color="pink" class="swatch c-pink" title="Pink" aria-label="Pink">A</button><button type="button" data-color="" title="Remove colour">Clear</button></div></details><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><span class="tool-spacer" aria-hidden="true"></span><button id="moreToggle" type="button" aria-expanded="false" title="Show more tools: tables, columns, tabs, code and more">More tools ▾</button><button id="advancedToggle" type="button" title="Edit this page as Markdown text">Markdown mode</button></div><div id="barMore" hidden><button id="blockInfobox" type="button">Infobox</button><button id="blockTabs" type="button">Tabs</button><button id="blockColumns" type="button">Columns</button><button id="blockStats" type="button">Stats</button><span class="tool-spacer" aria-hidden="true"></span><button id="tableButton" type="button">Table</button><button id="galleryButton" type="button">Gallery</button><button id="extLink" type="button">Web link</button><button data-b="blockquote">Quote</button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button id="insertRule">Divider</button><button id="tocButton" type="button">Table of contents</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="strikeThrough"><s>Strike</s></button><button data-c="removeFormat">Clear format</button><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div></div>
 <section id="characterEditor" hidden></section><div id="characterView" hidden></div><div id="view"></div><div id="rich" contenteditable="true" hidden></div><textarea id="advanced" spellcheck="false" aria-label="Page Markdown" hidden></textarea><section id="subpages" class="subpages" hidden><div class="subpages-head"><h2>Subpages</h2><button id="addSubpage" type="button">+ New subpage</button></div><div id="subpageList"></div></section><div id="side"></div></section><button id="removeRule" type="button" hidden>Remove divider</button>
 <div id="sug" hidden></div><div id="peek" role="tooltip" hidden></div><div id="dropline" hidden></div>
 </main>
@@ -2860,8 +2867,24 @@ function infoControl(kind, options, value) {
     if (kind === "link") v.setAttribute("list", "pageNames");
   }
   v.className = "wb-v";
+  if (kind === "image") {
+    const w = make("div", "wb-imgctl"), b = make("button", "wb-pick", value ? "Change" : "Choose image");
+    b.type = "button";
+    w.append(v, b);
+    return w;
+  }
   return v;
 }
+// "Choose image" on an infobox image row opens the normal image picker
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.(".wb-pick");
+  if (!b) return;
+  portraitPickMode = b.parentNode.querySelector(".wb-v");
+  chosen = null;
+  $("file").multiple = false;
+  $("picker").showModal();
+  browse();
+});
 function infoRow(label = "", value = "", tag = {}) {
   const tpl = isTpl(cur), locked = !tpl && !!tag.id, kind = tag.kind || "text",
     row = make("div", "wb-row" + (kind === "heading" ? " wb-sec" : kind === "image" ? " wb-img" : "")), l = make("input", "wb-l"), x = make("button", "wb-x", "✕");
@@ -4946,7 +4969,10 @@ function fillSettlements(box) {
 /* Characters and companies tied to this zone by any of their location fields */
 /* A chosen or uploaded image goes to whichever sheet is open */
 function setSheetArt(p, target) {
-  if (target === "icon") {
+  if (target instanceof HTMLElement) {
+    target.value = p;
+    target.parentNode.querySelector(".wb-pick").textContent = "Change";
+  } else if (target === "icon") {
     $("iconImage").value = p;
     $("iconChoose").textContent = "Change icon";
     $("iconRemove").hidden = false;
@@ -5348,7 +5374,7 @@ function compose(meta, body, rest = parse(original).rest) {
   lines.push(...prior);
   return lines.length ? `---\n${lines.join("\n")}\n---\n\n${body}` : body;
 }
-/* Normal editor = the visual one. Advanced editor = this page's Markdown in a plain text box. */
+/* Visual editor (type Markdown shortcuts as you go). Markdown mode = this page's Markdown in a plain text box. */
 let advanced = false,
   advancedStart = "";
 const body = () => (advanced ? $("advanced").value : touched ? toMd($("rich")) : parse(original).body);
@@ -5357,8 +5383,16 @@ function syncAdvanced() {
   $("advanced").hidden = !editing || !advanced;
   $("rich").hidden = !editing || advanced;
   $("bar").classList.toggle("is-advanced", advanced);
-  $("advancedToggle").textContent = advanced ? "Normal editor" : "Advanced editor";
+  $("advancedToggle").textContent = advanced ? "Visual editor" : "Markdown mode";
 }
+$("moreToggle").onclick = () => {
+  const open = $("barMore").hidden;
+  $("barMore").hidden = !open;
+  $("moreToggle").setAttribute("aria-expanded", open);
+  $("moreToggle").textContent = open ? "Fewer tools ▴" : "More tools ▾";
+  try { localStorage.setItem("wikiMoreTools", open ? "1" : ""); } catch (x) {}
+};
+try { if (localStorage.getItem("wikiMoreTools")) $("moreToggle").onclick(); } catch (x) {}
 $("advancedToggle").onclick = () => {
   const area = $("advanced");
   if (!advanced) {
@@ -6124,7 +6158,7 @@ document.addEventListener("selectionchange", () => {
 $("bar").onmousedown = (e) => e.preventDefault();
 // the "More" menu closes after picking something or clicking elsewhere
 document.addEventListener("click", (e) => {
-  if (!e.target.closest("#moreTools > summary")) $("moreTools").open = false;
+  if (!e.target.closest("#moreTools > summary") && $("moreTools")) $("moreTools").open = false;
 });
 $("bar")
   .querySelectorAll("[data-b],[data-c]")
@@ -6273,9 +6307,42 @@ $("page").addEventListener("change", (e) => {
     scheduleAutosave();
   }
 });
+// "# " "## " "- " "* " "1. " "> " at the start of a line turns it into a heading, list or quote
+function blockShortcut(block, marker) {
+  let r;
+  if (marker[0] === "#") r = document.createElement("h" + (marker.length + 1));
+  else if (marker === ">") {
+    r = document.createElement("blockquote");
+    const p = document.createElement("p");
+    p.innerHTML = "<br>";
+    r.append(p);
+  } else {
+    r = document.createElement(marker === "-" || marker === "*" ? "ul" : "ol");
+    const li = document.createElement("li");
+    li.innerHTML = "<br>";
+    r.append(li);
+  }
+  if (!r.firstChild) r.innerHTML = "<br>";
+  block.replaceWith(r);
+  const t = r.querySelector("li,p") || r, g = document.createRange();
+  g.selectNodeContents(t);
+  g.collapse(true);
+  getSelection().removeAllRanges();
+  getSelection().addRange(g);
+  touched = true;
+}
 $("rich").addEventListener("keydown", (e) => {
   if (e.key === " ") {
-    const sel = getSelection();
+    const sel = getSelection(), n0 = sel.anchorNode;
+    if (sel.rangeCount && sel.isCollapsed && n0?.nodeType === 3) {
+      const blk = n0.parentElement?.closest("p,div"),
+        mk = blk && !blk.matches(".wb-region") && rich.contains(blk) && blk.textContent === n0.nodeValue && sel.anchorOffset === n0.nodeValue.length && blk.textContent.match(/^(#{1,4}|>|[-*]|\d+\.)$/);
+      if (mk) {
+        e.preventDefault();
+        blockShortcut(blk, mk[1]);
+        return;
+      }
+    }
     if (sel.rangeCount && sel.isCollapsed && sel.anchorNode?.nodeType === 3) {
       const node = sel.anchorNode,
         before = node.nodeValue.slice(0, sel.anchorOffset),
