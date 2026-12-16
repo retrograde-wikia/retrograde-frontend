@@ -2273,47 +2273,66 @@ main:has(> #graph:not([hidden])) > .topbar,main:has(> #atlas:not([hidden])) > .t
 @media (max-width:760px){#graphFind{right:12px}#graphFind input{flex:1}#graphFind select{max-width:42%}#graphSide{top:64px}#graphZoom{bottom:76px}}
 
 /* text colours (set in the editor as {red:text}) */
-/* Colour palette: 9 hues in light and dark versions, then 3 shades of each made from the theme itself (--bg, --fg, --muted),
-   so a cream theme gives creamy lights, a plum theme gives plum-grey muted tones, and so on. */
-:root{--c-red:#d32f2f;--c-orange:#ef6c00;--c-yellow:#d4a000;--c-lime:#6a9a1f;--c-green:#1f8a4c;--c-teal:#0f9aa8;--c-blue:#1e6fe0;--c-purple:#8a46e0;--c-pink:#ec2f8f;--pal-hi:var(--bg);--pal-lo:var(--fg)}
-:root:is([data-theme="dark"],[data-theme="mocha"],[data-theme="cocoa"],[data-theme="maroon"]){--c-red:#ff6b6b;--c-orange:#ffa23a;--c-yellow:#ffd23f;--c-lime:#b5e55a;--c-green:#4ddb86;--c-teal:#3fe0cf;--c-blue:#5aa9ff;--c-purple:#b98cff;--c-pink:#ff6fb5;--pal-hi:var(--fg);--pal-lo:var(--bg)}
-:root{--c-red-light:oklch(from var(--c-red) calc(l + .17) calc(c * .75) h);--c-red-dark:oklch(from var(--c-red) calc(l - .2) c h);--c-red-muted:oklch(from var(--c-red) l calc(c * .4) h);--c-orange-light:oklch(from var(--c-orange) calc(l + .17) calc(c * .75) h);--c-orange-dark:oklch(from var(--c-orange) calc(l - .2) c h);--c-orange-muted:oklch(from var(--c-orange) l calc(c * .4) h);--c-yellow-light:oklch(from var(--c-yellow) calc(l + .17) calc(c * .75) h);--c-yellow-dark:oklch(from var(--c-yellow) calc(l - .2) c h);--c-yellow-muted:oklch(from var(--c-yellow) l calc(c * .4) h);--c-lime-light:oklch(from var(--c-lime) calc(l + .17) calc(c * .75) h);--c-lime-dark:oklch(from var(--c-lime) calc(l - .2) c h);--c-lime-muted:oklch(from var(--c-lime) l calc(c * .4) h);--c-green-light:oklch(from var(--c-green) calc(l + .17) calc(c * .75) h);--c-green-dark:oklch(from var(--c-green) calc(l - .2) c h);--c-green-muted:oklch(from var(--c-green) l calc(c * .4) h);--c-teal-light:oklch(from var(--c-teal) calc(l + .17) calc(c * .75) h);--c-teal-dark:oklch(from var(--c-teal) calc(l - .2) c h);--c-teal-muted:oklch(from var(--c-teal) l calc(c * .4) h);--c-blue-light:oklch(from var(--c-blue) calc(l + .17) calc(c * .75) h);--c-blue-dark:oklch(from var(--c-blue) calc(l - .2) c h);--c-blue-muted:oklch(from var(--c-blue) l calc(c * .4) h);--c-purple-light:oklch(from var(--c-purple) calc(l + .17) calc(c * .75) h);--c-purple-dark:oklch(from var(--c-purple) calc(l - .2) c h);--c-purple-muted:oklch(from var(--c-purple) l calc(c * .4) h);--c-pink-light:oklch(from var(--c-pink) calc(l + .17) calc(c * .75) h);--c-pink-dark:oklch(from var(--c-pink) calc(l - .2) c h);--c-pink-muted:oklch(from var(--c-pink) l calc(c * .4) h);--c-gray-light:color-mix(in srgb,var(--muted) 45%,var(--pal-hi));--c-gray:var(--muted);--c-gray-dark:color-mix(in srgb,var(--muted) 45%,var(--pal-lo))}
+/* Colour palette: 12 hues x 3 shades + 3 grays. Each theme leans the hues and sets its own brightness and saturation. */
+:root{--c-red-light:oklch(0.870 0.130 25.0);--c-red:oklch(0.650 0.190 25.0);--c-red-dark:oklch(0.430 0.180 25.0);--c-red-muted:var(--c-red);--c-coral-light:oklch(0.870 0.130 45.0);--c-coral:oklch(0.650 0.190 45.0);--c-coral-dark:oklch(0.430 0.180 45.0);--c-coral-muted:var(--c-coral);--c-orange-light:oklch(0.890 0.130 62.0);--c-orange:oklch(0.682 0.190 62.0);--c-orange-dark:oklch(0.458 0.180 62.0);--c-orange-muted:var(--c-orange);--c-yellow-light:oklch(0.920 0.130 95.0);--c-yellow:oklch(0.730 0.190 95.0);--c-yellow-dark:oklch(0.500 0.180 95.0);--c-yellow-muted:var(--c-yellow);--c-lime-light:oklch(0.900 0.130 125.0);--c-lime:oklch(0.698 0.190 125.0);--c-lime-dark:oklch(0.472 0.180 125.0);--c-lime-muted:var(--c-lime);--c-green-light:oklch(0.870 0.130 150.0);--c-green:oklch(0.650 0.190 150.0);--c-green-dark:oklch(0.430 0.180 150.0);--c-green-muted:var(--c-green);--c-teal-light:oklch(0.870 0.130 185.0);--c-teal:oklch(0.650 0.190 185.0);--c-teal-dark:oklch(0.430 0.180 185.0);--c-teal-muted:var(--c-teal);--c-sky-light:oklch(0.870 0.130 230.0);--c-sky:oklch(0.650 0.190 230.0);--c-sky-dark:oklch(0.430 0.180 230.0);--c-sky-muted:var(--c-sky);--c-blue-light:oklch(0.870 0.130 258.0);--c-blue:oklch(0.650 0.190 258.0);--c-blue-dark:oklch(0.430 0.180 258.0);--c-blue-muted:var(--c-blue);--c-indigo-light:oklch(0.870 0.130 282.0);--c-indigo:oklch(0.650 0.190 282.0);--c-indigo-dark:oklch(0.430 0.180 282.0);--c-indigo-muted:var(--c-indigo);--c-purple-light:oklch(0.870 0.130 308.0);--c-purple:oklch(0.650 0.190 308.0);--c-purple-dark:oklch(0.430 0.180 308.0);--c-purple-muted:var(--c-purple);--c-pink-light:oklch(0.870 0.130 355.0);--c-pink:oklch(0.650 0.190 355.0);--c-pink-dark:oklch(0.430 0.180 355.0);--c-pink-muted:var(--c-pink)}
+:root[data-theme="dark"]{--c-red-light:oklch(0.930 0.130 25.0);--c-red:oklch(0.750 0.190 25.0);--c-red-dark:oklch(0.520 0.180 25.0);--c-red-muted:var(--c-red);--c-coral-light:oklch(0.930 0.130 45.0);--c-coral:oklch(0.750 0.190 45.0);--c-coral-dark:oklch(0.520 0.180 45.0);--c-coral-muted:var(--c-coral);--c-orange-light:oklch(0.950 0.130 62.0);--c-orange:oklch(0.782 0.190 62.0);--c-orange-dark:oklch(0.548 0.180 62.0);--c-orange-muted:var(--c-orange);--c-yellow-light:oklch(0.950 0.130 95.0);--c-yellow:oklch(0.830 0.190 95.0);--c-yellow-dark:oklch(0.590 0.180 95.0);--c-yellow-muted:var(--c-yellow);--c-lime-light:oklch(0.950 0.130 125.0);--c-lime:oklch(0.798 0.190 125.0);--c-lime-dark:oklch(0.562 0.180 125.0);--c-lime-muted:var(--c-lime);--c-green-light:oklch(0.930 0.130 150.0);--c-green:oklch(0.750 0.190 150.0);--c-green-dark:oklch(0.520 0.180 150.0);--c-green-muted:var(--c-green);--c-teal-light:oklch(0.930 0.130 185.0);--c-teal:oklch(0.750 0.190 185.0);--c-teal-dark:oklch(0.520 0.180 185.0);--c-teal-muted:var(--c-teal);--c-sky-light:oklch(0.930 0.130 230.0);--c-sky:oklch(0.750 0.190 230.0);--c-sky-dark:oklch(0.520 0.180 230.0);--c-sky-muted:var(--c-sky);--c-blue-light:oklch(0.930 0.130 258.0);--c-blue:oklch(0.750 0.190 258.0);--c-blue-dark:oklch(0.520 0.180 258.0);--c-blue-muted:var(--c-blue);--c-indigo-light:oklch(0.930 0.130 282.0);--c-indigo:oklch(0.750 0.190 282.0);--c-indigo-dark:oklch(0.520 0.180 282.0);--c-indigo-muted:var(--c-indigo);--c-purple-light:oklch(0.930 0.130 308.0);--c-purple:oklch(0.750 0.190 308.0);--c-purple-dark:oklch(0.520 0.180 308.0);--c-purple-muted:var(--c-purple);--c-pink-light:oklch(0.930 0.130 355.0);--c-pink:oklch(0.750 0.190 355.0);--c-pink-dark:oklch(0.520 0.180 355.0);--c-pink-muted:var(--c-pink)}
+:root[data-theme="latte"]{--c-red-light:oklch(0.860 0.120 5.1);--c-red:oklch(0.640 0.175 5.1);--c-red-dark:oklch(0.430 0.166 5.1);--c-red-muted:var(--c-red);--c-coral-light:oklch(0.860 0.120 25.7);--c-coral:oklch(0.640 0.175 25.7);--c-coral-dark:oklch(0.430 0.166 25.7);--c-coral-muted:var(--c-coral);--c-orange-light:oklch(0.880 0.120 45.0);--c-orange:oklch(0.672 0.175 45.0);--c-orange-dark:oklch(0.458 0.166 45.0);--c-orange-muted:var(--c-orange);--c-yellow-light:oklch(0.910 0.120 86.5);--c-yellow:oklch(0.720 0.175 86.5);--c-yellow-dark:oklch(0.500 0.166 86.5);--c-yellow-muted:var(--c-yellow);--c-lime-light:oklch(0.890 0.120 126.7);--c-lime:oklch(0.688 0.175 126.7);--c-lime-dark:oklch(0.472 0.166 126.7);--c-lime-muted:var(--c-lime);--c-green-light:oklch(0.860 0.120 160.0);--c-green:oklch(0.640 0.175 160.0);--c-green-dark:oklch(0.430 0.166 160.0);--c-green-muted:var(--c-green);--c-teal-light:oklch(0.860 0.120 203.1);--c-teal:oklch(0.640 0.175 203.1);--c-teal-dark:oklch(0.430 0.166 203.1);--c-teal-muted:var(--c-teal);--c-sky-light:oklch(0.860 0.120 248.8);--c-sky:oklch(0.640 0.175 248.8);--c-sky-dark:oklch(0.430 0.166 248.8);--c-sky-muted:var(--c-sky);--c-blue-light:oklch(0.860 0.120 271.4);--c-blue:oklch(0.640 0.175 271.4);--c-blue-dark:oklch(0.430 0.166 271.4);--c-blue-muted:var(--c-blue);--c-indigo-light:oklch(0.860 0.120 288.2);--c-indigo:oklch(0.640 0.175 288.2);--c-indigo-dark:oklch(0.430 0.166 288.2);--c-indigo-muted:var(--c-indigo);--c-purple-light:oklch(0.860 0.120 305.2);--c-purple:oklch(0.640 0.175 305.2);--c-purple-dark:oklch(0.430 0.166 305.2);--c-purple-muted:var(--c-purple);--c-pink-light:oklch(0.860 0.120 338.6);--c-pink:oklch(0.640 0.175 338.6);--c-pink-dark:oklch(0.430 0.166 338.6);--c-pink-muted:var(--c-pink)}
+:root[data-theme="mocha"]{--c-red-light:oklch(0.940 0.094 1.1);--c-red:oklch(0.790 0.137 1.1);--c-red-dark:oklch(0.570 0.130 1.1);--c-red-muted:var(--c-red);--c-coral-light:oklch(0.940 0.094 21.8);--c-coral:oklch(0.790 0.137 21.8);--c-coral-dark:oklch(0.570 0.130 21.8);--c-coral-muted:var(--c-coral);--c-orange-light:oklch(0.950 0.094 41.6);--c-orange:oklch(0.822 0.137 41.6);--c-orange-dark:oklch(0.598 0.130 41.6);--c-orange-muted:var(--c-orange);--c-yellow-light:oklch(0.950 0.094 84.9);--c-yellow:oklch(0.870 0.137 84.9);--c-yellow-dark:oklch(0.640 0.130 84.9);--c-yellow-muted:var(--c-yellow);--c-lime-light:oklch(0.950 0.094 127.1);--c-lime:oklch(0.838 0.137 127.1);--c-lime-dark:oklch(0.612 0.130 127.1);--c-lime-muted:var(--c-lime);--c-green-light:oklch(0.940 0.094 162.0);--c-green:oklch(0.790 0.137 162.0);--c-green-dark:oklch(0.570 0.130 162.0);--c-green-muted:var(--c-green);--c-teal-light:oklch(0.940 0.094 206.8);--c-teal:oklch(0.790 0.137 206.8);--c-teal-dark:oklch(0.570 0.130 206.8);--c-teal-muted:var(--c-teal);--c-sky-light:oklch(0.940 0.094 252.6);--c-sky:oklch(0.790 0.137 252.6);--c-sky-dark:oklch(0.570 0.130 252.6);--c-sky-muted:var(--c-sky);--c-blue-light:oklch(0.940 0.094 274.1);--c-blue:oklch(0.790 0.137 274.1);--c-blue-dark:oklch(0.570 0.130 274.1);--c-blue-muted:var(--c-blue);--c-indigo-light:oklch(0.940 0.094 289.4);--c-indigo:oklch(0.790 0.137 289.4);--c-indigo-dark:oklch(0.570 0.130 289.4);--c-indigo-muted:var(--c-indigo);--c-purple-light:oklch(0.940 0.094 304.7);--c-purple:oklch(0.790 0.137 304.7);--c-purple-dark:oklch(0.570 0.130 304.7);--c-purple-muted:var(--c-purple);--c-pink-light:oklch(0.940 0.094 335.3);--c-pink:oklch(0.790 0.137 335.3);--c-pink-dark:oklch(0.570 0.130 335.3);--c-pink-muted:var(--c-pink)}
+:root[data-theme="paper"]{--c-red-light:oklch(0.840 0.101 43.0);--c-red:oklch(0.620 0.148 43.0);--c-red-dark:oklch(0.410 0.140 43.0);--c-red-muted:var(--c-red);--c-coral-light:oklch(0.840 0.101 54.6);--c-coral:oklch(0.620 0.148 54.6);--c-coral-dark:oklch(0.410 0.140 54.6);--c-coral-muted:var(--c-coral);--c-orange-light:oklch(0.860 0.101 63.5);--c-orange:oklch(0.652 0.148 63.5);--c-orange-dark:oklch(0.438 0.140 63.5);--c-orange-muted:var(--c-orange);--c-yellow-light:oklch(0.890 0.101 81.0);--c-yellow:oklch(0.700 0.148 81.0);--c-yellow-dark:oklch(0.480 0.140 81.0);--c-yellow-muted:var(--c-yellow);--c-lime-light:oklch(0.870 0.101 100.8);--c-lime:oklch(0.668 0.148 100.8);--c-lime-dark:oklch(0.452 0.140 100.8);--c-lime-muted:var(--c-lime);--c-green-light:oklch(0.840 0.101 122.1);--c-green:oklch(0.620 0.148 122.1);--c-green-dark:oklch(0.410 0.140 122.1);--c-green-muted:var(--c-green);--c-teal-light:oklch(0.840 0.101 160.8);--c-teal:oklch(0.620 0.148 160.8);--c-teal-dark:oklch(0.410 0.140 160.8);--c-teal-muted:var(--c-teal);--c-sky-light:oklch(0.840 0.101 222.8);--c-sky:oklch(0.620 0.148 222.8);--c-sky-dark:oklch(0.410 0.140 222.8);--c-sky-muted:var(--c-sky);--c-blue-light:oklch(0.840 0.101 264.3);--c-blue:oklch(0.620 0.148 264.3);--c-blue-dark:oklch(0.410 0.140 264.3);--c-blue-muted:var(--c-blue);--c-indigo-light:oklch(0.840 0.101 298.9);--c-indigo:oklch(0.620 0.148 298.9);--c-indigo-dark:oklch(0.410 0.140 298.9);--c-indigo-muted:var(--c-indigo);--c-purple-light:oklch(0.840 0.101 332.9);--c-purple:oklch(0.620 0.148 332.9);--c-purple-dark:oklch(0.410 0.140 332.9);--c-purple-muted:var(--c-purple);--c-pink-light:oklch(0.840 0.101 21.3);--c-pink:oklch(0.620 0.148 21.3);--c-pink-dark:oklch(0.410 0.140 21.3);--c-pink-muted:var(--c-pink)}
+:root[data-theme="cocoa"]{--c-red-light:oklch(0.920 0.091 44.3);--c-red:oklch(0.730 0.133 44.3);--c-red-dark:oklch(0.500 0.126 44.3);--c-red-muted:var(--c-red);--c-coral-light:oklch(0.920 0.091 55.3);--c-coral:oklch(0.730 0.133 55.3);--c-coral-dark:oklch(0.500 0.126 55.3);--c-coral-muted:var(--c-coral);--c-orange-light:oklch(0.940 0.091 63.6);--c-orange:oklch(0.762 0.133 63.6);--c-orange-dark:oklch(0.528 0.126 63.6);--c-orange-muted:var(--c-orange);--c-yellow-light:oklch(0.950 0.091 80.0);--c-yellow:oklch(0.810 0.133 80.0);--c-yellow-dark:oklch(0.570 0.126 80.0);--c-yellow-muted:var(--c-yellow);--c-lime-light:oklch(0.950 0.091 99.0);--c-lime:oklch(0.778 0.133 99.0);--c-lime-dark:oklch(0.542 0.126 99.0);--c-lime-muted:var(--c-lime);--c-green-light:oklch(0.920 0.091 120.1);--c-green:oklch(0.730 0.133 120.1);--c-green-dark:oklch(0.500 0.126 120.1);--c-green-muted:var(--c-green);--c-teal-light:oklch(0.920 0.091 159.0);--c-teal:oklch(0.730 0.133 159.0);--c-teal-dark:oklch(0.500 0.126 159.0);--c-teal-muted:var(--c-teal);--c-sky-light:oklch(0.920 0.091 222.2);--c-sky:oklch(0.730 0.133 222.2);--c-sky-dark:oklch(0.500 0.126 222.2);--c-sky-muted:var(--c-sky);--c-blue-light:oklch(0.920 0.091 264.7);--c-blue:oklch(0.730 0.133 264.7);--c-blue-dark:oklch(0.500 0.126 264.7);--c-blue-muted:var(--c-blue);--c-indigo-light:oklch(0.920 0.091 300.1);--c-indigo:oklch(0.730 0.133 300.1);--c-indigo-dark:oklch(0.500 0.126 300.1);--c-indigo-muted:var(--c-indigo);--c-purple-light:oklch(0.920 0.091 334.7);--c-purple:oklch(0.730 0.133 334.7);--c-purple-dark:oklch(0.500 0.126 334.7);--c-purple-muted:var(--c-purple);--c-pink-light:oklch(0.920 0.091 23.2);--c-pink:oklch(0.730 0.133 23.2);--c-pink-dark:oklch(0.500 0.126 23.2);--c-pink-muted:var(--c-pink)}
+:root[data-theme="maroon"]{--c-red-light:oklch(0.910 0.120 15.6);--c-red:oklch(0.710 0.175 15.6);--c-red-dark:oklch(0.500 0.166 15.6);--c-red-muted:var(--c-red);--c-coral-light:oklch(0.910 0.120 22.1);--c-coral:oklch(0.710 0.175 22.1);--c-coral-dark:oklch(0.500 0.166 22.1);--c-coral-muted:var(--c-coral);--c-orange-light:oklch(0.930 0.120 29.8);--c-orange:oklch(0.742 0.175 29.8);--c-orange-dark:oklch(0.528 0.166 29.8);--c-orange-muted:var(--c-orange);--c-yellow-light:oklch(0.950 0.120 53.3);--c-yellow:oklch(0.790 0.175 53.3);--c-yellow-dark:oklch(0.570 0.166 53.3);--c-yellow-muted:var(--c-yellow);--c-lime-light:oklch(0.940 0.120 86.3);--c-lime:oklch(0.758 0.175 86.3);--c-lime-dark:oklch(0.542 0.166 86.3);--c-lime-muted:var(--c-lime);--c-green-light:oklch(0.910 0.120 121.9);--c-green:oklch(0.710 0.175 121.9);--c-green-dark:oklch(0.500 0.166 121.9);--c-green-muted:var(--c-green);--c-teal-light:oklch(0.910 0.120 179.9);--c-teal:oklch(0.710 0.175 179.9);--c-teal-dark:oklch(0.500 0.166 179.9);--c-teal-muted:var(--c-teal);--c-sky-light:oklch(0.910 0.120 255.9);--c-sky:oklch(0.710 0.175 255.9);--c-sky-dark:oklch(0.500 0.166 255.9);--c-sky-muted:var(--c-sky);--c-blue-light:oklch(0.910 0.120 296.4);--c-blue:oklch(0.710 0.175 296.4);--c-blue-dark:oklch(0.500 0.166 296.4);--c-blue-muted:var(--c-blue);--c-indigo-light:oklch(0.910 0.120 324.0);--c-indigo:oklch(0.710 0.175 324.0);--c-indigo-dark:oklch(0.500 0.166 324.0);--c-indigo-muted:var(--c-indigo);--c-purple-light:oklch(0.910 0.120 345.7);--c-purple:oklch(0.710 0.175 345.7);--c-purple-dark:oklch(0.500 0.166 345.7);--c-purple-muted:var(--c-purple);--c-pink-light:oklch(0.910 0.120 7.3);--c-pink:oklch(0.710 0.175 7.3);--c-pink-dark:oklch(0.500 0.166 7.3);--c-pink-muted:var(--c-pink)}
+:root[data-theme="pink"]{--c-red-light:oklch(0.860 0.123 5.9);--c-red:oklch(0.650 0.180 5.9);--c-red-dark:oklch(0.440 0.171 5.9);--c-red-muted:var(--c-red);--c-coral-light:oklch(0.860 0.123 14.3);--c-coral:oklch(0.650 0.180 14.3);--c-coral-dark:oklch(0.440 0.171 14.3);--c-coral-muted:var(--c-coral);--c-orange-light:oklch(0.880 0.123 24.3);--c-orange:oklch(0.682 0.180 24.3);--c-orange-dark:oklch(0.468 0.171 24.3);--c-orange-muted:var(--c-orange);--c-yellow-light:oklch(0.910 0.123 53.3);--c-yellow:oklch(0.730 0.180 53.3);--c-yellow-dark:oklch(0.510 0.171 53.3);--c-yellow-muted:var(--c-yellow);--c-lime-light:oklch(0.890 0.123 91.5);--c-lime:oklch(0.698 0.180 91.5);--c-lime-dark:oklch(0.482 0.171 91.5);--c-lime-muted:var(--c-lime);--c-green-light:oklch(0.860 0.123 130.3);--c-green:oklch(0.650 0.180 130.3);--c-green-dark:oklch(0.440 0.171 130.3);--c-green-muted:var(--c-green);--c-teal-light:oklch(0.860 0.123 190.1);--c-teal:oklch(0.650 0.180 190.1);--c-teal-dark:oklch(0.440 0.171 190.1);--c-teal-muted:var(--c-teal);--c-sky-light:oklch(0.860 0.123 263.1);--c-sky:oklch(0.650 0.180 263.1);--c-sky-dark:oklch(0.440 0.171 263.1);--c-sky-muted:var(--c-sky);--c-blue-light:oklch(0.860 0.123 299.4);--c-blue:oklch(0.650 0.180 299.4);--c-blue-dark:oklch(0.440 0.171 299.4);--c-blue-muted:var(--c-blue);--c-indigo-light:oklch(0.860 0.123 322.8);--c-indigo:oklch(0.650 0.180 322.8);--c-indigo-dark:oklch(0.440 0.171 322.8);--c-indigo-muted:var(--c-indigo);--c-purple-light:oklch(0.860 0.123 340.2);--c-purple:oklch(0.650 0.180 340.2);--c-purple-dark:oklch(0.440 0.171 340.2);--c-purple-muted:var(--c-purple);--c-pink-light:oklch(0.860 0.123 357.2);--c-pink:oklch(0.650 0.180 357.2);--c-pink-dark:oklch(0.440 0.171 357.2);--c-pink-muted:var(--c-pink)}
+:root{--pal-hi:var(--bg);--pal-lo:var(--fg)}
+:root:is([data-theme="dark"],[data-theme="mocha"],[data-theme="cocoa"],[data-theme="maroon"]){--pal-hi:var(--fg);--pal-lo:var(--bg)}
+:root{--c-gray-light:color-mix(in srgb,var(--muted) 40%,var(--pal-hi));--c-gray:var(--muted);--c-gray-dark:color-mix(in srgb,var(--muted) 45%,var(--pal-lo))}
 .c-red-light{color:var(--c-red-light)}
-.c-orange-light{color:var(--c-orange-light)}
-.c-yellow-light{color:var(--c-yellow-light)}
-.c-green-light{color:var(--c-green-light)}
-.c-teal-light{color:var(--c-teal-light)}
-.c-blue-light{color:var(--c-blue-light)}
-.c-purple-light{color:var(--c-purple-light)}
-.c-pink-light{color:var(--c-pink-light)}
 .c-red{color:var(--c-red)}
-.c-orange{color:var(--c-orange)}
-.c-yellow{color:var(--c-yellow)}
-.c-green{color:var(--c-green)}
-.c-teal{color:var(--c-teal)}
-.c-blue{color:var(--c-blue)}
-.c-purple{color:var(--c-purple)}
-.c-pink{color:var(--c-pink)}
 .c-red-dark{color:var(--c-red-dark)}
-.c-orange-dark{color:var(--c-orange-dark)}
-.c-yellow-dark{color:var(--c-yellow-dark)}
-.c-green-dark{color:var(--c-green-dark)}
-.c-teal-dark{color:var(--c-teal-dark)}
-.c-blue-dark{color:var(--c-blue-dark)}
-.c-purple-dark{color:var(--c-purple-dark)}
-.c-pink-dark{color:var(--c-pink-dark)}
 .c-red-muted{color:var(--c-red-muted)}
+.c-coral-light{color:var(--c-coral-light)}
+.c-coral{color:var(--c-coral)}
+.c-coral-dark{color:var(--c-coral-dark)}
+.c-coral-muted{color:var(--c-coral-muted)}
+.c-orange-light{color:var(--c-orange-light)}
+.c-orange{color:var(--c-orange)}
+.c-orange-dark{color:var(--c-orange-dark)}
 .c-orange-muted{color:var(--c-orange-muted)}
+.c-yellow-light{color:var(--c-yellow-light)}
+.c-yellow{color:var(--c-yellow)}
+.c-yellow-dark{color:var(--c-yellow-dark)}
 .c-yellow-muted{color:var(--c-yellow-muted)}
-.c-green-muted{color:var(--c-green-muted)}
-.c-teal-muted{color:var(--c-teal-muted)}
-.c-blue-muted{color:var(--c-blue-muted)}
-.c-purple-muted{color:var(--c-purple-muted)}
-.c-pink-muted{color:var(--c-pink-muted)}
 .c-lime-light{color:var(--c-lime-light)}
 .c-lime{color:var(--c-lime)}
 .c-lime-dark{color:var(--c-lime-dark)}
 .c-lime-muted{color:var(--c-lime-muted)}
+.c-green-light{color:var(--c-green-light)}
+.c-green{color:var(--c-green)}
+.c-green-dark{color:var(--c-green-dark)}
+.c-green-muted{color:var(--c-green-muted)}
+.c-teal-light{color:var(--c-teal-light)}
+.c-teal{color:var(--c-teal)}
+.c-teal-dark{color:var(--c-teal-dark)}
+.c-teal-muted{color:var(--c-teal-muted)}
+.c-sky-light{color:var(--c-sky-light)}
+.c-sky{color:var(--c-sky)}
+.c-sky-dark{color:var(--c-sky-dark)}
+.c-sky-muted{color:var(--c-sky-muted)}
+.c-blue-light{color:var(--c-blue-light)}
+.c-blue{color:var(--c-blue)}
+.c-blue-dark{color:var(--c-blue-dark)}
+.c-blue-muted{color:var(--c-blue-muted)}
+.c-indigo-light{color:var(--c-indigo-light)}
+.c-indigo{color:var(--c-indigo)}
+.c-indigo-dark{color:var(--c-indigo-dark)}
+.c-indigo-muted{color:var(--c-indigo-muted)}
+.c-purple-light{color:var(--c-purple-light)}
+.c-purple{color:var(--c-purple)}
+.c-purple-dark{color:var(--c-purple-dark)}
+.c-purple-muted{color:var(--c-purple-muted)}
+.c-pink-light{color:var(--c-pink-light)}
+.c-pink{color:var(--c-pink)}
+.c-pink-dark{color:var(--c-pink-dark)}
+.c-pink-muted{color:var(--c-pink-muted)}
 .c-gray-light{color:var(--c-gray-light)}
 .c-gray{color:var(--c-gray)}
 .c-gray-dark{color:var(--c-gray-dark)}
@@ -2617,11 +2636,12 @@ input.wb-label{font-weight:700}
 #graphWorld.zoomed .graph-edge.relationship text{display:block}
 #graphRel > *{width:auto;margin:0}
 /* colour palette grid: used by the text colour menu, Atlas, categories and relationship types */
-.pal{display:grid;grid-template-columns:repeat(9,24px);gap:4px;padding:2px}
+.pal{display:grid;grid-template-columns:repeat(12,24px);gap:4px;padding:2px}
 .pal .pal-sw{width:24px;height:24px;min-width:0;margin:0;padding:0;border-radius:50%;border:2px solid var(--line);font-size:0;transition:transform .08s}
 .pal .pal-sw:hover,.pal .pal-sw:focus-visible{transform:scale(1.15);border-color:var(--fg)}
 .pal .pal-sw.on{border-color:var(--fg);box-shadow:0 0 0 2px var(--bg) inset}
-.pal .pal-clear{grid-column:span 6;margin:0;padding:2px 8px;border-radius:13px}
+.pal .pal-clear{grid-column:span 9;margin:0;padding:2px 8px;border-radius:13px}
+@media (max-width:480px){.pal{grid-template-columns:repeat(6,24px)}.pal .pal-clear{grid-column:span 3}}
 .pal-pick{display:block}
 .pal-pick>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:3px 10px 3px 4px;border:2px solid var(--line);border-radius:16px}
 .pal-pick>summary::-webkit-details-marker{display:none}
@@ -2643,6 +2663,53 @@ input.wb-label{font-weight:700}
 .ct-gone{margin:10px 0 4px}
 .ct-order .nav-dot{flex:none;box-sizing:border-box;border:1px solid var(--line)}
 @media (max-width:520px){.ct-order li{flex-wrap:wrap}.ct-order .ct-name{flex:1 1 calc(100% - 70px)}.ct-order .ct-name+button{margin-left:auto}}
+
+/* file grid: names sit under the tile and wrap in full */
+#grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));grid-auto-rows:max-content;height:min(52vh,600px);min-height:160px}
+#grid .tile{aspect-ratio:auto;display:flex;flex-direction:column;justify-content:flex-start}
+#grid .tile>div{position:relative;width:100%;aspect-ratio:1;flex:none}
+#grid .tile>div>img{position:absolute;inset:0}
+#grid .tile .four{display:grid;inset:auto}
+#grid .tile .four>img{position:static}
+#grid .tile>span{position:static;width:100%;padding:6px;white-space:normal;overflow-wrap:anywhere;background:none;color:var(--fg);text-align:center}
+#grid .tile.is-file>div{display:none}
+#grid .tile.is-file{min-height:100px;justify-content:center}
+/* third heading, resizable tables, right-click menu */
+#view h4,#rich h4{font-size:1.15rem;line-height:1.35;margin:1em 0 .3em}
+#view table.sized,#rich table.sized{table-layout:fixed}
+.sized :is(th,td){overflow-wrap:anywhere}
+#view :is(th,td),#rich :is(th,td){min-width:0}
+.edit-menu{position:fixed;z-index:1000;width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;padding:8px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.edit-menu[hidden]{display:none}
+.edit-menu .em-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.edit-menu .em-row button{margin:0;padding:4px 8px;font-size:1rem}
+#view h4,#rich h4,#characterView h4{font-size:1.15rem;margin:1.1em 0 .35em}
+/* sidebar: Categories / Connected switch and the connected view */
+.nav-mode{display:flex;gap:4px;margin:6px 0}
+.nav-mode button{flex:1;margin:0;padding:4px 6px;font-size:1rem;background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+.nav-mode button[aria-pressed="true"]{background:var(--active);color:var(--fg)}
+.nav-row .nav-twist{background:none;color:var(--muted)}
+/* slimmer chrome */
+.nav-total-row{display:none!important}
+#styleTools{position:relative}
+#styleTools summary{list-style:none;cursor:pointer;padding:6px}
+#styleTools>div{position:absolute;left:0;top:100%;z-index:30;display:flex;flex-direction:column;min-width:160px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px #0003}
+#styleTools>div button{text-align:left}
+#pageDetails:not([open]):not([hidden]),#relationshipDetails:not([open]):not([hidden]){display:inline-block;margin-right:20px}
+@media (hover:hover){#headerTools{opacity:0;transition:opacity .15s}#headerTools:hover,#headerTools:focus-within,#title:hover~#headerTools{opacity:1}}
+#subpages:not(:has(li)) h2{display:none}
+/* right-click menu and settings */
+.ctx-menu{position:fixed;z-index:1001;display:flex;flex-direction:column;min-width:180px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0004}
+.ctx-menu[hidden]{display:none}
+.ctx-menu button{margin:0;padding:6px 10px;border:0;background:none;text-align:left;color:var(--fg)}
+.ctx-menu button:hover,.ctx-menu button:focus-visible{background:var(--active)}
+.set-dialog{width:min(380px,calc(100vw - 32px));background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.set-dialog h2{margin:0 0 12px;font-size:1.3rem}
+.set-dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.set-dialog select{width:auto;margin:0}
+#view,#rich{zoom:var(--set-size,1);line-height:var(--set-line,1.6)}
+main:has(#page:not([hidden])){max-width:var(--set-width,1200px)}
+#list{zoom:var(--set-side,1)}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
@@ -2689,12 +2756,12 @@ input.wb-label{font-weight:700}
 </details>
 <details id="relationshipDetails" class="editor-details" hidden><summary>Relationships</summary>
 <div id="relationshipEditor" hidden><p>Connections also appear on the target page.</p><div id="relationshipRows"></div><datalist id="pageNames"></datalist><button id="addRelationship" type="button">+ Add relationship</button></div></details>
-<div id="bar" hidden><div id="barMain"><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div id="colorMenu"></div></details><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><span class="tool-spacer" aria-hidden="true"></span><button id="moreToggle" type="button" aria-expanded="false" title="Show more tools: tables, columns, tabs, code and more">More tools ▾</button><button id="advancedToggle" type="button" title="Edit this page as Markdown text">Markdown mode</button></div><div id="barMore" hidden><button id="blockInfobox" type="button">Infobox</button><button id="blockTabs" type="button">Tabs</button><button id="blockColumns" type="button">Columns</button><button id="blockStats" type="button">Stats</button><button id="blockCard" type="button">Card</button><span class="tool-spacer" aria-hidden="true"></span><button id="tableButton" type="button">Table</button><button id="galleryButton" type="button">Gallery</button><button id="extLink" type="button">Web link</button><button data-b="blockquote">Quote</button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button id="insertRule">Divider</button><button id="tocButton" type="button">Table of contents</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="strikeThrough"><s>Strike</s></button><button data-c="removeFormat">Clear format</button><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div></div>
+<div id="bar" hidden><div id="barMain"><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="h4">Small heading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div id="colorMenu"></div></details><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><span class="tool-spacer" aria-hidden="true"></span><button id="moreToggle" type="button" aria-expanded="false" title="Show more tools: tables, columns, tabs, code and more">More tools ▾</button><button id="advancedToggle" type="button" title="Edit this page as Markdown text">Markdown mode</button></div><div id="barMore" hidden><button id="blockInfobox" type="button">Infobox</button><button id="blockTabs" type="button">Tabs</button><button id="blockColumns" type="button">Columns</button><button id="blockStats" type="button">Stats</button><button id="blockCard" type="button">Card</button><span class="tool-spacer" aria-hidden="true"></span><button id="tableButton" type="button">Table</button><button id="galleryButton" type="button">Gallery</button><button id="extLink" type="button">Web link</button><button data-b="blockquote">Quote</button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button id="insertRule">Divider</button><button id="tocButton" type="button">Table of contents</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="strikeThrough"><s>Strike</s></button><button data-c="removeFormat">Clear format</button><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div></div>
 <div id="wipBanner" hidden>Work in progress<small>This page is still being written and may change.</small></div><section id="characterEditor" hidden></section><div id="characterView" hidden></div><div id="view"></div><div id="rich" contenteditable="true" hidden></div><textarea id="advanced" spellcheck="false" aria-label="Page Markdown" hidden></textarea><section id="subpages" class="subpages" hidden><div class="subpages-head"><h2>Subpages</h2><button id="addSubpage" type="button">+ New subpage</button></div><div id="subpageList"></div></section><div id="side"></div></section><button id="removeRule" type="button" hidden>Remove divider</button>
 <div id="sug" hidden></div><div id="peek" role="tooltip" hidden></div><div id="dropline" hidden></div>
 </main>
 <dialog id="picker"><input id="isearch" placeholder="Search files"><div id="path"><button id="up">← Back</button><span id="where"></span><button id="multiToggle" type="button">Select several</button></div><p id="pmsg"></p><div id="grid"></div>
-<div id="imgActions" hidden><span id="imgCount"></span><button id="imgReplace" type="button">Replace</button><select id="imgMove" aria-label="Move to folder"></select><button id="imgDelete" type="button">Delete</button></div>
+<div id="imgActions" hidden><span id="imgCount"></span><button id="imgRename" type="button">Rename</button><button id="imgReplace" type="button">Replace</button><select id="imgMove" aria-label="Move to folder"></select><button id="imgDelete" type="button">Delete</button></div>
 <div class="row"><button id="add">Upload</button><button id="folder">New folder</button></div><div class="row end"><button id="close">Cancel</button><button id="ok">Confirm</button></div></dialog>
 
 <input id="file" type="file" accept="image/*" hidden>
@@ -2966,16 +3033,18 @@ function parseImageOptions(raw = "") {
     o[m[1]] = m[2] ?? m[3] ?? m[4];
   return o;
 }
-/* Colour palette: 9 hues x 4 shades + 3 neutrals = 39 named colours. Each is a CSS variable (--c-<name>)
+/* Colour palette: 12 hues x 3 shades + 3 neutrals = 39 named colours. Each is a CSS variable (--c-<name>)
    built from the theme in style.css, so every theme tints them differently. Text, Atlas, categories and
    relationship types all save the name (e.g. "teal-dark"); old saved #hex colours still display. */
-const HUES = ["red", "orange", "yellow", "lime", "green", "teal", "blue", "purple", "pink"];
-const SHADES = ["light", "", "dark", "muted"];
+const HUES = ["red", "coral", "orange", "yellow", "lime", "green", "teal", "sky", "blue", "indigo", "purple", "pink"];
+const SHADES = ["light", "", "dark"];
 const NEUTRALS = ["gray-light", "gray", "gray-dark"];
 const COLOR_NAMES = [...SHADES.flatMap((s) => HUES.map((h) => (s ? `${h}-${s}` : h))), ...NEUTRALS];
+// "muted" was removed from the picker; saved text that uses it still displays
+const OLD_NAMES = HUES.map((h) => `${h}-muted`);
 const isHexColor = (c) => /^#[0-9a-f]{6}$/i.test(c || "");
 // a saved colour (name or old #hex) as a CSS value; "" when there is none
-const cssColor = (c) => (isHexColor(c) ? c : COLOR_NAMES.includes(c) ? `var(--c-${c})` : "");
+const cssColor = (c) => (isHexColor(c) ? c : [...COLOR_NAMES, ...OLD_NAMES].includes(c) ? `var(--c-${c})` : "");
 const colorLabel = (c) => (isHexColor(c) ? "Custom" : c ? c.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()) : "Default");
 // the swatch grid; pick(name) is called with "" for the clear button
 function colorPalette(current, pick, clear) {
@@ -3016,7 +3085,7 @@ function colorPicker(current, pick, clear) {
   body();
   return d;
 }
-const colorPattern = new RegExp("(?<!\\\\)\\{(" + [...COLOR_NAMES].sort((a, b) => b.length - a.length).join("|") + "|#[0-9a-fA-F]{6}):([^{}]*)\\}");
+const colorPattern = new RegExp("(?<!\\\\)\\{(" + [...COLOR_NAMES, ...OLD_NAMES].sort((a, b) => b.length - a.length).join("|") + "|#[0-9a-fA-F]{6}):([^{}]*)\\}");
 function inline(s) {
   const colored = s.match(colorPattern);
   if (colored)
@@ -3098,13 +3167,16 @@ function md(src) {
     }
     if (i + 1 < lines.length && line.includes("|") && isSep(lines[i + 1])) {
       close();
+      const size = i && lines[i - 1].match(/^\{table ([^}]*)\}\s*$/),
+        width = Number(size && size[1].match(/width=(\d+)/)?.[1]) || 0,
+        cols = (size && size[1].match(/cols=([\d,]+)/)?.[1].split(",").map(Number)) || [];
       const head = cells(line),
         rows = [];
       i += 2;
       while (i < lines.length && lines[i].includes("|") && lines[i].trim()) rows.push(cells(lines[i++]));
       out +=
-        "<table><thead><tr>" +
-        head.map((x) => "<th>" + inline(x) + "</th>").join("") +
+        `<table${size ? ' class="sized"' : ""}${width ? ` style="width:${width}%"` : ""}><thead><tr>` +
+        head.map((x, k) => `<th${cols[k] ? ` style="width:${cols[k]}%"` : ""}>` + inline(x) + "</th>").join("") +
         "</tr></thead><tbody>" +
         rows
           .map((r) => "<tr>" + head.map((_, j) => "<td>" + inline(r[j] || "") + "</td>").join("") + "</tr>")
@@ -3136,6 +3208,7 @@ function md(src) {
     else if (q) out += "<blockquote><p>" + inline(q[1]) + "</p></blockquote>";
     else if (/^\s*(---|\*\*\*|___)\s*$/.test(line)) out += "<hr>";
     else if (/^!\[[^\]]*\]\([^\s)]+\)(\{[^}]*\})?$/.test(line.trim())) out += inline(line.trim());
+    else if (/^\{table [^}]*\}\s*$/.test(line)) {} // read together with the table below
     else if (line.trim()) out += "<p>" + inline(line) + "</p>";
     i++;
   }
@@ -3274,27 +3347,39 @@ function applyTemplate(body, tplBody) {
 }
 const NEW_TEMPLATE = ":::infobox\n{id=type1} Type: \n:::\n\n:::tabs\n::::tab Overview {id=tab1}\n::::\n::::tab Details {id=tab2}\n::::\n:::";
 let templateNames = [], tplCache = {};
+const savedTemplates = new Set(), tplFresh = {};
+// templates are stored under the category's id, which stays the same when the category is renamed
+const tplLabel = (id) => catPairs().find((c) => c[0] === id)?.[1] || (allCats().some((c) => c.id === id && c.removed) ? (BUILTIN_CATS[id] || cap(id)) + " (removed category)" : cap(id));
+// GitHub can return the old file for a while after a save, so trust our own recent save
+const freshTpl = (name) => (tplFresh[name] && Date.now() - tplFresh[name].at < 90000 ? tplFresh[name].text : null);
 const pageBody = (o) => (o.meta.template && tplCache[o.meta.template] != null ? applyTemplate(o.body, parse(tplCache[o.meta.template]).body) : o.body);
 async function loadTemplateFor(name) {
   if (!name || isTpl(cur)) return;
+  if (freshTpl(name) !== null) return void (tplCache[name] = freshTpl(name));
   try { tplCache[name] = unb64((await api("/contents/templates/" + encodeURIComponent(name) + ".md")).content); }
   catch (e) { if (CATS.includes(name)) { const t = await getTpl(name); if (t) tplCache[name] = t; } }
 }
 async function loadTemplateNames() {
   let saved = [];
   try { saved = (await api("/contents/templates")).filter((f) => f.name.endsWith(".md")).map((f) => f.name.slice(0, -3)); } catch (e) {}
-  // every category has a template, even before one is saved for it
+  savedTemplates.clear();
+  [...saved, ...Object.keys(tplFresh)].forEach((n) => savedTemplates.add(n));
+  saved = [...savedTemplates];
   templateNames = [...new Set([...CATS, ...saved])];
   fillTemplateSelect();
 }
 function fillTemplateSelect(v = $("templateProperty").value) {
-  const sel = $("templateProperty"), names = templateNames.includes(v) || !v ? templateNames : [...templateNames, v];
-  sel.replaceChildren(new Option("None", ""), ...names.map((n) => new Option(CATS.includes(n) ? cap(n) : n, n)), new Option("+ New template…", "\u0000new"));
+  const gone = new Set(allCats().filter((c) => c.removed).map((c) => c.id));
+  // removed categories are hidden, unless this page still uses that template
+  const sel = $("templateProperty"), shown = templateNames.filter((n) => n === v || !gone.has(n)),
+    names = shown.includes(v) || !v ? shown : [...shown, v];
+  sel.replaceChildren(new Option("None", ""), ...names.map((n) => new Option(tplLabel(n), n)), new Option("+ New template…", "\u0000new"));
   sel.value = v || "";
+  sel.dataset.prev = sel.value;
   $("templateEdit").hidden = !v;
 }
 const ROW_KINDS = [["text", "Text"], ["select", "Dropdown"], ["link", "Page link"], ["image", "Image"], ["audio", "Audio player"], ["heading", "Section heading"]];
-const infoTitle = () => (isTpl(cur) ? cur.slice(10) : cur) || "";
+const infoTitle = () => (isTpl(cur) ? tplLabel(cur.slice(10)) : cur) || "";
 function infoControl(kind, options, value) {
   let v;
   if (kind === "select") {
@@ -3719,7 +3804,7 @@ function colorWrap(inner, color) {
   return out + piece(inner.slice(last));
 }
 function span(n) {
-  if (n.nodeType === 3) return n.nodeValue.replace(/\u00a0/g, " ").replace(/[\\`*\[\]{]/g, "\\$&");
+  if (n.nodeType === 3) return n.nodeValue.replace(/\u200b/g, "").replace(/\u00a0/g, " ").replace(/[\\`*\[\]{]/g, "\\$&");
   if (n.nodeType !== 1) return "";
   const t = n.tagName;
   if (t === "BR") return "\n";
@@ -3829,8 +3914,12 @@ function toMd(root) {
       );
       if (rows.length) {
         const line = (r) => "| " + r.join(" | ") + " |";
+        const pct = (el) => (el.style.width.endsWith("%") ? Math.round(parseFloat(el.style.width)) : 0),
+          cols = [...n.querySelector("tr").children].map(pct),
+          width = pct(n),
+          size = width || cols.some(Boolean) ? `{table${width ? " width=" + width : ""}${cols.some(Boolean) ? " cols=" + cols.join(",") : ""}}\n` : "";
         out.push(
-          [
+          size + [
             line(rows[0]),
             line(rows[0].map(() => "---")),
             ...rows.slice(1).map((row) => line(rows[0].map((_, i) => row[i] || ""))),
@@ -4084,6 +4173,12 @@ function drawList() {
     terms = [...new Set(raw.split(/\s+/).filter(Boolean))],
     out = [];
   let total = 0;
+  // searching always uses the normal results
+  if (!terms.length && navMode === "connected") {
+    $("list").replaceChildren(...connectedNodes());
+    $("navTotal").textContent = pages.length ? `${pages.length} pages` : "";
+    return drawCollections();
+  }
   for (const [cat, label] of [...catPairs(), ["", "Other pages"]]) {
     const found = [];
     const candidates = [];
@@ -4149,6 +4244,7 @@ function drawList() {
       toggle.setAttribute("role", "button");
       toggle.tabIndex = 0;
       toggle.title = "Open " + label + " collection";
+      toggle.dataset.cat = cat;
       const collapsed = terms.length ? false : !!navCollapsed[cat];
       const arrow = document.createElement("button");
       arrow.type = "button";
@@ -4857,7 +4953,7 @@ $("editProps").onclick = () => {
   openProps(cat);
 };
 // Global, manually arranged page graph. Node coordinates live in graph-layout.json, not page Markdown.
-const REL_TYPES = { Owns: "#d97706", Operates: "#0891b2", "Member of": "#8b5cf6", "Located in": "#279b68", Opposes: "#dc4444", "Created by": "#db2777", "Works for": "#2563eb", "Related to": "#8a8f98" };
+const REL_TYPES = { Owns: "#d97706", Operates: "#0891b2", "Member of": "#8b5cf6", "Located in": "#279b68", Opposes: "#dc4444", "Created by": "#db2777", "Spoken in": "#ca8a04", "Works for": "#2563eb", "Related to": "#8a8f98" };
 const relName = (t) => Object.keys(REL_TYPES).find((k) => k.toLowerCase() === String(t).trim().toLowerCase()) || String(t).trim();
 const relColor = (t) => cssColor(REL_TYPES[relName(t)] || REL_TYPES["Related to"]);
 // "Owns", "Works for"... have a direction (A -> B); these two are mutual, so they get a plain line
@@ -4867,14 +4963,21 @@ const relDirected = (t) => !REL_UNDIRECTED.has(relName(t));
 const GT_PATH = "/contents/shared/graph-types.json";
 // shared file: { types: extra relationship types, overrides: edits to built-in ones }
 let graphShared = { types: [], overrides: {} }, graphSharedSha = null;
+const REL_ORIG = {}; // current name of a built-in type -> its original name
 const customRel = { some: (f) => graphShared.types.some(f) };
 function applyRel() {
   for (const k of Object.keys(REL_TYPES)) delete REL_TYPES[k];
-  Object.assign(REL_TYPES, REL_BASE);
+  for (const k of Object.keys(REL_ORIG)) delete REL_ORIG[k];
+  for (const [k, c] of Object.entries(REL_BASE)) {
+    const n = graphShared.overrides[k]?.name || k;
+    REL_TYPES[n] = c;
+    REL_ORIG[n] = k;
+  }
   REL_UNDIRECTED.clear();
   REL_UNDIRECTED.add("Opposes"); REL_UNDIRECTED.add("Related to");
-  for (const [k, o] of Object.entries(graphShared.overrides)) {
-    if (!REL_BASE[k]) continue;
+  for (const [orig, o] of Object.entries(graphShared.overrides)) {
+    if (!REL_BASE[orig]) continue;
+    const k = o.name || orig;
     if (o.color) REL_TYPES[k] = o.color;
     if (o.directed !== undefined) o.directed ? REL_UNDIRECTED.delete(k) : REL_UNDIRECTED.add(k);
   }
@@ -5266,12 +5369,13 @@ function graphTick() {
 }
 // form for adding a relationship type or editing an existing one
 function relTypeForm(existing, done) {
-  const base = existing && REL_BASE[existing.name] !== undefined, custom = existing && !base;
+  const orig = existing && (REL_ORIG[existing.name] || (REL_BASE[existing.name] !== undefined ? existing.name : null)),
+    base = !!orig, custom = existing && !base;
   const name = make("input"), dir = make("input"), ok = make("button", "", existing ? "Save" : "Add"), no = make("button", "", "Cancel"), form = make("div", "gr-form"), top = make("div", "gr-row"), dirLabel = make("label", "gr-dir"), btns = make("div", "gr-row");
   name.placeholder = "Type name, e.g. Rules";
   name.maxLength = 30;
   name.value = existing ? existing.name : "";
-  name.disabled = !!base; // built-in names are used by existing pages
+  name.disabled = orig === "Related to"; // the fallback type keeps its name
   let colorValue = existing ? existing.color : HUES[Math.floor(Math.random() * HUES.length)];
   const color = colorPicker(colorValue, (c) => (colorValue = c || "gray"));
   dir.type = "checkbox";
@@ -5286,14 +5390,14 @@ function relTypeForm(existing, done) {
     if (clash) return ($("graphStatus").textContent = "That type already exists");
     ok.disabled = true;
     try {
-      if (custom && n !== existing.name) {
+      if (existing && n !== existing.name) {
         // pages store the type by name, so rename it there too
         const users = pages.filter((p) => !isTpl(p) && relsOf(p).some((r) => relName(r.type) === existing.name));
         if (users.length && !confirm(`Rename "${existing.name}" to "${n}" on ${users.length} page${users.length > 1 ? "s" : ""}?`)) return (ok.disabled = false);
         for (const p of users) setProp(p, "relationships", relsOf(p).map((r) => (relName(r.type) === existing.name ? { ...r, type: n } : r)));
       }
       await saveGraphShared((d) => {
-        if (base) d.overrides[existing.name] = { color: colorValue, directed: dir.checked };
+        if (base) d.overrides[orig] = { color: colorValue, directed: dir.checked, ...(n !== orig && { name: n }) };
         else if (custom) d.types = d.types.map((t) => (t.name === existing.name ? { name: n, color: colorValue, directed: dir.checked } : t));
         else d.types.push({ name: n, color: colorValue, directed: dir.checked });
       }, "Edit relationship types");
@@ -5690,6 +5794,12 @@ async function saveDraft(automatic = false) {
   if (text !== original) {
     original = text;
     pendingSaves++;
+    if (isTpl(name)) {
+      const t = name.slice(10);
+      tplCache[t] = text;
+      tplFresh[t] = { text, at: Date.now() };
+      savedTemplates.add(t);
+    }
     if (!isTpl(name)) {
       cache[name] = { sha: base, text };
       if (!pages.includes(name)) pages = [...pages, name].sort();
@@ -6382,7 +6492,7 @@ function addRelationshipRow(type = "", target = "") {
 }
 function readRelationshipEditor() {
   return [...$("relationshipRows").querySelectorAll(".relationship-row")]
-    .map((row) => ({ type: row.children[0].value.trim(), target: row.children[1].value.trim() }))
+    .map((row) => ({ type: row.querySelector("select").value.trim(), target: row.querySelector("input").value.trim() }))
     .filter((x) => x.type && x.target);
 }
 $("addRelationship").onclick = () => {
@@ -6476,10 +6586,20 @@ $("templateProperty").onchange = async () => {
     templateNames = [...new Set([...templateNames, n])].sort();
     return (location.hash = encodeURIComponent("~template/" + n));
   }
+  const sel = $("templateProperty"), prev = sel.dataset.prev || "", name = cur;
   $("templateEdit").hidden = !v;
   if (!editing || isTpl(cur)) return;
   await loadTemplateFor(v);
-  render($("rich"), v && tplCache[v] != null ? applyTemplate(body(), parse(tplCache[v]).body) : body());
+  if (name !== cur || sel.value !== v) return; // moved on while the template was loading
+  const old = body(), tpl = v && tplCache[v] != null ? parse(tplCache[v]).body : "";
+  if (tpl.trim() && old.trim() && !confirm(`Apply the "${tplLabel(v)}" template? It will overwrite everything written on this page, including the infobox.`)) {
+    sel.value = prev;
+    $("templateEdit").hidden = !prev;
+    return;
+  }
+  sel.dataset.prev = v;
+  render($("rich"), tpl.trim() ? tpl : old);
+  if (advanced) $("advanced").value = tpl.trim() ? tpl : old;
   loadImages($("rich"));
   touched = true;
   scheduleAutosave();
@@ -6506,7 +6626,7 @@ $("cat").onchange = async () => {
   // Characters and Zones start blank, so pick their saved template for the new page
   await loadTemplateNames();
   const pick = $("templateProperty");
-  if (name === cur && ["characters", "zones"].includes(cat) && templateNames.includes(cat) && !pick.value) {
+  if (name === cur && (["characters", "zones"].includes(cat) || savedTemplates.has(cat)) && templateNames.includes(cat) && !pick.value) {
     fillTemplateSelect(cat);
     await pick.onchange();
     lastTpl = body();
@@ -6521,7 +6641,10 @@ async function open(name) {
   $("page").hidden = true;
   let text = "",
     s = null;
-  if (!isTpl(name) && cache[name]) {
+  if (isTpl(name) && freshTpl(name.slice(10)) !== null) {
+    text = freshTpl(name.slice(10));
+    s = mine[name]?.sha || (await api("/contents/" + file(name)).catch(() => null))?.sha || null;
+  } else if (!isTpl(name) && cache[name]) {
     text = cache[name].text;
     s = cache[name].sha;
   } else
@@ -6559,7 +6682,7 @@ async function open(name) {
   lastTpl = "";
   if (!isTpl(name)) syncLabel("Page loaded from GitHub.");
   if (!isTpl(name)) recordRecent(name);
-  $("title").textContent = isTpl(name) ? name.slice(10) + " template" : name;
+  $("title").textContent = isTpl(name) ? tplLabel(name.slice(10)) + " template" : name;
   showEdited();
   $("home").hidden = true;
   $("page").hidden = false;
@@ -6724,8 +6847,8 @@ function tile(label, paths, folder) {
   b.className = "tile";
   b.title = label;
   t.textContent = (folder ? "📁 " : "") + label;
+  b.classList.toggle("is-file", !folder && !paths.length);
   box.className = folder ? "four" : "";
-  if (!folder) box.style.height = "100%";
   for (const p of paths) {
     const i = document.createElement("img");
     i.alt = "";
@@ -6744,6 +6867,7 @@ const selection = () => (chosen ? [] : multi ? [...multi] : picked ? [picked] : 
 function showActions() {
   const list = selection();
   $("imgActions").hidden = !list.length;
+  $("imgRename").hidden = list.length !== 1;
   $("imgReplace").hidden = list.length !== 1 || !isImg(list[0]);
   $("imgCount").textContent = list.length > 1 ? list.length + " selected" : "";
   const folders = new Set(["images", dir]);
@@ -6839,7 +6963,8 @@ function draw() {
     .sort();
   for (const p of shown) {
     const name = p.split("/").pop(),
-      b = isImg(p) ? tile(name.replace(/\.[^.]*$/, ""), [p]) : tile((isAudio(p) ? "♪ " : "📄 ") + name, []);
+      b = isImg(p) ? tile(shortName(p), [p]) : tile((isAudio(p) ? "♪ " : "📄 ") + shortName(p) + (name.match(/\.[^.]*$/)?.[0] || ""), []);
+    b.title = name;
     if (chosen?.has(p) || multi?.has(p)) b.classList.add("sel");
     b.onclick = () => pick(p, b);
     b.draggable = !chosen;
@@ -7253,32 +7378,19 @@ $("rich").addEventListener("keydown", (e) => {
   if (e.key === " ") {
     const sel = getSelection(), n0 = sel.anchorNode;
     if (sel.rangeCount && sel.isCollapsed && n0?.nodeType === 3) {
-      const blk = n0.parentElement?.closest("p,div"),
-        mk = blk && !blk.matches(".wb-region") && rich.contains(blk) && blk.textContent === n0.nodeValue && sel.anchorOffset === n0.nodeValue.length && blk.textContent.match(/^(#{1,4}|>|[-*]|\d+\.)$/);
+      let blk = n0.parentElement?.closest("p,div");
+      const typed = n0.nodeValue.replace(/\u200b/g, ""),
+        bare = blk && (blk === rich || blk.matches(".wb-region")), // text not in a paragraph yet
+        mk = blk && rich.contains(blk) && (bare ? !n0.previousSibling || n0.previousSibling.nodeName === "BR" : blk.textContent === n0.nodeValue) && sel.anchorOffset === n0.nodeValue.length && typed.match(/^(#{1,4}|>|[-*]|\d+\.)$/);
       if (mk) {
         e.preventDefault();
+        if (bare) {
+          // never replace the editor itself: give the line its own paragraph first
+          blk = document.createElement("p");
+          n0.replaceWith(blk);
+          blk.append(n0);
+        }
         blockShortcut(blk, mk[1]);
-        return;
-      }
-    }
-    if (sel.rangeCount && sel.isCollapsed && sel.anchorNode?.nodeType === 3) {
-      const node = sel.anchorNode,
-        before = node.nodeValue.slice(0, sel.anchorOffset),
-        m = before.match(/(\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`)$/);
-      if (m) {
-        e.preventDefault();
-        const r = document.createRange();
-        r.setStart(node, sel.anchorOffset - m[0].length);
-        r.setEnd(node, sel.anchorOffset);
-        sel.removeAllRanges();
-        sel.addRange(r);
-        const html = m[2]
-          ? "<strong>" + esc(m[2]) + "</strong>"
-          : m[3]
-            ? "<em>" + esc(m[3]) + "</em>"
-            : "<code>" + esc(m[4]) + "</code>";
-        document.execCommand("insertHTML", false, html + "&nbsp;");
-        touched = true;
         return;
       }
     }
@@ -7288,7 +7400,7 @@ $("rich").addEventListener("keydown", (e) => {
     if (sel.rangeCount && sel.isCollapsed) {
       let node = sel.anchorNode;
       const block = node?.nodeType === 1 ? node.closest("p,div") : node?.parentElement?.closest("p,div");
-      if (block && rich.contains(block)) {
+      if (block && block !== rich && !block.matches(".wb-region") && rich.contains(block)) {
         const txt = block.textContent || "",
           m = txt.match(/^(#{1,4}|>|[-*]|\d+\.)\s$/);
         if (m) {
@@ -7519,6 +7631,42 @@ function showHome() {
   loadChecklist();
   say("");
 }
+// inline Markdown turns into formatting the moment the closing character is typed
+const LIVE_MD = [
+  [/\*\*([^*]+)\*\*$/, (m) => `<strong>${esc(m[1])}</strong>`],
+  [/(?<![*\\\w])\*([^*\s](?:[^*]*[^*\s])?)\*$/, (m) => `<em>${esc(m[1])}</em>`],
+  [/~~([^~]+)~~$/, (m) => `<s>${esc(m[1])}</s>`],
+  [/`([^`]+)`$/, (m) => `<code>${esc(m[1])}</code>`],
+  [/\[([^\[\]]+)\]\((https?:\/\/[^\s)]+)\)$/, (m) => `<a href="${esc(m[2])}">${esc(m[1])}</a>`],
+  [colorPattern, (m) => inline(m[0])],
+];
+rich.addEventListener("input", (e) => {
+  if (e.inputType !== "insertText" || !/[*~`)}\-]$/.test(e.data || "") || e.target.closest("input,textarea")) return;
+  const sel = getSelection(), node = sel.anchorNode;
+  if (!sel.isCollapsed || node?.nodeType !== 3 || node.parentElement.closest("code,pre")) return;
+  const before = node.nodeValue.slice(0, sel.anchorOffset);
+  let start, html;
+  if (before.replace(/\u200b/g, "") === "---" && node.parentElement.tagName === "P" && node.parentElement.textContent === node.nodeValue) {
+    start = 0;
+    html = "<hr><p><br></p>";
+  } else
+    for (const [pattern, build] of LIVE_MD) {
+      const m = before.match(pattern);
+      if (!m || m.index + m[0].length !== before.length) continue;
+      start = m.index;
+      html = build(m) + "&#8203;"; // the invisible character keeps the next typing unformatted
+      break;
+    }
+  if (html === undefined) return;
+  const r = document.createRange();
+  r.setStart(node, start);
+  r.setEnd(node, sel.anchorOffset);
+  sel.removeAllRanges();
+  sel.addRange(r);
+  document.execCommand("insertHTML", false, html);
+  touched = true;
+  scheduleAutosave();
+});
 /* Shared checklist: each change is replayed on the newest copy from GitHub, so 3 people don't overwrite each other */
 const CHECK_PATH = "/contents/shared/checklist.json";
 let checks = [],
@@ -8086,7 +8234,23 @@ $("tableTools").onclick = (e) => {
   const row = cell.parentElement,
     table = cell.closest("table"),
     col = cell.cellIndex;
-  if (action === "row") {
+  if (action === "rowabove") {
+    const fresh = newRow(row.cells.length);
+    if (row.parentElement.tagName === "THEAD") return say("The heading row stays on top.");
+    row.before(fresh);
+    caretIn(fresh.cells[col]);
+  } else if (action === "colleft") {
+    for (const tr of table.rows) {
+      const fresh = document.createElement(tr.cells[0].tagName);
+      fresh.innerHTML = "<br>";
+      tr.cells[col].before(fresh);
+    }
+    caretIn(row.cells[col]);
+  } else if (action === "widths") {
+    table.classList.remove("sized");
+    table.style.width = "";
+    for (const c of table.rows[0].cells) c.style.width = "";
+  } else if (action === "row") {
     const fresh = newRow(row.cells.length);
     if (row.parentElement.tagName === "THEAD") (table.tBodies[0] || table.createTBody()).prepend(fresh);
     else row.after(fresh);
@@ -8332,6 +8496,130 @@ $("forgetKey").onclick = () => {
   lock(true);
   say("Saved key forgotten. Paste a key to reconnect.");
 };
+
+/* Drag a column line to resize columns, the right edge for the table's width, the bottom edge to add or remove rows */
+function tableEdge(e) {
+  const cell = e.target.closest?.("td,th");
+  if (!cell || !$("rich").contains(cell)) return null;
+  const table = cell.closest("table"), box = cell.getBoundingClientRect(), row = cell.parentElement;
+  let i = cell.cellIndex;
+  if (box.right - e.clientX <= 7) return { table, i, type: i === row.cells.length - 1 ? "width" : "col" };
+  if (e.clientX - box.left <= 7 && i) return { table, i: i - 1, type: "col" };
+  if (box.bottom - e.clientY <= 7 && row === table.rows[table.rows.length - 1]) return { table, i, type: "rows" };
+  return null;
+}
+let tableDrag = null;
+$("rich").addEventListener("pointerdown", (e) => {
+  const edge = !e.button && tableEdge(e);
+  if (!edge) return;
+  e.preventDefault();
+  const { table } = edge, total = table.offsetWidth, heads = [...table.rows[0].cells];
+  const widths = heads.map((c) => (c.offsetWidth / total) * 100);
+  tableDrag = { ...edge, x: e.clientX, y: e.clientY, total, full: table.parentElement.clientWidth, widths, heads, rows: table.rows.length, rowHeight: table.rows[table.rows.length - 1].offsetHeight || 36 };
+  $("rich").setPointerCapture(e.pointerId);
+});
+$("rich").addEventListener("pointermove", (e) => {
+  if (!tableDrag) {
+    const edge = tableEdge(e);
+    $("rich").style.cursor = !edge ? "" : edge.type === "rows" ? "row-resize" : "col-resize";
+    return;
+  }
+  const d = tableDrag, dx = e.clientX - d.x;
+  if (d.type === "rows") {
+    const want = Math.max(2, d.rows + Math.round((e.clientY - d.y) / d.rowHeight));
+    while (d.table.rows.length < want) (d.table.tBodies[0] || d.table.createTBody()).append(newRow(d.heads.length));
+    while (d.table.rows.length > want) {
+      const last = d.table.rows[d.table.rows.length - 1];
+      if (last.textContent.trim() || last.querySelector("img")) break; // never drag away anything written
+      last.remove();
+    }
+  } else {
+    if (!d.table.classList.contains("sized")) d.heads.forEach((c, k) => (c.style.width = d.widths[k] + "%"));
+    d.table.classList.add("sized");
+    if (d.type === "width") d.table.style.width = Math.round(Math.max(20, Math.min(100, ((d.total + dx) / d.full) * 100))) + "%";
+    else {
+      const pair = d.widths[d.i] + d.widths[d.i + 1],
+        left = Math.max(5, Math.min(pair - 5, d.widths[d.i] + (dx / d.total) * 100));
+      d.heads[d.i].style.width = left + "%";
+      d.heads[d.i + 1].style.width = pair - left + "%";
+    }
+  }
+  d.changed = true;
+});
+for (const type of ["pointerup", "pointercancel"])
+  $("rich").addEventListener(type, () => {
+    if (tableDrag?.changed) edited_();
+    tableDrag = null;
+  });
+
+/* Right-click menu in the editor (Shift + right-click gives the browser's own menu) */
+const editMenu = make("div", "edit-menu");
+editMenu.hidden = true;
+document.body.append(editMenu);
+const closeEditMenu = () => (editMenu.hidden = true);
+editMenu.onmousedown = (e) => e.preventDefault(); // keeps the selection
+$("rich").addEventListener("contextmenu", (e) => {
+  if (e.shiftKey || e.target.closest("input,textarea,select,figure.wiki-image,.wiki-gallery")) return closeEditMenu();
+  e.preventDefault();
+  const sel = getSelection();
+  let at = sel.rangeCount ? sel.getRangeAt(0) : null;
+  const inSelection = at && !at.collapsed && at.intersectsNode(e.target) && $("rich").contains(at.commonAncestorContainer);
+  if (!inSelection) {
+    const point = document.caretRangeFromPoint?.(e.clientX, e.clientY);
+    const cell = e.target.closest("td,th");
+    if (point && (!cell || cell.contains(point.startContainer))) {
+      sel.removeAllRanges();
+      sel.addRange(point);
+    } else if (cell) caretIn(cell, true);
+  }
+  const picked = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+  const restore = () => {
+    if (!picked) return;
+    sel.removeAllRanges();
+    sel.addRange(picked);
+  };
+  const group = (...items) => {
+    const row = make("div", "em-row");
+    for (const [label, run] of items) {
+      const b = make("button", "", label);
+      b.type = "button";
+      b.onclick = () => {
+        restore();
+        run();
+        closeEditMenu();
+      };
+      row.append(b);
+    }
+    return row;
+  };
+  const press = (selector) => () => $("bar").querySelector(selector).click();
+  editMenu.replaceChildren(
+    group(["Bold", press('[data-c="bold"]')], ["Italic", press('[data-c="italic"]')], ["Strike", press('[data-c="strikeThrough"]')], ["Clear format", press('[data-c="removeFormat"]')]),
+    group(["Heading", press('[data-b="h2"]')], ["Subheading", press('[data-b="h3"]')], ["Small heading", press('[data-b="h4"]')], ["Normal", press('[data-b="p"]')]),
+    colorPalette("", (name) => {
+      restore();
+      if (picked && !picked.collapsed) {
+        paint(picked, name);
+        edited_();
+      } else say("Select some text first.");
+      closeEditMenu();
+    }, "Default colour"),
+  );
+  if (e.target.closest("td,th")) {
+    const table = (t) => () => $("tableTools").querySelector(`[data-t="${t}"]`).click();
+    const extra = (t) => () => $("tableTools").onclick({ target: { dataset: { t } } });
+    editMenu.append(
+      group(["Row above", extra("rowabove")], ["Row below", table("row")], ["Column left", extra("colleft")], ["Column right", table("col")]),
+      group(["Delete row", table("delrow")], ["Delete column", table("delcol")], ["Delete table", table("deltable")], ["Reset widths", extra("widths")]),
+    );
+  }
+  editMenu.hidden = false;
+  editMenu.style.left = Math.max(8, Math.min(e.clientX, innerWidth - editMenu.offsetWidth - 8)) + "px";
+  editMenu.style.top = Math.max(8, Math.min(e.clientY, innerHeight - editMenu.offsetHeight - 8)) + "px";
+});
+document.addEventListener("pointerdown", (e) => !editMenu.contains(e.target) && closeEditMenu());
+document.addEventListener("keydown", (e) => e.key === "Escape" && closeEditMenu(), true);
+window.addEventListener("hashchange", closeEditMenu);
 /* Page types: templates made in the app and shared through types.json */
 const KINDS = [["short", "Short text"], ["long", "Long text"], ["choice", "Dropdown"], ["multi", "List (comma separated)"], ["page", "Link to a page"], ["image", "Image"]];
 const fact = (label, kind = "short", options = "") => ({ id: label.toLowerCase().replace(/\W+/g, "_"), label, kind, options });
@@ -8789,6 +9077,21 @@ $("replaceFile").onchange = () => {
   );
 };
 
+// the upload stamp on the end of a file name is noise to people, so it is not shown
+function shortName(p) {
+  return p.split("/").pop().replace(/\.[^.]*$/, "").replace(/-(?=[a-z]*\d)[0-9a-z]{8}$/, "");
+}
+$("imgRename").onclick = () => {
+  const old = selection()[0];
+  if (!old) return;
+  const n = (prompt("New file name", shortName(old)) || "").trim().replace(/[^\p{L}\p{N}_-]+/gu, "-").slice(0, 60);
+  if (!n || n === shortName(old)) return;
+  const to = old.slice(0, old.lastIndexOf("/") + 1) + n + (old.match(/\.[^./]*$/)?.[0] || "");
+  changeImages([old], "Rename " + old.split("/").pop(), async () => ({ moves: new Map([[old, to]]) }), (used) => {
+    const warning = busyWarning(used);
+    return !warning || confirm("Rename anyway?" + warning);
+  });
+};
 /* Who else is editing. Each open editor leaves a small marker on GitHub (a ref, so no commits
    and nothing in the history). It is refreshed while editing and ignored after a few minutes. */
 const SESSION = Math.random().toString(36).slice(2, 8),
@@ -9758,4 +10061,258 @@ function atlasPicked(p) { return window.atlasSetImage(p); }
   const closer = new MutationObserver((m) => { if (!$("atlas").hidden && m.some((r) => !r.target.hidden)) $("atlas").hidden = true; });
   views.forEach((id) => id !== "atlas" && closer.observe($(id), { attributes: true, attributeFilter: ["hidden"] }));
 })();
+/* ---- Sidebar "Connected" view: a tree built from relationships (and subpages / zone). ---- */
+var navMode = "categories";
+try { navMode = localStorage.getItem("retrograde-nav-mode") || "categories"; } catch (e) {}
+var navShut = new Set();
+var NEST_UP = new Set(["Located in", "Works for", "Member of", "Spoken in"]); // this page sits inside the target
+var NEST_HOLD = new Set(["Operates", "Owns"]); // inside the target if it is a place, otherwise the other way round
+function connectedTree() {
+  const byName = new Map();
+  for (const n of pages) for (const a of parse(cache[n]?.text || "").meta.aliases || []) byName.set(a.toLowerCase(), n);
+  for (const n of pages) byName.set(n.toLowerCase(), n);
+  const find = (t) => byName.get(String(t || "").replace(/^\[\[|(\|[^\]]*)?\]\]$/g, "").trim().toLowerCase());
+  const isPlace = (n) => {
+    const cat = parse(cache[n]?.text || "").cat;
+    return /zone|location|region|countr|area|cit/i.test(cat + " " + (catPairs().find((c) => c[0] === cat)?.[1] || ""));
+  };
+  const up = new Map(); // child -> Map(parent -> why)
+  const link = (child, parent, why) => {
+    if (!child || !parent || child === parent) return;
+    if (!up.has(child)) up.set(child, new Map());
+    if (!up.get(child).has(parent)) up.get(child).set(parent, why);
+  };
+  for (const n of pages) {
+    const meta = parse(cache[n]?.text || "").meta;
+    for (const r of meta.relationships || []) {
+      const shown = relName(r.type), type = REL_ORIG[shown] || shown, t = find(r.target);
+      if (NEST_UP.has(type) || (NEST_HOLD.has(type) && t && isPlace(t))) link(n, t, shown);
+      else if (NEST_HOLD.has(type)) link(t, n, shown);
+    }
+    link(n, find(meta.parent), "Subpage");
+    link(n, find(meta.zone), "Zone");
+  }
+  const above = (from, goal, seen = new Set()) =>
+    [...(up.get(from)?.keys() || [])].some((p) => p === goal || (!seen.has(p) && above(p, goal, seen.add(p))));
+  const kids = new Map(), top = new Set();
+  for (const [child, parents] of up) {
+    const all = [...parents.keys()];
+    // most specific spot only: skip a parent that another parent is already inside
+    const keep = all.filter((p) => !all.some((q) => q !== p && above(q, p) && !above(p, q)));
+    for (const p of keep) {
+      if (!kids.has(p)) kids.set(p, []);
+      kids.get(p).push([child, parents.get(p)]);
+    }
+  }
+  for (const p of kids.keys()) if (!up.has(p)) top.add(p);
+  // pages that only point at each other in a loop still need a way in
+  const reached = new Set(), walk = (n) => { if (!reached.has(n)) { reached.add(n); (kids.get(n) || []).forEach(([c]) => walk(c)); } };
+  top.forEach(walk);
+  for (const p of kids.keys()) if (!reached.has(p)) { top.add(p); walk(p); }
+  const roots = [...top].sort((a, b) => isPlace(b) - isPlace(a) || a.localeCompare(b));
+  return { roots, kids, loose: pages.filter((p) => !isTpl(p) && !reached.has(p)).length };
+}
+function connectedNodes() {
+  const { roots, kids, loose } = connectedTree();
+  const kidsOf = (name, path) => (kids.get(name) || []).filter(([c]) => !path.includes(c)).sort((x, y) => x[0].localeCompare(y[0]));
+  // the same markup as the Categories view, so both look alike
+  const chevron = (cls, key, name) => {
+    const t = make("button", cls, navShut.has(key) ? "▸" : "▾");
+    t.type = "button";
+    t.setAttribute("aria-expanded", String(!navShut.has(key)));
+    t.setAttribute("aria-label", (navShut.has(key) ? "Expand " : "Collapse ") + name);
+    t.onclick = (e) => { e.stopPropagation(); navShut.has(key) ? navShut.delete(key) : navShut.add(key); drawList(); };
+    return t;
+  };
+  const link = (name, why) => {
+    const a = make("a", route() === name ? "active" : "");
+    a.href = "#" + encodeURIComponent(name);
+    if (why) a.title = why;
+    const pic = pageNavIcon(name);
+    if (pic) a.append(pic);
+    a.append(name);
+    return a;
+  };
+  const node = (name, why, path) => {
+    const wrap = make("div"), row = make("div", "nav-row"), here = [...path, name], key = here.join("/"), children = kidsOf(name, here);
+    wrap.append(row);
+    row.append(children.length ? chevron("nav-twist", key, name) : make("span", "nav-gap"), link(name, why));
+    if (children.length && !navShut.has(key)) {
+      const box = make("div", "nav-sub");
+      box.append(...children.map(([c, w]) => node(c, w, here)));
+      wrap.append(box);
+    }
+    return wrap;
+  };
+  // top level is the category of each tree's first page: Society > Religions > its pages
+  const catOf = (n) => { const c = parse(cache[n]?.text || "").cat; return CATS.includes(c) ? c : ""; };
+  const out = [];
+  for (const [cat, label] of [...catPairs(), ["", "Other pages"]]) {
+    const mine = roots.filter((r) => catOf(r) === cat);
+    if (!mine.length) continue;
+    const section = make("section", "nav-category"), head = make("div", "nav-category-head"), box = make("div", "nav-pages");
+    const key = "cat:" + cat, icon = typeOf(cat)?.icon, color = typeColor(cat);
+    head.setAttribute("role", "button");
+    head.tabIndex = 0;
+    head.title = "Open " + label + " collection";
+    head.dataset.cat = cat;
+    head.append(chevron("nav-chevron", key, label));
+    if (icon && ICONS[icon]) head.append(navIcon(icon, color));
+    else if (color) {
+      const dot = make("span", "nav-dot");
+      dot.style.background = color;
+      head.append(dot);
+    }
+    const inside = new Set(), count = (n, path) => { inside.add(n); kidsOf(n, path).forEach(([c]) => { if (!path.includes(c)) count(c, [...path, c]); }); };
+    mine.forEach((r) => count(r, [r]));
+    head.append(make("span", "nav-category-label", label), make("span", "nav-count", String(inside.size)));
+    head.onclick = () => showCategoryCollection(cat, label);
+    head.onkeydown = (e) => {
+      if (e.target === head && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); head.onclick(); }
+    };
+    box.hidden = navShut.has(key);
+    box.append(...mine.map((r) => node(r, "", [])));
+    section.append(head, box);
+    out.push(section);
+  }
+  if (!out.length) out.push(make("div", "nav-empty", "Nothing is connected yet. Add a relationship such as “Located in” to a page."));
+  else if (loose) out.push(make("div", "nav-empty", `${loose} unconnected page${loose === 1 ? " is" : "s are"} in Categories.`));
+  return out;
+}
+{
+  const bar = make("div", "nav-mode");
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Sidebar view");
+  for (const [id, label] of [["categories", "Categories"], ["connected", "Connected"]]) {
+    const b = make("button", "", label);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(navMode === id));
+    b.onclick = () => {
+      navMode = id;
+      try { localStorage.setItem("retrograde-nav-mode", id); } catch (e) {}
+      [...bar.children].forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      drawList();
+    };
+    bar.append(b);
+  }
+  $("list").before(bar);
+}
+/* ---- Slimmer chrome: moves existing buttons, so their behaviour is unchanged. ---- */
+{
+  // Notepad lives under More
+  const more = document.querySelector(".nav-more");
+  more.querySelector("summary").after($("notepadButton"));
+  // the four text styles fold into one "Style" menu
+  const styles = make("details"), sum = make("summary", "", "Style ▾"), list = make("div");
+  styles.id = "styleTools";
+  list.append(...document.querySelectorAll("#barMain > button[data-b]"));
+  styles.append(sum, list);
+  $("barMain").prepend(styles);
+  sum.onmousedown = list.onmousedown = (e) => e.preventDefault(); // keep the text selection
+  list.addEventListener("click", () => (styles.open = false));
+  document.addEventListener("click", (e) => { if (!styles.contains(e.target)) styles.open = false; });
+  $("navTotal").parentElement.classList.add("nav-total-row");
+}
+/* ---- Right-click menus (Shift + right-click keeps the browser's own) and the Settings window. ---- */
+{
+  const menu = make("div", "ctx-menu");
+  menu.hidden = true;
+  menu.setAttribute("role", "menu");
+  document.body.append(menu);
+  const close = () => (menu.hidden = true);
+  const show = (e, items) => {
+    e.preventDefault();
+    menu.replaceChildren(...items.map(([label, run]) => {
+      const b = make("button", "", label);
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      b.onclick = () => { close(); run(); };
+      return b;
+    }));
+    menu.hidden = false;
+    menu.style.left = Math.max(8, Math.min(e.clientX, innerWidth - menu.offsetWidth - 8)) + "px";
+    menu.style.top = Math.max(8, Math.min(e.clientY, innerHeight - menu.offsetHeight - 8)) + "px";
+  };
+  const go = (n) => (location.hash = encodeURIComponent(n));
+  const subpage = (parent) => {
+    const n = (prompt(`Name for the new subpage of "${parent}"`) || "").trim();
+    if (!n) return;
+    if (!okName(n)) return say("Names cannot contain / \\ [ ] | or start with ~");
+    if (pages.includes(n)) return say("A page with that name already exists.");
+    pendingParent = parent;
+    go(n);
+  };
+  // rename and trash work on the open page, so open it first
+  const onPage = (name, id, tries = 40) => {
+    go(name);
+    const wait = (left) => {
+      if (cur === name && !editing && !$(id).hidden) return $(id).click();
+      if (left) setTimeout(() => wait(left - 1), 100);
+    };
+    wait(tries);
+  };
+  const copy = (text) => navigator.clipboard.writeText(text).then(() => say("Copied " + text), () => say("Could not copy"));
+  const pageItems = (name) => [
+    ["Open", () => go(name)],
+    ["Open in new tab", () => window.open("#" + encodeURIComponent(name))],
+    ["New subpage", () => subpage(name)],
+    ["Copy [[link]]", () => copy(`[[${name}]]`)],
+    ...(pages.includes(name) ? [["Rename", () => onPage(name, "rename")], ["Move to trash", () => onPage(name, "trash")]] : []),
+  ];
+  document.addEventListener("contextmenu", (e) => {
+    close();
+    if (e.shiftKey || e.target.closest("input,textarea,select,[contenteditable=true],#graph,#atlas,img")) return;
+    const link = e.target.closest('#list a[href^="#"], #view a[href^="#"], #subpages a[href^="#"]');
+    if (link) return show(e, pageItems(decodeURIComponent(link.getAttribute("href").slice(1))));
+    const head = e.target.closest(".nav-category-head[data-cat]");
+    if (head) {
+      const cat = head.dataset.cat;
+      return show(e, [["New page here", () => newIn(cat)], ["Open collection", () => head.click()]]);
+    }
+    if (e.target.closest("#list, .nav-mode")) return show(e, [["New page", () => $("new").click()]]);
+    if (e.target.closest("#page") && cur && !editing && !isTpl(cur) && String(getSelection()) === "")
+      return show(e, [["Edit page", () => $("edit").click()], ["New subpage", () => subpage(cur)], ["Copy [[link]]", () => copy(`[[${cur}]]`)]]);
+  });
+  document.addEventListener("click", close);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  addEventListener("scroll", close, true);
+  addEventListener("hashchange", close);
+
+  // Settings are per browser, so each writer can choose their own
+  const KEY = "retrograde-display";
+  const OPTIONS = {
+    size: ["Page text size", [["0.9", "Small"], ["1", "Default"], ["1.15", "Large"], ["1.3", "Extra large"]], "1"],
+    width: ["Page width", [["720px", "Narrow"], ["900px", "Medium"], ["1200px", "Default"], ["none", "Full"]], "1200px"],
+    line: ["Line spacing", [["1.4", "Compact"], ["1.6", "Default"], ["1.9", "Relaxed"]], "1.6"],
+    side: ["Sidebar text size", [["0.9", "Small"], ["1", "Default"], ["1.15", "Large"]], "1"],
+  };
+  let prefs = {};
+  try { prefs = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const apply = () => {
+    for (const [k, [, , def]] of Object.entries(OPTIONS)) document.documentElement.style.setProperty("--set-" + k, prefs[k] || def);
+  };
+  apply();
+  const dialog = make("dialog", "set-dialog");
+  dialog.append(make("h2", "", "Settings"));
+  for (const [k, [label, choices, def]] of Object.entries(OPTIONS)) {
+    const row = make("label", "", label), sel = make("select");
+    for (const [v, text] of choices) sel.add(new Option(text, v));
+    sel.value = prefs[k] || def;
+    sel.onchange = () => {
+      prefs[k] = sel.value;
+      try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {}
+      apply();
+    };
+    row.append(sel);
+    dialog.append(row);
+  }
+  const connect = make("button", "", "GitHub connection…"), done = make("button", "", "Done");
+  connect.type = done.type = "button";
+  const openConnect = $("setup").onclick;
+  connect.onclick = () => { dialog.close(); openConnect(); };
+  done.onclick = () => dialog.close();
+  dialog.append(connect, done);
+  document.body.append(dialog);
+  $("setup").onclick = () => dialog.showModal();
+}
 </script></body></html>
