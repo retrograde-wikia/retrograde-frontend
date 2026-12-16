@@ -2219,23 +2219,106 @@ main:has(#characterView:not([hidden])){max-width:1180px}
 #peek strong, #peek small { display: block; }
 #peek small { font-size: 16px; color: var(--muted); }
 #peek p { margin: 6px 0 0; }
-#graphWorld .graph-node text { font-size: calc(16px * var(--k, 1)); }
-#graph #graphCanvas { height: 70vh; min-height: 420px; max-height: none; }
-#graph #graphSvg { height: 100%; min-height: 0; max-height: none; width: 100%; }
+#graphWorld .graph-node text { font-size: calc(16px * var(--ts, 1)); }
+/* graph: the canvas is the whole screen, controls float on top (like the atlas) */
+main:has(> #graph:not([hidden])),main:has(> #atlas:not([hidden])){max-width:none;padding:0}
+main:has(> #graph:not([hidden])) > .topbar,main:has(> #atlas:not([hidden])) > .topbar{margin:0;padding:0 16px}
+#graph{height:calc(100dvh - 56px);min-height:460px;gap:0}
+#graphStatus{position:absolute;left:14px;bottom:18px;max-width:30%;color:var(--muted);font-size:.9rem;pointer-events:none}
+#graph #graphCanvas{position:relative;flex:1;height:auto;min-height:0;max-height:none;border:0;border-top:1px solid var(--line);border-radius:0;overflow:hidden}
+#graph #graphSvg{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none}
+.gr-ui{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px #0005;cursor:default}
+#graphFind{left:12px;top:12px;display:flex;gap:6px;padding:6px}
+#graphFind input,#graphFind select{margin:0;width:auto;min-width:0}
+#graphSide{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-height:calc(100% - 90px);overflow:auto;pointer-events:none}
+#graphSide .gr-ui{position:static;padding:8px 10px;pointer-events:auto}
+#graphSide details[open]{width:230px;box-sizing:border-box}
+#graphSide summary{cursor:pointer;color:var(--muted)}
+#graph .gr-chip{display:flex;align-items:center}
+#graph .gr-chip > button:first-child{flex:1}
+#graph .gr-x{margin:0;padding:0 6px;border:0;background:none;color:var(--muted)}
+#graph .gr-add{margin:4px 0 0;border:0;background:none;color:var(--accent);text-align:left;padding:2px 4px}
+#graph .gr-form{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+#graph .gr-row{display:flex;gap:6px}
+#graph .gr-row input[type=text],#graph .gr-row input:not([type]){flex:1;min-width:0;margin:0}
+#graph .gr-dir,#graph .gs-check{display:flex;align-items:center;gap:6px;color:var(--muted)}
+#graph .gr-dir input,#graph .gs-check input{margin:0;width:auto}
+#graphSettingsBody h4{margin:12px 0 4px;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+#graphSettingsBody .gs-row{display:block;margin:6px 0}
+#graphSettingsBody .gs-line{display:flex;align-items:center;gap:10px}
+#graphSettingsBody .gs-val{width:3.2em;color:var(--muted);font-variant-numeric:tabular-nums}
+#graphSettingsBody input[type=range]{flex:1;min-width:0;margin:0;width:auto}
+#graphSettingsBody .gs-check{margin:6px 0}
+#graphSettingsBody > button{margin:10px 0 0;width:100%}
+#graphWorld .graph-node.gone{display:none}
+.nav-ic{display:inline-flex;width:1.1em;height:1.1em;margin-right:6px;flex:none;vertical-align:-.18em}
+.nav-ic svg{width:100%;height:100%}
+.nav-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;flex:none}
+.nav-category-head .nav-ic,.nav-category-head .nav-dot{align-self:center}
+.ct-style{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px 14px;margin:12px 0}
+.ct-style>span{padding-top:6px}
+.ct-style button{margin:0}
+.ct-style .ic-btn{display:inline-flex;align-items:center;gap:6px;margin:0}
+.ct-style .ic-btn svg{width:18px;height:18px}
+#graphWorld.labels .graph-edge.relationship text{display:block}
+#graphWorld.no-arrows .graph-edge path{display:none}
+#graph #graphFilter .graph-legend{flex-direction:column;align-items:stretch;gap:4px;margin:8px 0 0}
+#graph #graphFilter .graph-legend button{justify-content:flex-start;border:0;background:none;padding:2px 4px}
+#graphBar{left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center}
+#graphBar button,#graphZoom button{margin:0}
+#graphZoom{right:12px;bottom:14px;display:flex;gap:4px;padding:4px}
+#graphRel{left:50%;bottom:74px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px;margin:0;width:max-content;max-width:calc(100% - 24px)}
+#graphRel[hidden]{display:none}
+#graphRel .relationship-suggestions{top:auto;bottom:100%}
+@media (max-width:760px){#graphFind{right:12px}#graphFind input{flex:1}#graphFind select{max-width:42%}#graphSide{top:64px}#graphZoom{bottom:76px}}
 
 /* text colours (set in the editor as {red:text}) */
-:root{--c-red:#c62828;--c-orange:#d86a00;--c-yellow:#a67c00;--c-green:#2e7d32;--c-blue:#1565c0;--c-purple:#7b3fc4;--c-pink:#c2185b;}
-:root:is([data-theme="dark"],[data-theme="mocha"],[data-theme="cocoa"],[data-theme="maroon"]){--c-red:#ff7b7b;--c-orange:#ffa04d;--c-yellow:#f2cc4d;--c-green:#6fd48b;--c-blue:#6cb4ff;--c-purple:#c39bff;--c-pink:#ff8fc0;}
+/* Colour palette: 9 hues in light and dark versions, then 3 shades of each made from the theme itself (--bg, --fg, --muted),
+   so a cream theme gives creamy lights, a plum theme gives plum-grey muted tones, and so on. */
+:root{--c-red:#d32f2f;--c-orange:#ef6c00;--c-yellow:#d4a000;--c-lime:#6a9a1f;--c-green:#1f8a4c;--c-teal:#0f9aa8;--c-blue:#1e6fe0;--c-purple:#8a46e0;--c-pink:#ec2f8f;--pal-hi:var(--bg);--pal-lo:var(--fg)}
+:root:is([data-theme="dark"],[data-theme="mocha"],[data-theme="cocoa"],[data-theme="maroon"]){--c-red:#ff6b6b;--c-orange:#ffa23a;--c-yellow:#ffd23f;--c-lime:#b5e55a;--c-green:#4ddb86;--c-teal:#3fe0cf;--c-blue:#5aa9ff;--c-purple:#b98cff;--c-pink:#ff6fb5;--pal-hi:var(--fg);--pal-lo:var(--bg)}
+:root{--c-red-light:oklch(from var(--c-red) calc(l + .17) calc(c * .75) h);--c-red-dark:oklch(from var(--c-red) calc(l - .2) c h);--c-red-muted:oklch(from var(--c-red) l calc(c * .4) h);--c-orange-light:oklch(from var(--c-orange) calc(l + .17) calc(c * .75) h);--c-orange-dark:oklch(from var(--c-orange) calc(l - .2) c h);--c-orange-muted:oklch(from var(--c-orange) l calc(c * .4) h);--c-yellow-light:oklch(from var(--c-yellow) calc(l + .17) calc(c * .75) h);--c-yellow-dark:oklch(from var(--c-yellow) calc(l - .2) c h);--c-yellow-muted:oklch(from var(--c-yellow) l calc(c * .4) h);--c-lime-light:oklch(from var(--c-lime) calc(l + .17) calc(c * .75) h);--c-lime-dark:oklch(from var(--c-lime) calc(l - .2) c h);--c-lime-muted:oklch(from var(--c-lime) l calc(c * .4) h);--c-green-light:oklch(from var(--c-green) calc(l + .17) calc(c * .75) h);--c-green-dark:oklch(from var(--c-green) calc(l - .2) c h);--c-green-muted:oklch(from var(--c-green) l calc(c * .4) h);--c-teal-light:oklch(from var(--c-teal) calc(l + .17) calc(c * .75) h);--c-teal-dark:oklch(from var(--c-teal) calc(l - .2) c h);--c-teal-muted:oklch(from var(--c-teal) l calc(c * .4) h);--c-blue-light:oklch(from var(--c-blue) calc(l + .17) calc(c * .75) h);--c-blue-dark:oklch(from var(--c-blue) calc(l - .2) c h);--c-blue-muted:oklch(from var(--c-blue) l calc(c * .4) h);--c-purple-light:oklch(from var(--c-purple) calc(l + .17) calc(c * .75) h);--c-purple-dark:oklch(from var(--c-purple) calc(l - .2) c h);--c-purple-muted:oklch(from var(--c-purple) l calc(c * .4) h);--c-pink-light:oklch(from var(--c-pink) calc(l + .17) calc(c * .75) h);--c-pink-dark:oklch(from var(--c-pink) calc(l - .2) c h);--c-pink-muted:oklch(from var(--c-pink) l calc(c * .4) h);--c-gray-light:color-mix(in srgb,var(--muted) 45%,var(--pal-hi));--c-gray:var(--muted);--c-gray-dark:color-mix(in srgb,var(--muted) 45%,var(--pal-lo))}
+.c-red-light{color:var(--c-red-light)}
+.c-orange-light{color:var(--c-orange-light)}
+.c-yellow-light{color:var(--c-yellow-light)}
+.c-green-light{color:var(--c-green-light)}
+.c-teal-light{color:var(--c-teal-light)}
+.c-blue-light{color:var(--c-blue-light)}
+.c-purple-light{color:var(--c-purple-light)}
+.c-pink-light{color:var(--c-pink-light)}
 .c-red{color:var(--c-red)}
 .c-orange{color:var(--c-orange)}
 .c-yellow{color:var(--c-yellow)}
 .c-green{color:var(--c-green)}
+.c-teal{color:var(--c-teal)}
 .c-blue{color:var(--c-blue)}
 .c-purple{color:var(--c-purple)}
 .c-pink{color:var(--c-pink)}
+.c-red-dark{color:var(--c-red-dark)}
+.c-orange-dark{color:var(--c-orange-dark)}
+.c-yellow-dark{color:var(--c-yellow-dark)}
+.c-green-dark{color:var(--c-green-dark)}
+.c-teal-dark{color:var(--c-teal-dark)}
+.c-blue-dark{color:var(--c-blue-dark)}
+.c-purple-dark{color:var(--c-purple-dark)}
+.c-pink-dark{color:var(--c-pink-dark)}
+.c-red-muted{color:var(--c-red-muted)}
+.c-orange-muted{color:var(--c-orange-muted)}
+.c-yellow-muted{color:var(--c-yellow-muted)}
+.c-green-muted{color:var(--c-green-muted)}
+.c-teal-muted{color:var(--c-teal-muted)}
+.c-blue-muted{color:var(--c-blue-muted)}
+.c-purple-muted{color:var(--c-purple-muted)}
+.c-pink-muted{color:var(--c-pink-muted)}
+.c-lime-light{color:var(--c-lime-light)}
+.c-lime{color:var(--c-lime)}
+.c-lime-dark{color:var(--c-lime-dark)}
+.c-lime-muted{color:var(--c-lime-muted)}
+.c-gray-light{color:var(--c-gray-light)}
+.c-gray{color:var(--c-gray)}
+.c-gray-dark{color:var(--c-gray-dark)}
 #colorTools{position:relative}#colorTools summary{list-style:none;cursor:pointer;padding:6px;border-radius:8px}
-#colorTools>div{position:absolute;z-index:6;display:flex;gap:4px;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px #0003}
-#colorTools .swatch{font-weight:700;padding:4px 10px}
+#colorTools>div{position:absolute;z-index:6;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px #0003}
 
 /* calmer layout */
 .menu{position:relative}
@@ -2253,16 +2336,6 @@ main:has(#characterView:not([hidden])){max-width:1180px}
 
 .nav-more{grid-column:1/-1}
 .nav-more summary{padding:9px 10px;border:1px solid transparent}
-/* swatches show their colour */
-#bar #colorTools button.swatch{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--line);font-size:0}
-#bar #colorTools button.swatch[data-color]{background:currentColor}
-#bar #colorTools button.swatch.c-red{color:var(--c-red)}
-#bar #colorTools button.swatch.c-orange{color:var(--c-orange)}
-#bar #colorTools button.swatch.c-yellow{color:var(--c-yellow)}
-#bar #colorTools button.swatch.c-green{color:var(--c-green)}
-#bar #colorTools button.swatch.c-blue{color:var(--c-blue)}
-#bar #colorTools button.swatch.c-purple{color:var(--c-purple)}
-#bar #colorTools button.swatch.c-pink{color:var(--c-pink)}
 /* dividers follow the theme */
 #view hr,#rich hr,#characterView hr{border:0;height:18px;margin:8px 0;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
 #rich hr{cursor:pointer}
@@ -2413,12 +2486,13 @@ main:has(.wb-infobox){max-width:1180px}
 
 /* atlas: a full-area map workspace */
 main:has(#atlas:not([hidden])){max-width:none}
-#atlas{display:flex;flex-direction:column;height:calc(100dvh - 110px);min-height:460px}
-#atlas .at-top{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+#atlas{position:relative;display:flex;flex-direction:column;height:calc(100dvh - 56px);min-height:460px}
+#atlas .at-top{position:absolute;left:12px;top:12px;z-index:6;display:flex;align-items:center;gap:6px;margin:0;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px #0005}
 #atlas .at-top h1{margin:0;font-size:1.6rem}
-#atlasStatus{flex:1;color:var(--muted)}
+#atlasStatus{color:var(--muted);max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#atlasStatus:empty{display:none}
 #atlas .at-top button{margin:0}
-#atlasVp{position:relative;flex:1;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;cursor:grab;touch-action:none;user-select:none;background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+#atlasVp{position:relative;flex:1;min-height:0;overflow:hidden;border:0;border-top:1px solid var(--line);border-radius:0;cursor:grab;touch-action:none;user-select:none;background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
 #atlasVp.panning{cursor:grabbing}
 #atlasVp.tool-pin{cursor:crosshair}
 #atlasWorld{position:absolute;left:0;top:0;transform-origin:0 0;line-height:0}
@@ -2448,8 +2522,6 @@ main:has(#atlas:not([hidden])){max-width:none}
 #atlasInspector .in-row>label{min-width:4.5rem;color:var(--muted)}
 #atlasInspector .in-row button{margin:0}
 #atlasInspector button.on{background:var(--active);color:var(--accent)}
-#atlasInspector .sw{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--line)}
-#atlasInspector .sw.on{border-color:var(--fg)}
 #atlasInspector .shp{width:44px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .pg-pick{position:relative}
 .pg-sug{position:absolute;left:0;right:0;top:100%;z-index:6;display:flex;flex-direction:column;max-height:16rem;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 12px #0003}
@@ -2483,15 +2555,10 @@ main:has(#atlas:not([hidden])){max-width:none}
 .ic-grid button{margin:0;padding:10px;display:grid;place-items:center}
 .ic-grid svg{width:24px;height:24px}
 
-#atlasInspector .sw.custom{position:relative;display:inline-block;box-sizing:border-box;overflow:hidden;background:conic-gradient(#f55,#fc4,#5d7,#4af,#a6f,#f6b,#f55);cursor:pointer}
-#atlasInspector .sw.custom input{position:absolute;inset:-6px;width:44px;height:44px;opacity:0;cursor:pointer;margin:0;padding:0}
-#atlasInspector .in-row label.sw{flex:none;width:26px;height:26px;min-width:0;margin:0}
 .card-picture .lib-icon{width:100%;height:100%;color:var(--muted)}
 .card-picture .lib-icon svg{width:45%;height:45%}
 #peek .lib-icon{height:64px;margin-bottom:8px;justify-content:start}
 #peek .lib-icon svg{width:48px;height:48px}
-#bar #colorTools label.custom{position:relative;flex:none;display:block;width:30px;height:30px;box-sizing:border-box;border-radius:50%;border:2px solid var(--line);overflow:hidden;cursor:pointer;background:conic-gradient(#f55,#fc4,#5d7,#4af,#a6f,#f6b,#f55)}
-#bar #colorTools label.custom input{position:absolute;inset:-6px;width:44px;height:44px;opacity:0;cursor:pointer;margin:0;padding:0}
 .ic-foot{display:flex;gap:8px;justify-content:flex-end}
 #atlas .at-label{fill:#fff;stroke:#000;stroke-opacity:.5;paint-order:stroke;font-weight:700;opacity:0;pointer-events:none;transition:opacity .4s ease}
 #atlas .at-area:hover+.at-label,#atlas .at-area.sel+.at-label{opacity:.6;transition-duration:1s}
@@ -2524,6 +2591,58 @@ input.wb-rname{width:100%;box-sizing:border-box;padding:4px 6px;font-family:inhe
 input.wb-label{width:100%;box-sizing:border-box;padding:4px 6px;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
 .wb-body .wb-region > :last-child{margin-bottom:0}
 input.wb-label{font-weight:700}
+
+/* graph: faint mentions, colored relationships */
+#graphWorld .graph-edge{opacity:1}
+#graphWorld .graph-edge line{vector-effect:non-scaling-stroke}
+#graphWorld .graph-edge.link{stroke:var(--muted);stroke-width:.6;opacity:.28}
+#graphWorld .graph-edge.relationship{stroke:var(--c);stroke-width:2.5;cursor:pointer}
+#graphWorld .graph-edge path{fill:var(--c);stroke:none}
+#graphWorld .graph-edge .hit{stroke:transparent;stroke-width:14}
+#graphWorld .graph-edge text{display:none;stroke:var(--panel);stroke-width:4px;paint-order:stroke;fill:var(--fg);font-size:calc(13px * var(--k,1))}
+#graphWorld .graph-edge:hover text,#graphWorld .graph-edge.lit text{display:block}
+#graphWorld .graph-edge.lit{opacity:1;stroke-width:3}
+#graphWorld .graph-edge.link.lit{stroke:var(--muted);stroke-width:1}
+#graphWorld.focused .graph-edge:not(.lit){opacity:.08}
+#graph .graph-legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#graph .graph-legend button{display:flex;align-items:center;gap:6px;margin:0;padding:3px 10px}
+#graph .graph-legend button::before{content:"";width:14px;height:3px;background:var(--c)}
+#graph .graph-legend button.off{opacity:.4;text-decoration:line-through}
+#graphRel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+#graphRel[hidden]{display:none}
+#graphRel .relationship-target{position:relative;min-width:11rem}
+#graphRel .relationship-target input{width:100%;box-sizing:border-box}
+#graphRel .graph-dir{font-size:1.3rem;color:var(--muted)}
+#graphFreeze[aria-pressed="true"]{background:var(--accent);color:#fff}
+#graphWorld.zoomed .graph-edge.relationship text{display:block}
+#graphRel > *{width:auto;margin:0}
+/* colour palette grid: used by the text colour menu, Atlas, categories and relationship types */
+.pal{display:grid;grid-template-columns:repeat(9,24px);gap:4px;padding:2px}
+.pal .pal-sw{width:24px;height:24px;min-width:0;margin:0;padding:0;border-radius:50%;border:2px solid var(--line);font-size:0;transition:transform .08s}
+.pal .pal-sw:hover,.pal .pal-sw:focus-visible{transform:scale(1.15);border-color:var(--fg)}
+.pal .pal-sw.on{border-color:var(--fg);box-shadow:0 0 0 2px var(--bg) inset}
+.pal .pal-clear{grid-column:span 6;margin:0;padding:2px 8px;border-radius:13px}
+.pal-pick{display:block}
+.pal-pick>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:3px 10px 3px 4px;border:2px solid var(--line);border-radius:16px}
+.pal-pick>summary::-webkit-details-marker{display:none}
+.pal-pick[open]>summary{border-color:var(--fg)}
+.pal-pick .pal{margin-top:8px}
+.pal-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box}
+.pal-dot.none{background:linear-gradient(135deg,transparent 45%,var(--line) 45% 55%,transparent 55%)!important}
+#colorTools>div{display:block}
+/* category order list */
+.ct-order{list-style:none;margin:10px 0;padding:0}
+.ct-order li{display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:4px 6px;border:1px solid var(--line);border-radius:8px}
+.ct-order li.on{background:var(--active)}
+.ct-order li.drag{opacity:.4}
+.ct-order li.over{outline:2px solid var(--accent)}
+.ct-order .grip{color:var(--muted);cursor:grab;user-select:none}
+.ct-order button{margin:0}
+.ct-order .ct-name{flex:1;min-width:0;border:0;background:none;text-align:left;font-weight:600}
+.ct-order button:disabled{opacity:.3;cursor:default}
+.ct-gone{margin:10px 0 4px}
+.ct-order .nav-dot{flex:none;box-sizing:border-box;border:1px solid var(--line)}
+@media (max-width:520px){.ct-order li{flex-wrap:wrap}.ct-order .ct-name{flex:1 1 calc(100% - 70px)}.ct-order .ct-name+button{margin-left:auto}}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
@@ -2543,13 +2662,20 @@ input.wb-label{font-weight:700}
 <form id="config" hidden><h2>Connect</h2><p>The app connects directly to GitHub. Your key is stored in this browser, not sent to a separate service.</p><p><a href="https://github.com/settings/personal-access-tokens/new?name=Retrograde+wiki&target_name=retrograde-wikia&contents=write&expires_in=366" target="_blank" rel="noopener noreferrer">1. Create a fine-grained key</a>. Grant only Contents: Read and write, choose “Only select repositories,” and select retrograde-worldbuilding. Set an expiration, then generate and copy it.</p><p>2. Paste it here.</p><input id="token" type="password" placeholder="Your key" required><label class="remember-key"><input id="rememberKey" type="checkbox" checked> Remember this key on this device</label><button>Connect</button><button id="forgetKey" type="button">Forget saved key</button><p class="detail-hint">Uncheck this to keep the key only until this browser tab is closed.</p></form>
 <section id="collections" hidden><h1 id="collectionHeading">Collections</h1><div class="coll-bar"><div id="collectionViews" role="group" aria-label="Saved views"></div><div id="collectionTools"></div></div><div id="collectionFilterRows"></div><div id="collectionResults"></div><p id="collectionCount"></p></section>
 <section id="graph" hidden>
-  <h1>Connection Graph</h1>
-  <p>Drag pages to arrange them.</p>
-  <div id="graphTools"><input id="graphSearch" placeholder="Find a page…"><select id="graphCategory"><option value="">All page types</option><option value="characters">Characters</option><option value="companies">Companies</option><option value="zones">Zones</option><option value="society">Society</option><option value="basics">Basics</option><option value="other">Other</option></select><button id="graphSave">Save layout</button><button id="graphReset">Reset positions</button><button id="graphFit">Fit graph</button><span id="graphStatus">Layout not loaded</span></div>
-  <div class="graph-legend"></div>
-  <div id="graphCanvas"><svg id="graphSvg" viewBox="0 0 1800 1200" aria-label="Wiki connection graph"><g id="graphWorld"></g></svg></div>
+  <div id="graphCanvas">
+    <svg id="graphSvg" viewBox="0 0 1800 1200" aria-label="Wiki connection graph"><g id="graphWorld"></g></svg>
+    <div id="graphFind" class="gr-ui"><input id="graphSearch" placeholder="Find a page…"><select id="graphCategory"><option value="">All page types</option><option value="characters">Characters</option><option value="companies">Companies</option><option value="zones">Zones</option><option value="society">Society</option><option value="basics">Basics</option><option value="other">Other</option></select></div>
+    <div id="graphSide">
+      <details id="graphFilter" class="gr-ui"><summary>Show</summary><div class="graph-legend"></div></details>
+      <details id="graphSettings" class="gr-ui"><summary>Settings</summary><div id="graphSettingsBody"></div></details>
+    </div>
+    <div id="graphRel" class="gr-ui" hidden></div>
+    <span id="graphStatus" aria-live="polite">Layout not loaded</span>
+    <div id="graphBar" class="gr-ui"><button id="graphConnect" type="button" title="Connect two pages">+ Relationship</button><span class="at-sep"></span><button id="graphFreeze" type="button" aria-pressed="false" title="Stop or start the movement">Freeze</button><button id="graphSave" type="button" title="Save where the pages are now">Save layout</button><button id="graphReset" type="button" title="Scatter pages and let them settle again">Reset</button></div>
+    <div id="graphZoom" class="gr-ui"><button id="graphFit" type="button" title="Fit graph" aria-label="Fit graph">⛶</button><button id="graphOut" type="button" aria-label="Zoom out">−</button><button id="graphIn" type="button" aria-label="Zoom in">+</button></div>
+  </div>
 </section>
-<section id="atlas" hidden><div class="at-top"><h1>Atlas</h1><span id="atlasStatus" aria-live="polite"></span><button type="button" id="atlasAreaToggle" title="Show or hide areas">Areas</button><button type="button" id="atlasEdit">Edit map</button></div><div id="atlasVp"><div id="atlasWorld"><img id="atlasImg" alt="Map" draggable="false"><svg id="atlasAreas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="atlasPins"></div><div id="atlasHandles"></div></div><div id="atlasEmpty" class="at-ui" hidden><strong>This map is empty</strong><span>Choose an image from your uploads to use as the map.</span><button type="button" id="atlasPickEmpty">Add map</button></div><div id="atlasTools" class="at-ui" hidden><button type="button" id="toolSelect" title="Select and move (V)" class="on">Select</button><button type="button" id="toolPin" title="Place a pin (P)">Pin</button><button type="button" id="toolArea" title="Draw an area (A)">Area</button><span class="at-sep"></span><button type="button" id="atlasPick" title="Swap the map image">Map image</button></div><div id="atlasZoom" class="at-ui"><button type="button" id="atlasFit" title="Fit map" aria-label="Fit map">⛶</button><button type="button" id="atlasOut" aria-label="Zoom out">−</button><button type="button" id="atlasIn" aria-label="Zoom in">+</button></div><div id="atlasInspector" class="at-ui" hidden></div></div></section><section id="glossary" hidden><h1>Glossary</h1><p id="glStatus" aria-live="polite"></p><div class="gl-bar"><input type="search" id="glSearch" placeholder="Search words…" aria-label="Search glossary"><button type="button" id="glNew" hidden>+ New word</button><button type="button" id="glEdit">Edit</button></div><div id="glForm" hidden></div><div id="glList"></div></section><section id="notepad" hidden><h1>Notepad</h1><p>Temporary ideas. Shared with everyone. Saves as you type.</p><p id="notepadStatus" aria-live="polite"></p><textarea id="notepadText" aria-label="Notepad" placeholder="Write anything…"></textarea></section>
+<section id="atlas" hidden><div class="at-top"><span id="atlasStatus" aria-live="polite"></span><button type="button" id="atlasAreaToggle" title="Show or hide areas">Areas</button><button type="button" id="atlasEdit">Edit map</button></div><div id="atlasVp"><div id="atlasWorld"><img id="atlasImg" alt="Map" draggable="false"><svg id="atlasAreas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="atlasPins"></div><div id="atlasHandles"></div></div><div id="atlasEmpty" class="at-ui" hidden><strong>This map is empty</strong><span>Choose an image from your uploads to use as the map.</span><button type="button" id="atlasPickEmpty">Add map</button></div><div id="atlasTools" class="at-ui" hidden><button type="button" id="toolSelect" title="Select and move (V)" class="on">Select</button><button type="button" id="toolPin" title="Place a pin (P)">Pin</button><button type="button" id="toolArea" title="Draw an area (A)">Area</button><span class="at-sep"></span><button type="button" id="atlasPick" title="Swap the map image">Map image</button></div><div id="atlasZoom" class="at-ui"><button type="button" id="atlasFit" title="Fit map" aria-label="Fit map">⛶</button><button type="button" id="atlasOut" aria-label="Zoom out">−</button><button type="button" id="atlasIn" aria-label="Zoom in">+</button></div><div id="atlasInspector" class="at-ui" hidden></div></div></section><section id="glossary" hidden><h1>Glossary</h1><p id="glStatus" aria-live="polite"></p><div class="gl-bar"><input type="search" id="glSearch" placeholder="Search words…" aria-label="Search glossary"><button type="button" id="glNew" hidden>+ New word</button><button type="button" id="glEdit">Edit</button></div><div id="glForm" hidden></div><div id="glList"></div></section><section id="notepad" hidden><h1>Notepad</h1><p>Temporary ideas. Shared with everyone. Saves as you type.</p><p id="notepadStatus" aria-live="polite"></p><textarea id="notepadText" aria-label="Notepad" placeholder="Write anything…"></textarea></section>
 <div id="pageHeader" hidden><img alt=""></div>
 <dialog id="typeDialog"></dialog><dialog id="historyDialog"></dialog><dialog id="lightbox" aria-label="Picture"><img alt=""></dialog>
 <section id="page" hidden><p id="presence" role="status" hidden></p><div class="title-row"><h1 id="title"></h1><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><details class="menu" id="pageMenu"><summary aria-label="More page actions">⋯</summary><div><button id="historyButton" type="button">History</button><button id="exportText" type="button">Export text</button><button id="rename">Rename</button><button id="trash">Move to trash</button></div></details></div></div><p id="editedAt"></p><div id="headerTools" hidden><input id="headerImage" type="hidden"><input id="iconImage" type="hidden"><button id="iconChoose" type="button">Add icon</button><button id="iconRemove" type="button" hidden>Remove icon</button><button id="headerChoose" type="button">Add header image</button><label id="headerPosRow">Move image up or down<input id="headerPos" type="range" min="0" max="100"></label><button id="headerRemove" type="button">Remove header</button></div><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
@@ -2563,7 +2689,7 @@ input.wb-label{font-weight:700}
 </details>
 <details id="relationshipDetails" class="editor-details" hidden><summary>Relationships</summary>
 <div id="relationshipEditor" hidden><p>Connections also appear on the target page.</p><div id="relationshipRows"></div><datalist id="pageNames"></datalist><button id="addRelationship" type="button">+ Add relationship</button></div></details>
-<div id="bar" hidden><div id="barMain"><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div><button type="button" data-color="red" class="swatch c-red" title="Red" aria-label="Red">A</button><button type="button" data-color="orange" class="swatch c-orange" title="Orange" aria-label="Orange">A</button><button type="button" data-color="yellow" class="swatch c-yellow" title="Yellow" aria-label="Yellow">A</button><button type="button" data-color="green" class="swatch c-green" title="Green" aria-label="Green">A</button><button type="button" data-color="blue" class="swatch c-blue" title="Blue" aria-label="Blue">A</button><button type="button" data-color="purple" class="swatch c-purple" title="Purple" aria-label="Purple">A</button><button type="button" data-color="pink" class="swatch c-pink" title="Pink" aria-label="Pink">A</button><label class="swatch custom" title="Custom colour"><input type="color" id="colorCustom" value="#3b82f6" aria-label="Custom colour"></label><button type="button" data-color="" title="Remove colour">Clear</button></div></details><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><span class="tool-spacer" aria-hidden="true"></span><button id="moreToggle" type="button" aria-expanded="false" title="Show more tools: tables, columns, tabs, code and more">More tools ▾</button><button id="advancedToggle" type="button" title="Edit this page as Markdown text">Markdown mode</button></div><div id="barMore" hidden><button id="blockInfobox" type="button">Infobox</button><button id="blockTabs" type="button">Tabs</button><button id="blockColumns" type="button">Columns</button><button id="blockStats" type="button">Stats</button><button id="blockCard" type="button">Card</button><span class="tool-spacer" aria-hidden="true"></span><button id="tableButton" type="button">Table</button><button id="galleryButton" type="button">Gallery</button><button id="extLink" type="button">Web link</button><button data-b="blockquote">Quote</button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button id="insertRule">Divider</button><button id="tocButton" type="button">Table of contents</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="strikeThrough"><s>Strike</s></button><button data-c="removeFormat">Clear format</button><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div></div>
+<div id="bar" hidden><div id="barMain"><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><button data-b="p">Normal</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl/⌘ I)"><i>I</i></button><details id="colorTools"><summary title="Text colour">Color</summary><div id="colorMenu"></div></details><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><span class="tool-spacer" aria-hidden="true"></span><button id="wl">Link page</button><button id="img">Image</button><span class="tool-spacer" aria-hidden="true"></span><button id="moreToggle" type="button" aria-expanded="false" title="Show more tools: tables, columns, tabs, code and more">More tools ▾</button><button id="advancedToggle" type="button" title="Edit this page as Markdown text">Markdown mode</button></div><div id="barMore" hidden><button id="blockInfobox" type="button">Infobox</button><button id="blockTabs" type="button">Tabs</button><button id="blockColumns" type="button">Columns</button><button id="blockStats" type="button">Stats</button><button id="blockCard" type="button">Card</button><span class="tool-spacer" aria-hidden="true"></span><button id="tableButton" type="button">Table</button><button id="galleryButton" type="button">Gallery</button><button id="extLink" type="button">Web link</button><button data-b="blockquote">Quote</button><button id="codeInline" type="button">Code</button><button id="codeBlock" type="button">Code block</button><button id="insertRule">Divider</button><button id="tocButton" type="button">Table of contents</button><span class="tool-spacer" aria-hidden="true"></span><button data-c="strikeThrough"><s>Strike</s></button><button data-c="removeFormat">Clear format</button><button data-c="undo" title="Undo (Ctrl/⌘ Z)">Undo</button><button data-c="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button><span id="tableTools" hidden><button type="button" data-t="row">+ Row</button><button type="button" data-t="col">+ Column</button><button type="button" data-t="delrow">Delete row</button><button type="button" data-t="delcol">Delete column</button><button type="button" data-t="deltable">Delete table</button></span></div></div>
 <div id="wipBanner" hidden>Work in progress<small>This page is still being written and may change.</small></div><section id="characterEditor" hidden></section><div id="characterView" hidden></div><div id="view"></div><div id="rich" contenteditable="true" hidden></div><textarea id="advanced" spellcheck="false" aria-label="Page Markdown" hidden></textarea><section id="subpages" class="subpages" hidden><div class="subpages-head"><h2>Subpages</h2><button id="addSubpage" type="button">+ New subpage</button></div><div id="subpageList"></div></section><div id="side"></div></section><button id="removeRule" type="button" hidden>Remove divider</button>
 <div id="sug" hidden></div><div id="peek" role="tooltip" hidden></div><div id="dropline" hidden></div>
 </main>
@@ -2840,8 +2966,57 @@ function parseImageOptions(raw = "") {
     o[m[1]] = m[2] ?? m[3] ?? m[4];
   return o;
 }
-const COLOR_NAMES = ["red", "orange", "yellow", "green", "blue", "purple", "pink"];
-const colorPattern = new RegExp("(?<!\\\\)\\{(" + COLOR_NAMES.join("|") + "|#[0-9a-fA-F]{6}):([^{}]*)\\}");
+/* Colour palette: 9 hues x 4 shades + 3 neutrals = 39 named colours. Each is a CSS variable (--c-<name>)
+   built from the theme in style.css, so every theme tints them differently. Text, Atlas, categories and
+   relationship types all save the name (e.g. "teal-dark"); old saved #hex colours still display. */
+const HUES = ["red", "orange", "yellow", "lime", "green", "teal", "blue", "purple", "pink"];
+const SHADES = ["light", "", "dark", "muted"];
+const NEUTRALS = ["gray-light", "gray", "gray-dark"];
+const COLOR_NAMES = [...SHADES.flatMap((s) => HUES.map((h) => (s ? `${h}-${s}` : h))), ...NEUTRALS];
+const isHexColor = (c) => /^#[0-9a-f]{6}$/i.test(c || "");
+// a saved colour (name or old #hex) as a CSS value; "" when there is none
+const cssColor = (c) => (isHexColor(c) ? c : COLOR_NAMES.includes(c) ? `var(--c-${c})` : "");
+const colorLabel = (c) => (isHexColor(c) ? "Custom" : c ? c.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()) : "Default");
+// the swatch grid; pick(name) is called with "" for the clear button
+function colorPalette(current, pick, clear) {
+  const box = make("div", "pal");
+  box.setAttribute("role", "group");
+  box.setAttribute("aria-label", "Colours");
+  for (const name of COLOR_NAMES) {
+    const b = make("button", "pal-sw" + (name === current ? " on" : ""));
+    b.type = "button";
+    b.style.background = `var(--c-${name})`; // set here so no button style can override it
+    b.dataset.color = name;
+    b.title = colorLabel(name);
+    b.setAttribute("aria-label", colorLabel(name));
+    b.onclick = () => pick(name);
+    box.append(b);
+  }
+  if (clear) {
+    const b = make("button", "pal-clear", clear);
+    b.type = "button";
+    b.dataset.color = "";
+    b.onclick = () => pick("");
+    box.append(b);
+  }
+  return box;
+}
+// a closed swatch that opens the grid; keeps itself in step with the choice
+function colorPicker(current, pick, clear) {
+  const d = make("details", "pal-pick"), sum = make("summary"), dot = make("span", "pal-dot"), label = make("span");
+  const show = () => {
+    dot.style.background = cssColor(current);
+    dot.classList.toggle("none", !cssColor(current));
+    label.textContent = colorLabel(current);
+  };
+  const body = () => d.replaceChildren(sum, colorPalette(current, choose, clear));
+  const choose = (c) => { current = c; d.open = false; show(); body(); pick(c); };
+  sum.append(dot, label);
+  show();
+  body();
+  return d;
+}
+const colorPattern = new RegExp("(?<!\\\\)\\{(" + [...COLOR_NAMES].sort((a, b) => b.length - a.length).join("|") + "|#[0-9a-fA-F]{6}):([^{}]*)\\}");
 function inline(s) {
   const colored = s.match(colorPattern);
   if (colored)
@@ -3102,15 +3277,19 @@ let templateNames = [], tplCache = {};
 const pageBody = (o) => (o.meta.template && tplCache[o.meta.template] != null ? applyTemplate(o.body, parse(tplCache[o.meta.template]).body) : o.body);
 async function loadTemplateFor(name) {
   if (!name || isTpl(cur)) return;
-  try { tplCache[name] = unb64((await api("/contents/templates/" + encodeURIComponent(name) + ".md")).content); } catch (e) {}
+  try { tplCache[name] = unb64((await api("/contents/templates/" + encodeURIComponent(name) + ".md")).content); }
+  catch (e) { if (CATS.includes(name)) { const t = await getTpl(name); if (t) tplCache[name] = t; } }
 }
 async function loadTemplateNames() {
-  try { templateNames = (await api("/contents/templates")).filter((f) => f.name.endsWith(".md")).map((f) => f.name.slice(0, -3)).filter((n) => !CATS.includes(n)); } catch (e) {}
+  let saved = [];
+  try { saved = (await api("/contents/templates")).filter((f) => f.name.endsWith(".md")).map((f) => f.name.slice(0, -3)); } catch (e) {}
+  // every category has a template, even before one is saved for it
+  templateNames = [...new Set([...CATS, ...saved])];
   fillTemplateSelect();
 }
 function fillTemplateSelect(v = $("templateProperty").value) {
   const sel = $("templateProperty"), names = templateNames.includes(v) || !v ? templateNames : [...templateNames, v];
-  sel.replaceChildren(new Option("None", ""), ...names.map((n) => new Option(n, n)), new Option("+ New template…", "\u0000new"));
+  sel.replaceChildren(new Option("None", ""), ...names.map((n) => new Option(CATS.includes(n) ? cap(n) : n, n)), new Option("+ New template…", "\u0000new"));
   sel.value = v || "";
   $("templateEdit").hidden = !v;
 }
@@ -3860,7 +4039,9 @@ function treeNode(a, name, seen) {
     ...kids.map((k) => {
       const c = document.createElement("a");
       c.href = "#" + encodeURIComponent(k);
+      const kidPic = pageNavIcon(k);
       c.textContent = k;
+      if (kidPic) c.prepend(kidPic);
       if (route() === k) c.classList.add("active");
       return treeNode(c, k, seen);
     }),
@@ -3884,6 +4065,19 @@ function treeNode(a, name, seen) {
   row.append(t, a);
   wrap.append(box);
   return wrap;
+}
+// a category's colour and icon, set in the Categories window
+const typeColor = (cat) => cssColor(typeOf(cat)?.color);
+function navIcon(iconName, color) {
+  const s = make("span", "nav-ic");
+  s.innerHTML = iconSvg(iconName);
+  if (color) s.style.color = color;
+  return s;
+}
+// a page's own icon, tinted with its category's colour
+function pageNavIcon(name) {
+  const p = parse(cache[name]?.text || ""), ic = p.meta.icon;
+  return ic && ic.startsWith("i:") && ICONS[ic.slice(2)] ? navIcon(ic.slice(2), typeColor(p.cat)) : null;
 }
 function drawList() {
   const raw = $("search").value.trim().toLowerCase(),
@@ -3930,6 +4124,8 @@ function drawList() {
     for (const item of candidates) {
       const a = document.createElement("a");
       a.href = "#" + encodeURIComponent(item.n);
+      const pic = pageNavIcon(item.n);
+      if (pic) a.append(pic);
       appendSearchHighlight(a, item.n, terms);
       if (route() === item.n) a.classList.add("active");
       found.push(a);
@@ -3979,7 +4175,13 @@ function drawList() {
               return t + walk(decodeURIComponent(a.hash.slice(1)), new Set()).size;
             }, 0),
       );
-      toggle.append(arrow, name, count);
+      const cIcon = typeOf(cat)?.icon, cColor = typeColor(cat);
+      if (cIcon && ICONS[cIcon]) toggle.append(arrow, navIcon(cIcon, cColor), name, count);
+      else if (cColor) {
+        const dot = make("span", "nav-dot");
+        dot.style.background = cColor;
+        toggle.append(arrow, dot, name, count);
+      } else toggle.append(arrow, name, count);
       toggle.onclick = () => showCategoryCollection(cat, label);
       toggle.onkeydown = (e) => {
         if (e.target === toggle && (e.key === "Enter" || e.key === " ")) {
@@ -4655,6 +4857,62 @@ $("editProps").onclick = () => {
   openProps(cat);
 };
 // Global, manually arranged page graph. Node coordinates live in graph-layout.json, not page Markdown.
+const REL_TYPES = { Owns: "#d97706", Operates: "#0891b2", "Member of": "#8b5cf6", "Located in": "#279b68", Opposes: "#dc4444", "Created by": "#db2777", "Works for": "#2563eb", "Related to": "#8a8f98" };
+const relName = (t) => Object.keys(REL_TYPES).find((k) => k.toLowerCase() === String(t).trim().toLowerCase()) || String(t).trim();
+const relColor = (t) => cssColor(REL_TYPES[relName(t)] || REL_TYPES["Related to"]);
+// "Owns", "Works for"... have a direction (A -> B); these two are mutual, so they get a plain line
+const REL_BASE = { ...REL_TYPES }, REL_UNDIRECTED = new Set(["Opposes", "Related to"]);
+const relDirected = (t) => !REL_UNDIRECTED.has(relName(t));
+/* Extra relationship types, shared with everyone in shared/graph-types.json */
+const GT_PATH = "/contents/shared/graph-types.json";
+// shared file: { types: extra relationship types, overrides: edits to built-in ones }
+let graphShared = { types: [], overrides: {} }, graphSharedSha = null;
+const customRel = { some: (f) => graphShared.types.some(f) };
+function applyRel() {
+  for (const k of Object.keys(REL_TYPES)) delete REL_TYPES[k];
+  Object.assign(REL_TYPES, REL_BASE);
+  REL_UNDIRECTED.clear();
+  REL_UNDIRECTED.add("Opposes"); REL_UNDIRECTED.add("Related to");
+  for (const [k, o] of Object.entries(graphShared.overrides)) {
+    if (!REL_BASE[k]) continue;
+    if (o.color) REL_TYPES[k] = o.color;
+    if (o.directed !== undefined) o.directed ? REL_UNDIRECTED.delete(k) : REL_UNDIRECTED.add(k);
+  }
+  for (const t of graphShared.types) {
+    REL_TYPES[t.name] = t.color;
+    if (!t.directed) REL_UNDIRECTED.add(t.name);
+  }
+}
+async function loadGraphTypes() {
+  try {
+    const f = await api(GT_PATH), d = JSON.parse(unb64(f.content));
+    graphSharedSha = f.sha;
+    graphShared = { types: (d.types || []).filter((t) => t && t.name), overrides: d.overrides || {} };
+  } catch (e) {
+    if (e.status === 404) graphShared = { types: [], overrides: {} };
+    else return;
+  }
+  applyRel();
+}
+async function saveGraphShared(change, message = "Edit graph settings") {
+  await loadGraphTypes(); // start from the latest, in case someone else changed it
+  const next = structuredClone(graphShared);
+  change(next);
+  const r = await api(GT_PATH, "PUT", { message, content: b64(JSON.stringify(next, null, 1)), ...(graphSharedSha && { sha: graphSharedSha }) });
+  graphSharedSha = r.content.sha;
+  graphShared = next;
+  applyRel();
+  graphLegend();
+  drawGraph();
+}
+function relSelect(value = "") {
+  const s = document.createElement("select"), v = value ? relName(value) : "Related to";
+  for (const t of new Set([...Object.keys(REL_TYPES), v])) s.add(new Option(t, t));
+  s.value = v;
+  s.setAttribute("aria-label", "Relationship type");
+  return s;
+}
+const graphHidden = new Set();
 let graphPositions = {},
   graphSha = null,
   graphEdges = [],
@@ -4663,6 +4921,7 @@ let graphPositions = {},
   graphHasFit = false,
   graphView = { x: 0, y: 0, w: 1800, h: 1200 };
 const graphColor = (cat) =>
+  cssColor(typeOf(cat)?.color) ||
   ({
     characters: "#d97706",
     companies: "#dc4444",
@@ -4670,7 +4929,9 @@ const graphColor = (cat) =>
     other: "#4285d4",
     society: "#8b5cf6",
     basics: "#64748b",
-    ...Object.fromEntries(plainTypes().map((t, i) => [t.id, TYPE_COLORS[i % 8]])) })[cat] || "#4285d4";
+    ...Object.fromEntries(plainTypes().map((t, i) => [t.id, TYPE_COLORS[i % 8]])),
+  })[cat] ||
+  "#4285d4";
 const graphCategory = (n) => {
   const c = parse(cache[n]?.text || "").cat;
   return CATS.includes(c) ? c : "other";
@@ -4785,23 +5046,20 @@ function graphData() {
     for (const r of parsed.meta.relationships || []) add(name, r.target, r.type, "relationship");
     for (const to of linksOf(name)) add(name, to, "links to", "link");
   }
-  // one line per pair of pages, however many ways they are connected
-  const pairs = new Map();
-  for (const e of edges) {
-    const id = [e.from, e.to].sort().join("|"),
-      pair = pairs.get(id) || { from: e.from, to: e.to, kind: "link", labels: [] };
-    if (e.kind === "relationship") pair.kind = "relationship";
-    pair.labels.push(`${e.from} — ${e.label} → ${e.to}`);
-    pairs.set(id, pair);
-  }
-  graphEdges = [...pairs.values()];
+  const pair = (e) => [e.from, e.to].sort().join("|"),
+    related = new Set(edges.filter((e) => e.kind === "relationship").map(pair)),
+    mentioned = new Set();
+  graphEdges = edges.filter((e) => e.kind === "relationship" || (!related.has(pair(e)) && !mentioned.has(pair(e)) && mentioned.add(pair(e))));
+  const count = {};
+  for (const e of graphEdges) (e.n = count[pair(e)] || 0), (count[pair(e)] = e.n + 1);
+  for (const e of graphEdges) e.of = count[pair(e)];
   const auto = layoutGraph(graphNodes, graphEdges);
   for (const n of graphNodes) {
     const at = graphPositions[n.name] || auto[n.name];
     n.x = at.x;
     n.y = at.y;
-    n.degree = graphEdges.filter((e) => e.from === n.name || e.to === n.name).length;
-    n.r = Math.min(18, 7 + n.degree * 1.5);
+    n.degree = new Set(graphEdges.flatMap((e) => (e.from === n.name ? [e.to] : e.to === n.name ? [e.from] : []))).size;
+    n.r = Math.min(18, 7 + n.degree * 1.5) * GS.node;
   }
 }
 function graphSvgPoint(e) {
@@ -4816,7 +5074,7 @@ function drawGraph() {
   const world = $("graphWorld"),
     search = $("graphSearch").value.trim().toLowerCase(),
     category = $("graphCategory").value;
-  const nodesByName = Object.fromEntries(graphNodes.map((n) => [n.name, n]));
+  graphByName = Object.fromEntries(graphNodes.map((n) => [n.name, n]));
   world.replaceChildren();
   drawGraphEdgesOnly();
   const svgEl = (tag, attrs) => {
@@ -4825,13 +5083,15 @@ function drawGraph() {
     return el;
   };
   for (const node of graphNodes) {
-    const g = svgEl("g", { class: "graph-node", transform: `translate(${node.x} ${node.y})`, tabindex: 0, role: "link" });
+    const g = svgEl("g", { class: "graph-node", transform: `translate(${node.x} ${node.y}) scale(${graphK})`, tabindex: 0, role: "link" });
     g.dataset.name = node.name;
     const match =
       (!search || node.name.toLowerCase().includes(search)) && (!category || node.cat === category);
     if (!match) g.classList.add("dim");
-    const dot = svgEl("circle", { r: node.r, fill: graphColor(node.cat) }),
-      label = svgEl("text", { y: node.r + 18, "text-anchor": "middle" });
+    if (!GS.orphans && !node.degree) g.classList.add("gone");
+    const dot = svgEl("circle", { r: node.r }),
+      label = svgEl("text", { y: node.r + 10 + 8 * GS.text, "text-anchor": "middle" });
+    dot.style.fill = graphColor(node.cat); // a style, not an attribute, so theme colours (var(--c-..)) work
     label.textContent = node.name;
     g.append(dot, label);
     // hovering shows what this page is connected to
@@ -4867,16 +5127,20 @@ function drawGraph() {
         moved = true;
         node.x = start.x + p.x - start.px;
         node.y = start.y + p.y - start.py;
+        node.fixed = true;
+        node.vx = node.vy = 0;
         graphPositions[node.name] = { x: node.x, y: node.y };
-        g.setAttribute("transform", `translate(${node.x} ${node.y})`);
-        drawGraphEdgesOnly();
+        g.setAttribute("transform", `translate(${node.x} ${node.y}) scale(${graphK})`);
+        placeEdges();
+        graphHeat(0.3);
         $("graphStatus").textContent = "Unsaved layout changes";
       };
       const up = (ev) => {
         g.removeEventListener("pointermove", move);
         g.removeEventListener("pointerup", up);
         g.removeEventListener("pointercancel", up);
-        if (!moved) {
+        node.fixed = false;
+        if (!moved && !graphPick(node.name)) {
           if (route() === node.name) open(node.name);
           else location.hash = encodeURIComponent(node.name);
         }
@@ -4887,27 +5151,265 @@ function drawGraph() {
     });
   }
   $("graphSvg").setAttribute("viewBox", `${graphView.x} ${graphView.y} ${graphView.w} ${graphView.h}`);
+  world.classList.toggle("zoomed", graphView.w < 1100);
+  world.classList.toggle("labels", GS.labels);
+  world.classList.toggle("no-arrows", !GS.arrows);
+  world.style.setProperty("--ts", GS.text);
+  graphHeat(0.15);
   $("graphStatus").textContent =
     `${graphNodes.length} pages · ${graphEdges.length} connections${graphLoaded ? "" : " · layout not loaded"}`;
+}
+let graphByName = {};
+function placeEdge(g) {
+  const { edge, lines, arrow, text } = g._e, a = graphByName[edge.from], b = graphByName[edge.to];
+  if (!a || !b) return;
+  // lines between the same two pages sit side by side
+  const flip = edge.from < edge.to ? 1 : -1, len = Math.hypot(b.x - a.x, b.y - a.y) || 1,
+    ux = (b.x - a.x) / len, uy = (b.y - a.y) / len,
+    off = (edge.n - (edge.of - 1) / 2) * 12 * flip,
+    dx = -uy * off, dy = ux * off,
+    x1 = a.x + dx, y1 = a.y + dy, x2 = b.x + dx, y2 = b.y + dy;
+  for (const l of lines) (l.setAttribute("x1", x1), l.setAttribute("y1", y1), l.setAttribute("x2", x2), l.setAttribute("y2", y2));
+  // the arrowhead sits at the target page, so you can read who acts on whom
+  if (arrow) arrow.setAttribute("transform", `translate(${x2 - ux * (b.r + 9) * graphK} ${y2 - uy * (b.r + 9) * graphK}) rotate(${(Math.atan2(uy, ux) * 180) / Math.PI}) scale(${graphK})`);
+  if (text) (text.setAttribute("x", (x1 + x2) / 2), text.setAttribute("y", (y1 + y2) / 2 - 10));
+}
+function placeEdges() {
+  graphByName = Object.fromEntries(graphNodes.map((n) => [n.name, n]));
+  for (const g of $("graphWorld").querySelectorAll(".graph-edge")) placeEdge(g);
 }
 function drawGraphEdgesOnly() {
   const world = $("graphWorld");
   for (const line of world.querySelectorAll(".graph-edge")) line.remove();
-  const byName = Object.fromEntries(graphNodes.map((n) => [n.name, n])),
-    lines = graphEdges.map((edge) => {
-      const a = byName[edge.from],
-        b = byName[edge.to],
-        line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-      for (const [k, v] of Object.entries({ x1: a.x, y1: a.y, x2: b.x, y2: b.y })) line.setAttribute(k, v);
-      line.setAttribute("class", "graph-edge " + edge.kind);
-      line.dataset.from = edge.from;
-      line.dataset.to = edge.to;
-      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-      title.textContent = edge.labels.join("\n");
-      line.append(title);
-      return line;
-    });
-  world.prepend(...lines);
+  const el = (tag, attrs) => {
+    const x = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) x.setAttribute(k, v);
+    return x;
+  };
+  const shown = graphEdges.filter((e) => !graphHidden.has(e.kind === "link" ? "Mentions" : REL_TYPES[relName(e.label)] ? relName(e.label) : "Related to"));
+  world.prepend(...shown.map((edge) => {
+    const rel = edge.kind === "relationship", g = el("g", { class: "graph-edge " + edge.kind }), line = el("line", {});
+    g.dataset.from = edge.from;
+    g.dataset.to = edge.to;
+    g._e = { edge, lines: [line] };
+    g.append(line);
+    if (rel) {
+      g.style.setProperty("--c", relColor(edge.label));
+      const hit = el("line", { class: "hit" }), text = el("text", { "text-anchor": "middle" });
+      text.textContent = relName(edge.label);
+      g._e.lines.push(hit);
+      g._e.text = text;
+      g.append(hit);
+      if (relDirected(edge.label)) g.append((g._e.arrow = el("path", { d: "M-7-5.5L7 0L-7 5.5Z" })));
+      g.append(text);
+      g.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        pickEdge(edge);
+      });
+    }
+    const title = el("title", {});
+    title.textContent = rel && !relDirected(edge.label) ? `${edge.from} — ${relName(edge.label)} — ${edge.to}` : `${edge.from} — ${edge.label} → ${edge.to}`;
+    g.append(title);
+    return g;
+  }));
+  placeEdges();
+}
+/* Live layout: pages float into place like Obsidian's graph. Dragging a page wakes it up;
+   it settles by itself, and Freeze stops it completely. */
+const GS_DEFAULT = { center: 1, repel: 1, link: 1, dist: 110, node: 1, text: 1, orphans: true, labels: false, arrows: true };
+const GS = { ...GS_DEFAULT };
+try { Object.assign(GS, JSON.parse(localStorage.getItem("retrograde-graph-settings") || "{}")); } catch (e) {}
+let graphK = 1, graphAlpha = 0, graphRaf = 0, graphFrozen = false, graphTicks = 0, graphOwnView = false;
+function graphHeat(a = 0.3) {
+  if (a >= 0.3) graphTicks = 0;
+  graphAlpha = Math.max(graphAlpha, a);
+  if (!graphRaf && !graphFrozen && !$("graph").hidden) graphRaf = requestAnimationFrame(graphTick);
+}
+function graphTick() {
+  graphRaf = 0;
+  if (graphFrozen || $("graph").hidden || graphAlpha < 0.004) return;
+  const list = graphNodes, near = {};
+  for (const n of list) (n.vx ||= 0), (n.vy ||= 0), (near[n.name] = 0);
+  for (const e of graphEdges) (near[e.from]++, near[e.to]++);
+  for (let i = 0; i < list.length; i++)
+    for (let j = i + 1; j < list.length; j++) {
+      const a = list[i], b = list[j];
+      let x = a.x - b.x, y = a.y - b.y;
+      if (!x && !y) (x = Math.random() - 0.5), (y = Math.random() - 0.5);
+      const d2 = Math.max(x * x + y * y, 400), f = (6000 * GS.repel / d2) * graphAlpha;
+      a.vx += x * f; a.vy += y * f; b.vx -= x * f; b.vy -= y * f;
+    }
+  for (const e of graphEdges) {
+    const a = graphByName[e.from], b = graphByName[e.to];
+    if (!a || !b) continue;
+    const x = b.x - a.x, y = b.y - a.y, d = Math.hypot(x, y) || 1,
+      // relationships hold tighter than plain mentions; hubs pull less so they don't knot up
+      f = ((d - (e.kind === "relationship" ? GS.dist : GS.dist * 1.35)) / d) * (e.kind === "relationship" ? 0.09 : 0.04) * GS.link * graphAlpha / Math.sqrt(Math.min(near[e.from], near[e.to]));
+    a.vx += x * f; a.vy += y * f; b.vx -= x * f; b.vy -= y * f;
+  }
+  for (const n of list) {
+    n.vx -= n.x * 0.05 * GS.center * graphAlpha;
+    n.vy -= n.y * 0.06 * GS.center * graphAlpha;
+    n.vx *= 0.6; n.vy *= 0.6;
+    if (n.fixed) continue;
+    n.x += n.vx; n.y += n.vy;
+    graphPositions[n.name] = { x: n.x, y: n.y };
+  }
+  graphAlpha *= 0.98;
+  if (!graphOwnView && ++graphTicks % 20 === 0) fitGraph();
+  for (const g of $("graphWorld").querySelectorAll(".graph-node")) {
+    const n = graphByName[g.dataset.name];
+    if (n) g.setAttribute("transform", `translate(${n.x} ${n.y}) scale(${graphK})`);
+  }
+  placeEdges();
+  graphRaf = requestAnimationFrame(graphTick);
+}
+// form for adding a relationship type or editing an existing one
+function relTypeForm(existing, done) {
+  const base = existing && REL_BASE[existing.name] !== undefined, custom = existing && !base;
+  const name = make("input"), dir = make("input"), ok = make("button", "", existing ? "Save" : "Add"), no = make("button", "", "Cancel"), form = make("div", "gr-form"), top = make("div", "gr-row"), dirLabel = make("label", "gr-dir"), btns = make("div", "gr-row");
+  name.placeholder = "Type name, e.g. Rules";
+  name.maxLength = 30;
+  name.value = existing ? existing.name : "";
+  name.disabled = !!base; // built-in names are used by existing pages
+  let colorValue = existing ? existing.color : HUES[Math.floor(Math.random() * HUES.length)];
+  const color = colorPicker(colorValue, (c) => (colorValue = c || "gray"));
+  dir.type = "checkbox";
+  dir.checked = existing ? existing.directed : true;
+  dirLabel.append(dir, " Has a direction (A → B)");
+  ok.type = no.type = "button";
+  no.onclick = done;
+  ok.onclick = async () => {
+    const n = name.value.trim().replace(/\s+/g, " ");
+    if (!n) return name.focus();
+    const clash = Object.keys(REL_TYPES).concat("Mentions").some((k) => k.toLowerCase() === n.toLowerCase() && k !== (existing && existing.name));
+    if (clash) return ($("graphStatus").textContent = "That type already exists");
+    ok.disabled = true;
+    try {
+      if (custom && n !== existing.name) {
+        // pages store the type by name, so rename it there too
+        const users = pages.filter((p) => !isTpl(p) && relsOf(p).some((r) => relName(r.type) === existing.name));
+        if (users.length && !confirm(`Rename "${existing.name}" to "${n}" on ${users.length} page${users.length > 1 ? "s" : ""}?`)) return (ok.disabled = false);
+        for (const p of users) setProp(p, "relationships", relsOf(p).map((r) => (relName(r.type) === existing.name ? { ...r, type: n } : r)));
+      }
+      await saveGraphShared((d) => {
+        if (base) d.overrides[existing.name] = { color: colorValue, directed: dir.checked };
+        else if (custom) d.types = d.types.map((t) => (t.name === existing.name ? { name: n, color: colorValue, directed: dir.checked } : t));
+        else d.types.push({ name: n, color: colorValue, directed: dir.checked });
+      }, "Edit relationship types");
+    } catch (e) { $("graphStatus").textContent = "Could not save type: " + e.message; ok.disabled = false; }
+  };
+  name.onkeydown = (e) => e.key === "Enter" && ok.click();
+  top.append(name);
+  btns.append(ok, no);
+  if (custom) {
+    const del = make("button", "", "Delete");
+    del.type = "button";
+    del.onclick = async () => {
+      if (!confirm(`Delete the "${existing.name}" type? Pages using it will show as "Related to".`)) return;
+      try { await saveGraphShared((d) => (d.types = d.types.filter((t) => t.name !== existing.name)), "Edit relationship types"); } catch (e) { $("graphStatus").textContent = "Could not delete: " + e.message; }
+    };
+    btns.append(del);
+  }
+  form.append(top, color, dirLabel, btns);
+  setTimeout(() => name.focus());
+  return form;
+}
+function graphLegend() {
+  const panel = document.querySelector("#graph .graph-legend");
+  const chips = [...Object.keys(REL_TYPES), "Mentions"].map((t) => {
+    const b = make("button", graphHidden.has(t) ? "off" : "", t);
+    b.type = "button";
+    b.title = "Show or hide";
+    b.style.setProperty("--c", cssColor(REL_TYPES[t]) || "var(--line)");
+    b.onclick = () => {
+      graphHidden.delete(t) || graphHidden.add(t);
+      graphLegend();
+      drawGraph();
+    };
+    if (t === "Mentions") return b;
+    const x = make("button", "gr-x", "✎"), row = make("div", "gr-chip");
+    x.type = "button";
+    x.title = "Edit this type";
+    x.onclick = () => row.replaceWith(relTypeForm({ name: t, color: REL_TYPES[t], directed: !REL_UNDIRECTED.has(t) }, graphLegend));
+    row.append(b, x);
+    return row;
+  });
+  const add = make("button", "gr-add", "+ New type");
+  add.type = "button";
+  add.onclick = () => add.replaceWith(relTypeForm(null, graphLegend));
+  panel.replaceChildren(...chips, add);
+}
+const relsOf = (n) => parse(cache[n]?.text || "").meta.relationships || [];
+function relBar(...items) {
+  const bar = $("graphRel"), x = make("button", "", "Close");
+  x.type = "button";
+  x.onclick = () => (bar.hidden = true);
+  bar.replaceChildren(...items, x);
+  bar.hidden = false;
+}
+function pickEdge(edge) {
+  const del = make("button", "", "Remove relationship");
+  del.type = "button";
+  del.onclick = () => {
+    setProp(edge.from, "relationships", relsOf(edge.from).filter((r) => !(r.target === edge.to && r.type === edge.label)));
+    $("graphRel").hidden = true;
+    drawGraph();
+  };
+  relBar(make("span", "", `${edge.from} — ${relName(edge.label)} → ${edge.to}`), del);
+}
+// a text box that suggests existing pages as you type
+function pagePicker(hint, id) {
+  const wrap = make("div", "relationship-target"), i = make("input"), sug = make("div", "relationship-suggestions");
+  let hits = [];
+  i.placeholder = hint;
+  i.id = id;
+  i.autocomplete = "off";
+  i.setAttribute("aria-label", hint);
+  sug.hidden = true;
+  const show = () => {
+    const q = i.value.trim().toLowerCase();
+    hits = pages.filter((n) => !isTpl(n) && n.toLowerCase().includes(q)).sort((a, b) => (a.toLowerCase().startsWith(q) ? 0 : 1) - (b.toLowerCase().startsWith(q) ? 0 : 1) || a.localeCompare(b)).slice(0, 8);
+    sug.replaceChildren(...hits.map((n) => {
+      const o = make("button", "", n);
+      o.type = "button";
+      o.onmousedown = (e) => { e.preventDefault(); i.value = n; sug.hidden = true; };
+      return o;
+    }));
+    sug.hidden = !hits.length;
+  };
+  i.oninput = i.onfocus = show;
+  i.onblur = () => (sug.hidden = true);
+  i.onkeydown = (e) => {
+    if (e.key === "Enter" && !sug.hidden && hits.length && !pages.includes(i.value.trim())) (e.preventDefault(), (i.value = hits[0]), (sug.hidden = true));
+    else if (e.key === "Escape") sug.hidden = true;
+  };
+  wrap.append(i, sug);
+  return wrap;
+}
+$("graphConnect").onclick = () => {
+  const from = pagePicker("From page", "relFrom"), to = pagePicker("To page", "relTo"), type = relSelect(), add = make("button", "", "Add"),
+    hint = make("span", "graph-dir");
+  const arrow = () => (hint.textContent = relDirected(type.value) ? "→" : "—");
+  type.onchange = arrow;
+  arrow();
+  add.type = "button";
+  add.onclick = () => {
+    const f = from.firstChild.value.trim(), t = to.firstChild.value.trim();
+    if (f === t || !cache[f] || !cache[t]) return ($("graphStatus").textContent = "Pick two different pages");
+    if (!relsOf(f).some((r) => r.target === t && relName(r.type) === type.value)) setProp(f, "relationships", [...relsOf(f), { type: type.value, target: t }]);
+    to.firstChild.value = "";
+    drawGraph();
+    graphHeat(0.5);
+  };
+  relBar(from, type, hint, to, add);
+};
+// while the bar is open, clicking pages fills it in instead of opening them
+function graphPick(name) {
+  const from = $("relFrom"), to = $("relTo");
+  if ($("graphRel").hidden || !from) return false;
+  (from.value ? to : from).value = name;
+  return true;
 }
 async function loadGraphLayout() {
   try {
@@ -4937,8 +5439,13 @@ async function showGraph() {
     if (!pages.length) await loadList();
     await indexingPromise;
     if (!graphLoaded) await loadGraphLayout();
+    if (!$("graphSettingsBody").children.length) graphSettingsUI();
+    graphLegend();
+    $("graphRel").hidden = true;
+    graphOwnView = false;
     drawGraph();
     fitGraph();
+    graphHeat(0.3);
     say("");
   } catch (e) {
     say("Could not load graph: " + e.message);
@@ -4969,46 +5476,105 @@ $("graphReset").onclick = () => {
   graphPositions = {};
   drawGraph();
   fitGraph();
+  graphOwnView = false;
+  graphHeat(1);
   $("graphStatus").textContent = "Default layout · unsaved";
 };
 function fitGraph() {
-  const n = graphNodes;
+  const n = graphNodes.filter((p) => GS.orphans || p.degree);
   if (!n.length) return;
-  const minX = Math.min(...n.map((p) => p.x - p.w / 2)) - 30,
-    minY = Math.min(...n.map((p) => p.y)) - 40,
-    maxX = Math.max(...n.map((p) => p.x + p.w / 2)) + 30,
-    maxY = Math.max(...n.map((p) => p.y)) + 60;
+  const minX = Math.min(...n.map((p) => p.x - p.w / 2)) - 70,
+    minY = Math.min(...n.map((p) => p.y)) - 70,
+    maxX = Math.max(...n.map((p) => p.x + p.w / 2)) + 70,
+    maxY = Math.max(...n.map((p) => p.y)) + 120;
   const box = $("graphWorld").ownerSVGElement.getBoundingClientRect(),
     k = Math.max(1, (maxX - minX) / box.width, (maxY - minY) / box.height);
   // names stay readable however far out the graph is fitted
-  $("graphWorld").style.setProperty("--k", Math.min(k, 3));
+  graphK = Math.min(k, 3);
+  $("graphWorld").style.setProperty("--k", graphK);
+  for (const g of $("graphWorld").querySelectorAll(".graph-node")) {
+    const n = graphByName[g.dataset.name];
+    if (n) g.setAttribute("transform", `translate(${n.x} ${n.y}) scale(${graphK})`);
+  }
   graphView.w = box.width * k;
   graphView.h = box.height * k;
   graphView.x = (minX + maxX - graphView.w) / 2;
   graphView.y = (minY + maxY - graphView.h) / 2;
-  drawGraph();
+  $("graphWorld").classList.toggle("zoomed", graphView.w < 1100);
+  $("graphSvg").setAttribute("viewBox", `${graphView.x} ${graphView.y} ${graphView.w} ${graphView.h}`);
+  placeEdges();
 }
-$("graphFit").onclick = fitGraph;
+$("graphFit").onclick = () => ((graphOwnView = false), fitGraph());
+const graphZoomBy = (f) => {
+  if (graphView.w * f < 350 || graphView.w * f > 12000) return;
+  graphOwnView = true;
+  const cx = graphView.x + graphView.w / 2, cy = graphView.y + graphView.h / 2;
+  graphView.w *= f; graphView.h *= f;
+  graphView.x = cx - graphView.w / 2; graphView.y = cy - graphView.h / 2;
+  $("graphSvg").setAttribute("viewBox", `${graphView.x} ${graphView.y} ${graphView.w} ${graphView.h}`);
+  $("graphWorld").classList.toggle("zoomed", graphView.w < 1100);
+};
+function graphSettingsUI() {
+  const body = $("graphSettingsBody"), keep = () => { try { localStorage.setItem("retrograde-graph-settings", JSON.stringify(GS)); } catch (e) {} };
+  const head = (t) => make("h4", "", t);
+  const slider = (label, key, min, max, step, redraw) => {
+    const row = make("label", "gs-row"), val = make("span", "gs-val"), i = make("input");
+    i.type = "range"; i.min = min; i.max = max; i.step = step; i.value = GS[key];
+    const show = () => (val.textContent = step < 1 ? (+i.value).toFixed(2) : i.value);
+    show();
+    i.oninput = () => { GS[key] = +i.value; show(); keep(); redraw ? drawGraph() : graphHeat(0.6); };
+    const line = make("div", "gs-line");
+    line.append(val, i);
+    row.append(make("span", "", label), line);
+    return row;
+  };
+  const toggle = (label, key) => {
+    const row = make("label", "gs-check"), i = make("input");
+    i.type = "checkbox"; i.checked = GS[key];
+    i.onchange = () => { GS[key] = i.checked; keep(); drawGraph(); if (key === "orphans") fitGraph(); };
+    row.append(i, " " + label);
+    return row;
+  };
+  const reset = make("button", "", "Restore defaults");
+  reset.type = "button";
+  reset.onclick = () => { Object.assign(GS, GS_DEFAULT); keep(); graphSettingsUI(); drawGraph(); graphHeat(0.8); };
+  body.replaceChildren(
+    head("Forces"), slider("Center force", "center", 0, 3, 0.05), slider("Repel force", "repel", 0, 4, 0.05), slider("Link force", "link", 0, 3, 0.05), slider("Link distance", "dist", 40, 400, 5),
+    head("Display"), slider("Node size", "node", 0.5, 2, 0.05, true), slider("Text size", "text", 0.6, 2, 0.05, true),
+    toggle("Show pages with no connections", "orphans"), toggle("Always show relationship names", "labels"), toggle("Show arrows", "arrows"), reset,
+  );
+}
+$("graphIn").onclick = () => graphZoomBy(0.8);
+$("graphOut").onclick = () => graphZoomBy(1.25);
+$("graphFreeze").onclick = () => {
+  graphFrozen = !graphFrozen;
+  $("graphFreeze").textContent = graphFrozen ? "Unfreeze" : "Freeze";
+  $("graphFreeze").setAttribute("aria-pressed", graphFrozen);
+  if (!graphFrozen) graphHeat(0.3);
+};
 $("graphSvg").addEventListener("pointerdown", (e) => {
   if (e.target.closest(".graph-node")) return;
   const svg = $("graphSvg"),
-    start = graphSvgPoint(e),
     origin = { x: graphView.x, y: graphView.y };
   svg.classList.add("panning");
+  graphOwnView = true;
   svg.setPointerCapture(e.pointerId);
   const move = (ev) => {
-    const p = graphSvgPoint(ev);
-    graphView.x = origin.x - (p.x - start.x);
-    graphView.y = origin.y - (p.y - start.y);
+    // measure the drag in screen pixels: the view itself moves while dragging, so svg coordinates would feed back
+    const box = svg.getBoundingClientRect(), k = graphView.w / box.width;
+    graphView.x = origin.x - (ev.clientX - e.clientX) * k;
+    graphView.y = origin.y - (ev.clientY - e.clientY) * k;
     svg.setAttribute("viewBox", `${graphView.x} ${graphView.y} ${graphView.w} ${graphView.h}`);
   };
   const up = () => {
     svg.classList.remove("panning");
     svg.removeEventListener("pointermove", move);
     svg.removeEventListener("pointerup", up);
+    svg.removeEventListener("pointercancel", up);
   };
   svg.addEventListener("pointermove", move);
   svg.addEventListener("pointerup", up);
+  svg.addEventListener("pointercancel", up);
 });
 $("graphSvg").addEventListener(
   "wheel",
@@ -5017,11 +5583,13 @@ $("graphSvg").addEventListener(
     const p = graphSvgPoint(e),
       factor = e.deltaY > 0 ? 1.12 : 0.89;
     if (graphView.w * factor < 350 || graphView.w * factor > 12000) return;
+    graphOwnView = true;
     graphView.w *= factor;
     graphView.h *= factor;
     graphView.x = p.x - (p.x - graphView.x) * factor;
     graphView.y = p.y - (p.y - graphView.y) * factor;
     $("graphSvg").setAttribute("viewBox", `${graphView.x} ${graphView.y} ${graphView.w} ${graphView.h}`);
+    $("graphWorld").classList.toggle("zoomed", graphView.w < 1100);
   },
   { passive: false },
 );
@@ -5735,10 +6303,7 @@ function renderRelationshipEditor(items = []) {
 function addRelationshipRow(type = "", target = "") {
   const row = document.createElement("div");
   row.className = "relationship-row";
-  const rel = document.createElement("input");
-  rel.placeholder = "Relationship (e.g. works for)";
-  rel.value = type;
-  rel.setAttribute("aria-label", "Relationship type");
+  const rel = relSelect(type);
   const targetWrap = document.createElement("div");
   targetWrap.className = "relationship-target";
   const dest = document.createElement("input");
@@ -5938,6 +6503,14 @@ $("cat").onchange = async () => {
   rebuildEditor();
   scheduleAutosave();
   lastTpl = body();
+  // Characters and Zones start blank, so pick their saved template for the new page
+  await loadTemplateNames();
+  const pick = $("templateProperty");
+  if (name === cur && ["characters", "zones"].includes(cat) && templateNames.includes(cat) && !pick.value) {
+    fillTemplateSelect(cat);
+    await pick.onchange();
+    lastTpl = body();
+  }
 };
 async function open(name) {
   if (isTpl(name) || !cache[name]) say("Loading…");
@@ -6575,30 +7148,15 @@ function paint(range, name) {
   getSelection().removeAllRanges();
   getSelection().addRange(again);
 }
-$("colorTools").querySelectorAll("button").forEach((b) => {
-  b.onclick = () => {
-    const sel = getSelection();
-    if (!sel.rangeCount || sel.isCollapsed || !$("rich").contains(sel.anchorNode)) return say("Select some text first.");
-    paint(sel.getRangeAt(0), b.dataset.color);
-    $("colorTools").open = false;
-    touched = true;
-    scheduleAutosave();
-  };
-});
-/* custom colour: the picker steals focus, so the selection is remembered when it is clicked */
-let colorRange = null;
-const grabRange = () => { const s = getSelection(); colorRange = s.rangeCount && !s.isCollapsed && $("rich").contains(s.anchorNode) ? s.getRangeAt(0).cloneRange() : null; };
-$("colorCustom").addEventListener("pointerdown", grabRange);
-$("colorCustom").addEventListener("click", (e) => { if (!colorRange) grabRange(); if (!colorRange) { e.preventDefault(); say("Select some text first."); } });
-$("colorCustom").addEventListener("change", () => {
-  if (!colorRange) return;
-  paint(colorRange, $("colorCustom").value);
-  $("colorCustom").parentNode.style.background = $("colorCustom").value;
-  colorRange = null;
+// the colour menu is the shared palette; Clear removes the colour from the selection
+$("colorMenu").replaceChildren(colorPalette("", (name) => {
+  const sel = getSelection();
+  if (!sel.rangeCount || sel.isCollapsed || !$("rich").contains(sel.anchorNode)) return say("Select some text first.");
+  paint(sel.getRangeAt(0), name);
   $("colorTools").open = false;
   touched = true;
   scheduleAutosave();
-});
+}, "Clear colour"));
 /* Dividers: click one to select it, then Delete, Backspace or the button removes it */
 let pickedRule = null;
 function pickRule(hr) {
@@ -7740,6 +8298,7 @@ async function start(verify = false) {
   last = location.hash;
   go();
   loadTypes();
+  loadGraphTypes();
   loadTemplateNames();
   syncWorkspace();
   startWorkspaceSync();
@@ -7794,7 +8353,20 @@ const structured = (id) => {
   return t && (t.facts.length || t.sections.length) ? t : null;
 };
 const plainTypes = () => types.filter((t) => !["characters", "zones", "_shared"].includes(t.id));
-const catPairs = () => [["characters", "Characters"], ...plainTypes().map((t) => [t.id, t.name]), ["zones", "Zones"]];
+/* Category order: the order of types.json is the order everywhere (sidebar, Home, Collections, graph, new-page picker).
+   Characters and Zones are built in: until the order is first saved they sit first and last, and "removed" only hides them. */
+const BUILTIN_CATS = { characters: "Characters", zones: "Zones" };
+const zonesType = () => ({ id: "zones", name: "Zones", facts: [], sections: [], starter: "" });
+const allCats = () => {
+  const list = types.filter((t) => t.id !== "_shared");
+  if (!list.some((t) => t.id === "characters")) list.unshift({ id: "characters", name: "Characters" });
+  if (!list.some((t) => t.id === "zones")) list.push({ id: "zones", name: "Zones" });
+  return list;
+};
+const catPairs = () => allCats().filter((t) => !t.removed).map((t) => [t.id, BUILTIN_CATS[t.id] || t.name]);
+// a built-in that has never been saved gets its full entry the first time the order is written
+const fullCat = (t) => (types.some((x) => x.id === t.id) ? t : t.id === "characters" ? charType() : t.id === "zones" ? zonesType() : t);
+const withShared = (list) => [...list, ...types.filter((t) => t.id === "_shared")];
 const TYPE_COLORS = ["#dc4444", "#0d9488", "#c026d3", "#65a30d", "#8b5cf6", "#0284c7", "#64748b", "#b45309"];
 function applyTypes() {
   CATS.splice(0, CATS.length, ...catPairs().map((p) => p[0]));
@@ -7835,23 +8407,34 @@ const imgFor = (src, alt) => {
 };
 /* the type editor window */
 function openTypes(id) {
-  // Characters and Zones are built in and run entirely on their templates
-  if (id === undefined || id === "characters" || id === "zones") id = plainTypes()[0]?.id || "";
-  const chars = false;
-  const dialog = $("typeDialog"), current = chars ? charType() : typeOf(id), t = current || type("", "");
+  // Characters and Zones are built in: only their colour and icon are set here, their layout is in Templates
+  if (id === undefined) id = plainTypes()[0]?.id || "";
+  const builtin = id === "characters" || id === "zones", chars = false;
+  const dialog = $("typeDialog"),
+    current = typeOf(id) || (id === "characters" ? charType() : id === "zones" ? { id: "zones", name: "Zones", facts: [], sections: [], starter: "" } : null),
+    t = current || type("", "");
   const input = (value, placeholder) => Object.assign(make("input"), { value, placeholder, ariaLabel: placeholder });
   const button = (label, onclick) => Object.assign(make("button", "", label), { type: "button", onclick });
-  const pick = make("select");
-  plainTypes().map((x) => [x.id, x.name]).forEach(([v, n]) => pick.add(new Option(n, v)));
-  pick.add(new Option("+ New category", ""));
-  pick.value = current ? id : "";
   // zones and character starting values are filled in on a normal page
   const goTo = (page) => {
     dialog.close();
     location.hash = encodeURIComponent("~template/" + page);
   };
-  pick.onchange = () => openTypes(pick.value);
   const name = input(t.name, "Category name");
+  // colour and icon: shown in the sidebar and on the graph
+  let color = t.color || "", icon = t.icon || "";
+  const style = make("div", "ct-style"), iconBtn = button("", () => openIcons((n) => { icon = n; paintIcon(); })), noIcon = button("No icon", () => { icon = ""; paintIcon(); });
+  const colorPick = colorPicker(color, (c) => { color = c; paintIcon(); }, "Default colour");
+  iconBtn.className = "ic-btn";
+  const paintIcon = () => {
+    iconBtn.innerHTML = (icon && ICONS[icon] ? iconSvg(icon) : "") + (icon ? " " + icon : "Choose icon");
+    iconBtn.style.color = cssColor(color);
+    noIcon.hidden = !icon;
+  };
+  paintIcon();
+  const iconRow = make("div");
+  iconRow.append(iconBtn, noIcon);
+  style.append(make("span", "", "Color"), colorPick, make("span", "", "Icon"), iconRow);
   const rows = (items, build, blank, addLabel) => {
     const box = make("div");
     const add = (item) => {
@@ -7880,7 +8463,7 @@ function openTypes(id) {
     item.id ||= newId(item.label);
     return item;
   }).filter((item) => item.label);
-  const commit = async (next) => {
+  const commit = async (next, reopen) => {
     try {
       const r = await api("/contents/types.json", "PUT", { message: "Edit page types", content: b64(JSON.stringify(next, null, 2)), ...(typesSha && { sha: typesSha }) });
       typesSha = r.content.sha;
@@ -7888,7 +8471,15 @@ function openTypes(id) {
       localStorage.setItem("retrograde-types", JSON.stringify(types));
       applyTypes();
       drawList();
+      if (reopen !== undefined) {
+        // order / remove: keep the window open and refresh whatever is showing behind it
+        if (!$("graph").hidden) drawGraph();
+        if (!$("collections").hidden) { drawControls(); drawCollections(); }
+        else if (!$("home").hidden) drawHome();
+        return openTypes(reopen);
+      }
       dialog.close();
+      if (!$("graph").hidden) drawGraph();
       if (route()) open(route());
       else if (!$("collections").hidden) {
         drawControls();
@@ -7900,15 +8491,69 @@ function openTypes(id) {
   };
   const save = () => {
     if (!name.value.trim()) return name.focus();
-    const saved = { ...t, id: t.id || newId(name.value), name: chars ? "Characters" : name.value.trim(), facts: collect(facts[0], chars ? ["label"] : ["label", "kind", "options"]), sections: collect(sections[0], ["label", "tab"]), starter: starter.value };
-    commit(types.some((x) => x.id === saved.id) ? types.map((x) => (x.id === saved.id ? saved : x)) : [...types, saved]);
+    const saved = builtin
+      ? { ...t, color, icon }
+      : { ...t, id: t.id || newId(name.value), name: chars ? "Characters" : name.value.trim(), facts: collect(facts[0], chars ? ["label"] : ["label", "kind", "options"]), sections: collect(sections[0], ["label", "tab"]), starter: starter.value, color, icon };
+    const full = allCats().map(fullCat);
+    commit(withShared(full.some((x) => x.id === saved.id) ? full.map((x) => (x.id === saved.id ? saved : x)) : [...full, saved]));
   };
   const actions = make("div", "zt-row");
   actions.append(button("Save", save), button("Cancel", () => dialog.close()));
-  if (current && !chars) actions.append(button("Delete category", () => confirm("Delete this category? Its pages are kept and move to Other pages.") && commit(types.filter((x) => x.id !== t.id))));
+  // the order below is the order categories appear in the sidebar, Home, Collections and the graph
+  const cats = allCats().filter((c) => !c.removed), full = allCats().map(fullCat);
+  const saveOrder = (ids) => {
+    let k = 0;
+    const byId = Object.fromEntries(full.map((x) => [x.id, x]));
+    commit(withShared(full.map((x) => (x.removed ? x : byId[ids[k++]]))), id);
+  };
+  const move = (i, d) => {
+    const ids = cats.map((c) => c.id);
+    if (i + d < 0 || i + d >= ids.length) return;
+    [ids[i], ids[i + d]] = [ids[i + d], ids[i]];
+    saveOrder(ids);
+  };
+  const remove = (c) => {
+    const nm = BUILTIN_CATS[c.id] || c.name, built = c.id in BUILTIN_CATS;
+    if (!confirm(`Remove "${nm}"? Its pages are kept and move to Other pages.` + (built ? " You can restore it from this window." : ""))) return;
+    const next = built ? full.map((x) => (x.id === c.id ? { ...x, removed: true } : x)) : full.filter((x) => x.id !== c.id);
+    commit(withShared(next), c.id === id ? next.find((x) => !x.removed && x.id !== c.id)?.id || "" : id);
+  };
+  let dragId = null;
+  const list = make("ul", "ct-order");
+  cats.forEach((c, i) => {
+    const li = make("li", c.id === id ? "on" : ""), nm = BUILTIN_CATS[c.id] || c.name, col = cssColor(c.color);
+    const mark = c.icon && ICONS[c.icon] ? navIcon(c.icon, col) : Object.assign(make("span", "nav-dot"), { style: col ? `background:${col}` : "" });
+    const grip = make("span", "grip", "⠿"), up = button("↑", () => move(i, -1)), down = button("↓", () => move(i, 1));
+    grip.setAttribute("aria-hidden", "true");
+    up.ariaLabel = "Move " + nm + " up"; up.disabled = i === 0;
+    down.ariaLabel = "Move " + nm + " down"; down.disabled = i === cats.length - 1;
+    const label = button(nm, () => openTypes(c.id));
+    label.className = "ct-name";
+    li.draggable = true;
+    li.ondragstart = (e) => { dragId = c.id; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", c.id); li.classList.add("drag"); };
+    li.ondragend = () => { dragId = null; li.classList.remove("drag"); };
+    li.ondragover = (e) => { if (dragId) { e.preventDefault(); li.classList.add("over"); } };
+    li.ondragleave = () => li.classList.remove("over");
+    li.ondrop = (e) => {
+      e.preventDefault();
+      li.classList.remove("over");
+      if (!dragId || dragId === c.id) return;
+      const ids = cats.map((x) => x.id), from = ids.indexOf(dragId), to = ids.indexOf(c.id);
+      ids.splice(from, 1);
+      ids.splice(to, 0, dragId);
+      saveOrder(ids);
+    };
+    li.append(grip, mark, label, up, down, button("Remove", () => remove(c)));
+    list.append(li);
+  });
+  const gone = allCats().filter((c) => c.removed);
   const box = make("div", "ct");
-  box.append(make("h2", "", "Categories"), make("p", "", "Categories group your pages and decide which properties show as table columns. Pick one to rename it or change its properties."), pick, Object.assign(make("button", "link", "Edit shared properties"), { type: "button", onclick: openShared }));
-  box.append(name,
+  box.append(make("h2", "", "Categories"), make("p", "", "Drag categories, or use the arrows, to set the order they appear in everywhere: sidebar, Home, Collections and the graph. Pick one to rename it or change its colour and properties."), list, button("+ New category", () => openTypes("")));
+  if (gone.length) box.append(make("p", "ct-gone", "Removed: "), ...gone.map((c) => button("Restore " + BUILTIN_CATS[c.id], () => commit(withShared(full.map((x) => { if (x.id === c.id) { x = { ...x }; delete x.removed; } return x; })), c.id))));
+  box.append(Object.assign(make("button", "link", "Edit shared properties"), { type: "button", onclick: openShared }));
+  if (builtin) box.append(style, make("p", "", "Its layout and properties are edited under Templates in the sidebar."), actions);
+  else
+    box.append(name, style,
       make("h3", "", "Properties (table columns)"), ...facts,
       make("h3", "", "Writing sections"), ...sections,
       make("p", "", "Page layouts (infobox, tabs) are edited under Templates in the sidebar."),
@@ -8674,7 +9319,7 @@ function atlasPicked(p) { return window.atlasSetImage(p); }
   const AT = "/contents/shared/atlas.json", views = ["home", "page", "collections", "graph", "config", "notepad", "glossary", "atlas"];
   // pin and area colours are the text colour variables, so they follow the theme
   const LEGACY = { "#e0592a": "red", "#f5a623": "orange", "#3b82f6": "blue", "#a855f7": "purple", "#ec4899": "pink", "#14b8a6": "green", "#ffffff": "yellow" };
-  const isHex = (c) => /^#[0-9a-f]{6}$/i.test(c || ""), colorVar = (c) => (isHex(c) ? c : `var(--c-${COLOR_NAMES.includes(c) ? c : "red"})`);
+  const colorVar = (c) => cssColor(c) || "var(--c-red)";
   const SHAPES = {
     pin: '<path d="M16 39C16 39 3 24 3 14a13 13 0 0 1 26 0c0 10-13 25-13 25z"/>',
     circle: '<circle cx="16" cy="16" r="12"/>',
@@ -9021,13 +9666,7 @@ function atlasPicked(p) { return window.atlasSetImage(p); }
     const nameRow = row("", name, close);
     nameRow.firstChild.style.flex = "1";
     const sizes = ["large", "small"].map((s) => { const b = make("button", (m.size || "large") === s ? "on" : "", s === "large" ? "Large" : "Small"); b.type = "button"; b.onclick = () => { upd({ size: s }); select(id); }; return b; });
-    const sws = COLOR_NAMES.map((c) => { const b = make("button", "sw" + ((m.color || "red") === c ? " on" : "")); b.type = "button"; b.style.background = `var(--c-${c})`; b.setAttribute("aria-label", "Colour " + c); b.onclick = () => { upd({ color: c }); select(id); }; return b; });
-    const cust = make("label", "sw custom" + (isHex(m.color) ? " on" : "")), picker = make("input");
-    picker.type = "color"; picker.value = isHex(m.color) ? m.color : "#3b82f6"; cust.title = "Custom colour";
-    if (isHex(m.color)) cust.style.background = m.color;
-    picker.oninput = () => upd({ color: picker.value }, false);
-    picker.onchange = () => { upd({ color: picker.value }); select(id); };
-    cust.append(picker); sws.push(cust);
+    const colors = colorPicker(m.color || "red", (c) => { upd({ color: c || "red" }); select(id); });
     const shps = Object.keys(SHAPES).map((s) => { const b = make("button", "shp" + ((m.shape || "pin") === s ? " on" : "")); b.type = "button"; b.innerHTML = svg(s, "currentColor", "small").replace(` stroke="${INK}"`, ' stroke="none"'); b.title = s; b.onclick = () => { upd({ shape: s }); select(id); }; return b; });
     const disp = make("select");
     disp.add(new Option("On hover", "hover")); disp.add(new Option("Always", "always"));
@@ -9067,7 +9706,7 @@ function atlasPicked(p) { return window.atlasSetImage(p); }
     noIc.hidden = !m.icon;
     noIc.onclick = () => { upd({ icon: "" }); select(id); };
     const open = make("button", "", "Open page"); open.type = "button"; open.hidden = !m.page; open.onclick = () => (location.hash = encodeURIComponent(m.page));
-    box.replaceChildren(nameRow, ...(isA ? [] : [row("Size", ...sizes)]), row("", ...sws), ...(isA ? [] : [row("", ...shps), row("Icon", ic, noIc), row("Display", disp)]), row("Link", pagePicker(link, setLink)), row("", np), hint, row("", open, del));
+    box.replaceChildren(nameRow, ...(isA ? [] : [row("Size", ...sizes)]), row("Colour", colors), ...(isA ? [] : [row("", ...shps), row("Icon", ic, noIc), row("Display", disp)]), row("Link", pagePicker(link, setLink)), row("", np), hint, row("", open, del));
     box.hidden = false;
     if (focus) name.focus();
   }
