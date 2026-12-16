@@ -2410,8 +2410,8 @@ input.wb-ititle{display:block;width:calc(100% - 20px);margin:6px 10px 0;border:1
 .wb-row input,.wb-row select{width:100%;min-width:0;box-sizing:border-box;padding:4px 6px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
 .wb-row input[readonly]{border-color:transparent;background:transparent;font-weight:600}
 .wb-x,.wb-colx{padding:2px 8px;margin:0}
-.wb-addrow{display:none}
-#rich .wb-addrow{display:block;margin:4px 10px 0}
+.wb-addrow,.wb-addhead{display:none}
+#rich .wb-addrow,#rich .wb-addhead{display:block;margin:4px 10px 0}
 /* tabs */
 .wb-tabbar{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 16px;border-bottom:2px solid var(--line)}
 .wb-tab{margin:0 0 -2px;padding:9px 16px;border:0;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;background:none;color:var(--muted);font:inherit;font-weight:500;cursor:pointer}
@@ -2710,11 +2710,48 @@ input.wb-label{font-weight:700}
 #view,#rich{zoom:var(--set-size,1);line-height:var(--set-line,1.6)}
 main:has(#page:not([hidden])){max-width:var(--set-width,1200px)}
 #list{zoom:var(--set-side,1)}
+/* language profiles */
+body.lang-page #edit,body.lang-page #importPage{display:none}
+/* the language actions live in the ... menu, and only show on a language page */
+.lg-item{display:none}
+body.lang-page button.lg-item{display:block}
+body.lang-page hr.lg-item{display:block;width:100%;margin:4px 0;border:0;border-top:1px solid var(--line)}
+#pageMenu > div button{white-space:nowrap}
+/* upload progress in the file browser */
+#upBox{display:flex;flex-direction:column;gap:4px;margin:6px 0}
+#upBar{width:100%;accent-color:var(--accent)}
+.lg-view{max-width:none}
+/* same size and spacing as an infobox on any other page */
+.lg-top{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.lg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 32px;align-items:start}
+.lg-view .wb-infobox{float:none;width:100%;margin:4px 0 20px}
+.lg-view h2,.lg-view h3{border:0}
+.lg-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lg-chips strong{width:100%}
+.lg-chips span{border:1px solid var(--line);border-radius:6px;padding:2px 9px}
+.lg-dict td:nth-child(2){color:var(--accent);font-weight:600}
+@media (max-width:800px){.lg-top,.lg-two{grid-template-columns:minmax(0,1fr)}.lg-top .wb-infobox{order:-1}}
+.lg-view section{margin-top:28px}
+.lg-pre{white-space:pre-wrap}
+.lg-en{color:var(--muted)}
+
+.lg-text{font-family:"Noto Serif","DejaVu Serif",Cambria,serif;font-style:normal;font-size:1.15em;line-height:1.8;white-space:pre-wrap}
+.lg-sample{margin-bottom:24px}
+.lg-sample audio{width:100%;max-width:360px}
+.lg-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.lg-scroll{overflow-x:auto}
+.lg-scroll table{width:100%;border-collapse:collapse}
+.lg-scroll th,.lg-scroll td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
+.lg-view input,.lg-view textarea,.lg-view select{box-sizing:border-box;margin:0 0 8px}
+.lg-view input,.lg-view textarea{display:block;width:100%}
+.lg-view textarea{min-height:90px}
+.lg-form label{display:block}
+.lg-form fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
   <div class="nav-search-wrap"><input id="search" type="search" placeholder="Search…" aria-label="Search pages"></div>
-  <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="atlasButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Atlas</button><button id="glossaryButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button><details class="nav-more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" stroke-linecap="round"/></svg>More</summary><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="imagesButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Images</button><button id="templatesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/></svg>Templates</button><button id="typesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Categories</button></details></div>
+  <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="newLanguage"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>New language</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="atlasButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Atlas</button><button id="glossaryButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button><details class="nav-more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" stroke-linecap="round"/></svg>More</summary><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="imagesButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Images</button><button id="templatesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/></svg>Templates</button><button id="typesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Categories</button></details></div>
   <div class="nav-section-head">Pages <span id="navTotal"></span></div><div id="list"></div>
   <div class="nav-bottom"><button id="setup" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button></div>
 </nav>
@@ -2745,7 +2782,7 @@ main:has(#page:not([hidden])){max-width:var(--set-width,1200px)}
 <section id="atlas" hidden><div class="at-top"><span id="atlasStatus" aria-live="polite"></span><button type="button" id="atlasAreaToggle" title="Show or hide areas">Areas</button><button type="button" id="atlasEdit">Edit map</button></div><div id="atlasVp"><div id="atlasWorld"><img id="atlasImg" alt="Map" draggable="false"><svg id="atlasAreas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="atlasPins"></div><div id="atlasHandles"></div></div><div id="atlasEmpty" class="at-ui" hidden><strong>This map is empty</strong><span>Choose an image from your uploads to use as the map.</span><button type="button" id="atlasPickEmpty">Add map</button></div><div id="atlasTools" class="at-ui" hidden><button type="button" id="toolSelect" title="Select and move (V)" class="on">Select</button><button type="button" id="toolPin" title="Place a pin (P)">Pin</button><button type="button" id="toolArea" title="Draw an area (A)">Area</button><span class="at-sep"></span><button type="button" id="atlasPick" title="Swap the map image">Map image</button></div><div id="atlasZoom" class="at-ui"><button type="button" id="atlasFit" title="Fit map" aria-label="Fit map">⛶</button><button type="button" id="atlasOut" aria-label="Zoom out">−</button><button type="button" id="atlasIn" aria-label="Zoom in">+</button></div><div id="atlasInspector" class="at-ui" hidden></div></div></section><section id="glossary" hidden><h1>Glossary</h1><p id="glStatus" aria-live="polite"></p><div class="gl-bar"><input type="search" id="glSearch" placeholder="Search words…" aria-label="Search glossary"><button type="button" id="glNew" hidden>+ New word</button><button type="button" id="glEdit">Edit</button></div><div id="glForm" hidden></div><div id="glList"></div></section><section id="notepad" hidden><h1>Notepad</h1><p>Temporary ideas. Shared with everyone. Saves as you type.</p><p id="notepadStatus" aria-live="polite"></p><textarea id="notepadText" aria-label="Notepad" placeholder="Write anything…"></textarea></section>
 <div id="pageHeader" hidden><img alt=""></div>
 <dialog id="typeDialog"></dialog><dialog id="historyDialog"></dialog><dialog id="lightbox" aria-label="Picture"><img alt=""></dialog>
-<section id="page" hidden><p id="presence" role="status" hidden></p><div class="title-row"><h1 id="title"></h1><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><details class="menu" id="pageMenu"><summary aria-label="More page actions">⋯</summary><div><button id="historyButton" type="button">History</button><button id="exportText" type="button">Export text</button><button id="rename">Rename</button><button id="trash">Move to trash</button></div></details></div></div><p id="editedAt"></p><div id="headerTools" hidden><input id="headerImage" type="hidden"><input id="iconImage" type="hidden"><button id="iconChoose" type="button">Add icon</button><button id="iconRemove" type="button" hidden>Remove icon</button><button id="headerChoose" type="button">Add header image</button><label id="headerPosRow">Move image up or down<input id="headerPos" type="range" min="0" max="100"></label><button id="headerRemove" type="button">Remove header</button></div><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
+<section id="page" hidden><p id="presence" role="status" hidden></p><div class="title-row"><h1 id="title"></h1><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="importPage" type="button">Import</button><input id="importFile" type="file" accept=".txt,.md,.json" hidden><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><details class="menu" id="pageMenu"><summary aria-label="More page actions">⋯</summary><div><button id="lgEdit" class="lg-item" type="button">Edit text and examples</button><button id="lgImport" class="lg-item" type="button">Import Kronglang file</button><button id="lgImage" class="lg-item" type="button">Add image</button><hr class="lg-item"><button id="historyButton" type="button">History</button><button id="exportText" type="button">Export text</button><button id="rename">Rename</button><button id="lgSwitch" class="lg-item" type="button">Switch to normal page</button><button id="trash">Move to trash</button></div></details></div></div><p id="editedAt"></p><div id="headerTools" hidden><input id="headerImage" type="hidden"><input id="iconImage" type="hidden"><button id="iconChoose" type="button">Add icon</button><button id="iconRemove" type="button" hidden>Remove icon</button><button id="headerChoose" type="button">Add header image</button><label id="headerPosRow">Move image up or down<input id="headerPos" type="range" min="0" max="100"></label><button id="headerRemove" type="button">Remove header</button></div><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
 <details id="pageDetails" class="editor-details" hidden><summary>Page details</summary>
 <p><label id="catrow">Category <select id="cat"><option value="">None</option><option value="companies">Companies</option><option value="characters">Characters</option><option value="zones">Zones</option><option value="society">Society</option><option value="basics">Basics</option></select></label><span id="catname"></span></p>
 <div id="propGrid"><div id="catDetails"></div>
@@ -2760,7 +2797,7 @@ main:has(#page:not([hidden])){max-width:var(--set-width,1200px)}
 <div id="wipBanner" hidden>Work in progress<small>This page is still being written and may change.</small></div><section id="characterEditor" hidden></section><div id="characterView" hidden></div><div id="view"></div><div id="rich" contenteditable="true" hidden></div><textarea id="advanced" spellcheck="false" aria-label="Page Markdown" hidden></textarea><section id="subpages" class="subpages" hidden><div class="subpages-head"><h2>Subpages</h2><button id="addSubpage" type="button">+ New subpage</button></div><div id="subpageList"></div></section><div id="side"></div></section><button id="removeRule" type="button" hidden>Remove divider</button>
 <div id="sug" hidden></div><div id="peek" role="tooltip" hidden></div><div id="dropline" hidden></div>
 </main>
-<dialog id="picker"><input id="isearch" placeholder="Search files"><div id="path"><button id="up">← Back</button><span id="where"></span><button id="multiToggle" type="button">Select several</button></div><p id="pmsg"></p><div id="grid"></div>
+<dialog id="picker"><input id="isearch" placeholder="Search files"><div id="path"><button id="up">← Back</button><span id="where"></span><button id="multiToggle" type="button">Select several</button></div><p id="pmsg"></p><div id="upBox" hidden><span id="upLabel"></span><progress id="upBar" max="1"></progress></div><div id="grid"></div>
 <div id="imgActions" hidden><span id="imgCount"></span><button id="imgRename" type="button">Rename</button><button id="imgReplace" type="button">Replace</button><select id="imgMove" aria-label="Move to folder"></select><button id="imgDelete" type="button">Delete</button></div>
 <div class="row"><button id="add">Upload</button><button id="folder">New folder</button></div><div class="row end"><button id="close">Cancel</button><button id="ok">Confirm</button></div></dialog>
 
@@ -2923,6 +2960,26 @@ async function api(p, method = "GET", body) {
     throw e;
   }
   return r.status === 204 ? null : r.json();
+}
+/* Like api(p, "PUT", body), but reports how much has been sent (0 to 1) as it goes; fetch cannot do that */
+function apiPut(p, body, onProgress) {
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest();
+    x.open("PUT", `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}${p}`);
+    x.setRequestHeader("Authorization", "Bearer " + cfg.token);
+    x.setRequestHeader("Accept", "application/vnd.github+json");
+    x.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
+    x.onerror = () => no(new Error("Network error"));
+    x.onload = () => {
+      let j = null;
+      try { j = JSON.parse(x.responseText); } catch (e) {}
+      if (x.status >= 200 && x.status < 300) return ok(j);
+      const e = new Error(j?.message || x.statusText || "Upload failed");
+      e.status = x.status;
+      no(e);
+    };
+    x.send(JSON.stringify(body));
+  });
 }
 let syncTimer = null,
   syncBusy = false,
@@ -3373,7 +3430,7 @@ function fillTemplateSelect(v = $("templateProperty").value) {
   // removed categories are hidden, unless this page still uses that template
   const sel = $("templateProperty"), shown = templateNames.filter((n) => n === v || !gone.has(n)),
     names = shown.includes(v) || !v ? shown : [...shown, v];
-  sel.replaceChildren(new Option("None", ""), ...names.map((n) => new Option(tplLabel(n), n)), new Option("+ New template…", "\u0000new"));
+  sel.replaceChildren(new Option("None", ""), ...names.filter((n) => n !== "language").map((n) => new Option(tplLabel(n), n)), new Option("Language", "language"), new Option("+ New template…", "\u0000new"));
   sel.value = v || "";
   sel.dataset.prev = sel.value;
   $("templateEdit").hidden = !v;
@@ -3473,9 +3530,10 @@ BLOCKS.infobox = {
     t.placeholder = infoTitle() || "Title";
     t.setAttribute("aria-label", "Infobox title (blank uses the page name)");
     f.querySelector(".wb-ititle").replaceWith(t);
-    const add = make("button", "wb-addrow", "+ Add row");
-    add.type = "button";
+    const add = make("button", "wb-addrow", "+ Add row"), head = make("button", "wb-addhead", "+ Add heading");
+    add.type = head.type = "button";
     box.after(add);
+    add.after(head);
     const img = make("button", "wb-addimg", "+ Add image");
     img.type = "button";
     box.before(img);
@@ -3487,7 +3545,7 @@ BLOCKS.infobox = {
     const colons = ":".repeat(blockLevel), tpl = isTpl(cur),
       rows = [...f.querySelectorAll(".wb-row")].map((r) => {
         const id = r.dataset.id, label = r.querySelector(".wb-l").value.replace(/:/g, "").trim();
-        if (!tpl && r.dataset.id && r.dataset.kind === "heading") return { label, value: "", tag: { id, kind: "heading" } };
+        if (!tpl && r.dataset.kind === "heading") return { label, value: "", tag: id ? { id, kind: "heading" } : { kind: "heading" } };
         if (tpl) {
           const kind = r.querySelector(".wb-kind").value;
           return { label, value: "", tag: { id, kind: kind === "text" ? "" : kind, options: kind === "select" ? r.querySelector(".wb-opts").value : "" } };
@@ -3693,6 +3751,10 @@ document.addEventListener("click", (e) => {
     const row = infoRow();
     f.querySelector(".wb-rows").append(row);
     row.querySelector("input").focus();
+  } else if (has("wb-addhead") && inner) {
+    const row = infoRow("Section", "", { kind: "heading" });
+    f.querySelector(".wb-rows").append(row);
+    row.querySelector("input").select();
   } else if (has("wb-addimg") && inner) {
     const rows = f.querySelector(".wb-rows"), first = rows.firstElementChild;
     if (first && first.dataset.kind === "image") return first.querySelector(".wb-pick")?.click();
@@ -5758,7 +5820,11 @@ async function pushPage(name, text, base) {
     done.replaced.add(from);
     done.sha = r.content.sha;
     done.at = Date.now();
-    if (cur === name) sha = done.sha;
+    if (cur === name) {
+      sha = done.sha;
+      // a page saved for the first time now has a history, and can be renamed or trashed
+      if (!isTpl(name)) { $("historyButton").hidden = false; $("rename").hidden = $("trash").hidden = editing; }
+    }
     if (!isTpl(name)) {
       if (cache[name]) cache[name].sha = done.sha;
       edited[name] = { sha: done.sha, at: new Date().toISOString() };
@@ -5953,6 +6019,7 @@ function fillSettlements(box) {
 /* Characters and companies tied to this zone by any of their location fields */
 /* A chosen or uploaded image goes to whichever sheet is open */
 function setSheetArt(p, target) {
+  if (typeof target === "function") return target(p);
   if (target === "atlas") return atlasPicked(p);
   if (target instanceof HTMLElement) {
     target.value = p;
@@ -6112,10 +6179,12 @@ function renderPageProperties(text) {
 }
 function renderPage() {
   const page = parse(original);
+  if (lgPage(pageBody(page))) return;
   render($("view"), pageBody(page));
   autoLink($("view"));
 }
 function mode(on) {
+  if (on && LG_BLOCK.test(parse(original).body)) on = false; // language profiles have their own form
   editing = on;
   touched = false;
   clearTimeout(autosaveTimer);
@@ -6579,6 +6648,11 @@ async function getTpl(cat) {
 $("templateEdit").onclick = () => { location.hash = encodeURIComponent("~template/" + $("templateProperty").value); };
 $("templateProperty").onchange = async () => {
   let v = $("templateProperty").value;
+  if (v === "language") {
+    const sel = $("templateProperty");
+    if (!confirm("Switch to the Language template? It has a fixed layout without the normal editor. Text already on this page is kept but hidden.")) return void (sel.value = sel.dataset.prev || "");
+    return lgSwitch(true, value());
+  }
   if (v.startsWith("\u0000")) {
     const n = (prompt("Name for the new template?") || "").trim().replace(/[\/\\#?]/g, "");
     fillTemplateSelect(parse(original).meta.template || "");
@@ -6767,6 +6841,7 @@ async function upload(file, dir = "images", asPortrait = false, collect = null) 
   if (!file) return;
   if (!file.type.startsWith("image/")) return uploadFile(file, dir, collect);
   say("Uploading image…");
+  const prog = upBegin(file.name);
   try {
     const { blob, ext, data } = await prepareImage(file);
     const stem =
@@ -6776,7 +6851,7 @@ async function upload(file, dir = "images", asPortrait = false, collect = null) 
         .slice(0, 40) || "image";
     const name = stem + "-" + Date.now().toString(36) + "." + ext,
       p = dir + "/" + name;
-    await api("/contents/" + enc(p), "PUT", { message: "Add image " + name, content: data });
+    await apiPut("/contents/" + enc(p), { message: "Add image " + name, content: data }, prog);
     blobs[p] = URL.createObjectURL(blob);
     if (collect) {
       collect.add(p);
@@ -6792,13 +6867,17 @@ async function upload(file, dir = "images", asPortrait = false, collect = null) 
     }
   } catch (e) {
     say("Image not uploaded: " + e.message);
+  } finally {
+    prog.end();
   }
 }
 // anything that isn't an image is stored exactly as it is
 async function uploadFile(file, dir, collect) {
   if (file.size > 25 * 1024 * 1024) return say(file.name + " is over 25 MB.");
-  say("Uploading file…");
   const target = portraitPickMode;
+  if (target?.check && !(await target.check(file))) return; // e.g. "is this really a Kronglang file?" before anything is stored
+  say("Uploading file…");
+  const prog = upBegin(file.name);
   try {
     const dot = file.name.lastIndexOf("."),
       ext = dot > 0 ? file.name.slice(dot + 1).toLowerCase() : "bin",
@@ -6810,26 +6889,54 @@ async function uploadFile(file, dir, collect) {
         r.onerror = () => no(r.error);
         r.readAsDataURL(file);
       });
-    await api("/contents/" + enc(p), "PUT", { message: "Add file " + p.split("/").pop(), content: data });
+    await apiPut("/contents/" + enc(p), { message: "Add file " + p.split("/").pop(), content: data }, prog);
     blobs[p] = URL.createObjectURL(isAudio(p) ? new Blob([file], { type: audioType(p) }) : file);
     collect?.add(p);
-    if (!collect && isAudio(p) && audioTarget(target)) {
+    if (!collect && pickKind(target) !== "image" && PICK[pickKind(target)].has(p)) {
+      target.uploadedPath = p; // lets the chooser reuse what it already read instead of downloading it again
+      say(PICK[pickKind(target)].label + " selected."); // the chooser may replace this with its own message
       setSheetArt(p, target);
       if ($("picker").open) $("picker").close();
+      return;
     }
     say("File uploaded.");
   } catch (e) {
     say("File not uploaded: " + e.message);
+  } finally {
+    prog.end();
   }
 }
 const isAudio = (p) => /\.(mp3|ogg|wav|m4a)$/i.test(p),
   audioType = (p) => ({ mp3: "audio/mpeg", ogg: "audio/ogg", wav: "audio/wav", m4a: "audio/mp4" })[p.split(".").pop().toLowerCase()],
-  audioTarget = (t) => t instanceof HTMLElement && t.closest(".wb-row")?.dataset.kind === "audio";
+  audioTarget = (t) => t?.audio || t instanceof HTMLElement && t.closest(".wb-row")?.dataset.kind === "audio";
+/* The upload bar in the file browser. A batch (several files chosen at once) is one bar across all of them. */
+let upBatch = null;
+function upBegin(name) {
+  const b = upBatch || { i: 0, n: 1 }, idx = b.i++;
+  const set = (f) => {
+    $("upBox").hidden = false;
+    $("upLabel").textContent = (f >= 1 ? "Saving " : b.n > 1 ? `Uploading ${idx + 1} of ${b.n}: ` : "Uploading ") + name + (f >= 1 ? "…" : "");
+    if (f >= 1) $("upBar").removeAttribute("value"); // all sent, waiting for GitHub to confirm
+    else $("upBar").value = Math.min(1, (idx + f) / b.n);
+  };
+  set(0);
+  return Object.assign(set, { end: () => { if (!upBatch) $("upBox").hidden = true; } });
+}
 let dir = "images",
   listing = 0,
   files = [],
   picked = null;
 const isImg = (p) => /\.(png|jpe?g|gif|webp|svg|avif)$/i.test(p);
+/* What the picker can show and upload. A pick target (portraitPickMode) can carry kind: "audio", "json" or "text";
+   without one it picks pictures. A target can also carry empty (text for an empty folder) and
+   check(file), an async test run before an upload is stored. */
+const PICK = {
+  image: { has: isImg, accept: "image/*", label: "Image", none: "No images here yet." },
+  audio: { has: isAudio, accept: "audio/*", label: "Audio", none: "No audio files here yet." },
+  json: { has: (p) => /\.json$/i.test(p), accept: ".json,application/json", label: "File", none: "No JSON files here yet." },
+  text: { has: (p) => /\.(txt|md)$/i.test(p), accept: ".txt,.md,text/plain,text/markdown", label: "Text file", none: "No text files here yet." },
+};
+const pickKind = (t) => (PICK[t?.kind] ? t.kind : audioTarget(t) ? "audio" : "image");
 const lazy = new IntersectionObserver(
   (es) =>
     es.forEach((e) => {
@@ -6957,7 +7064,7 @@ function draw() {
   const shown = inside
     .filter(
       (p) =>
-        ($("picker").classList.contains("managing") || (audioTarget(portraitPickMode) ? isAudio(p) : isImg(p))) &&
+        ($("picker").classList.contains("managing") || PICK[pickKind(portraitPickMode)].has(p)) &&
         (q ? p.split("/").pop().toLowerCase().includes(q) : !p.slice(dir.length + 1).includes("/")),
     )
     .sort();
@@ -6976,7 +7083,7 @@ function draw() {
       $("ok").click();
     };
   }
-  $("pmsg").textContent = folders.length + shown.length ? "" : q ? "No matches." : "No images here yet.";
+  $("pmsg").textContent = folders.length + shown.length ? "" : q ? "No matches." : portraitPickMode?.empty || PICK[pickKind(portraitPickMode)].none;
   showActions();
 }
 async function browse() {
@@ -7009,8 +7116,9 @@ $("ok").onclick = () => {
   if (portraitPickMode) {
     const target = portraitPickMode;
     portraitPickMode = false;
+    const label = PICK[pickKind(target)].label;
     setSheetArt(selected, target);
-    say("Image selected.");
+    say(label + " selected.");
     return;
   }
   const alt = selected
@@ -7158,13 +7266,22 @@ $("picker").addEventListener("close", () => {
   $("close").textContent = "Cancel";
 });
 $("add").onclick = () => {
-  $("file").accept = $("picker").classList.contains("managing") ? "" : audioTarget(portraitPickMode) ? "audio/*" : "image/*";
+  $("file").accept = $("picker").classList.contains("managing") ? "" : PICK[pickKind(portraitPickMode)].accept;
   $("file").multiple = true;
   $("file").click();
 };
 $("file").onchange = async () => {
   const list = [...$("file").files];
   $("file").value = "";
+  upBatch = { i: 0, n: list.length };
+  try {
+    await uploadChosen(list);
+  } finally {
+    upBatch = null;
+    $("upBox").hidden = true;
+  }
+};
+async function uploadChosen(list) {
   if (chosen) {
     $("pmsg").textContent = "Uploading…";
     const set = chosen;
@@ -7184,7 +7301,7 @@ $("file").onchange = async () => {
     files.push(...added);
     draw();
   } else for (const f of list) await upload(f, dir, portraitPickMode);
-};
+}
 $("folder").onclick = () => {
   const n = (prompt("Folder name") || "").trim().replace(/[\/\\.]+/g, "-");
   if (!n) return;
@@ -10315,4 +10432,401 @@ function connectedNodes() {
   document.body.append(dialog);
   $("setup").onclick = () => dialog.showModal();
 }
+/* ---- Language pages: one :::language block. Lines: "data: ../images/x.json" and "p: {t,en,a}" ---- */
+const lgRead = (src) => {
+  const o = { data: "", img: "", desc: "", over: "", ps: [] };
+  for (const l of src.split("\n")) {
+    if (l.startsWith("data: ")) o.data = l.slice(6);
+    else if (l.startsWith("img: ")) o.img = l.slice(5);
+    else if (/^(desc|over): /.test(l)) try { o[l.slice(0, 4)] = JSON.parse(l.slice(6)); } catch (e) {}
+    else if (l.startsWith("p: ")) try { o.ps.push(JSON.parse(l.slice(3))); } catch (e) {}
+  }
+  return o;
+};
+const lgWrite = (o) => [o.data && "data: " + o.data, o.img && "img: " + o.img, o.desc && "desc: " + JSON.stringify(o.desc), o.over && "over: " + JSON.stringify(o.over), ...o.ps.map((p) => "p: " + JSON.stringify(p))].filter(Boolean).join("\n");
+const lgEl = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || "", textContent: text || "" });
+const lgCache = {};
+const lgPath = (s) => dec(s.replace(/^(\.\.\/)+/, ""));
+const lgLoad = (p) => (lgCache[p] ||= raw(enc(p)).then((r) => r.json()).catch((e) => { delete lgCache[p]; throw e; }));
+const LG_BLOCK = /^:::language[ \t]*(\r?\n(?!:::\s*$).*)*\r?\n:::\s*$/m;
+const lgBtn = (label, fn, cls) => Object.assign(lgEl("button", cls, label), { type: "button", onclick: fn });
+/* The site's own file picker: choose something already uploaded, or add a new file there.
+   kind is "image", "audio", "json" or "text" (see PICK in 10-editor.js) */
+function lgBrowse(target) {
+  portraitPickMode = target;
+  chosen = null;
+  $("file").multiple = false;
+  $("picker").showModal();
+  browse();
+}
+const lgChoose = (label, kind, fn) => lgBtn(label, () => {
+  const target = (p) => fn("../" + enc(p));
+  target.kind = kind;
+  lgBrowse(target);
+});
+/* True when the text is a single-language file from Kronglang that this page can read */
+const lgValid = (d) => d?.format === "kronglang-language" && d.language && d.phonology && d.grammar && Array.isArray(d.vocabulary);
+const LG_BAD = "That isn't a single-language file exported from Kronglang.";
+/* Import: browse the site's files (or upload one there) and pick a Kronglang .json */
+function lgImportBrowse(o, redraw) {
+  const target = async (p) => {
+    say("Reading " + p.split("/").pop() + "…");
+    let d = p === target.uploadedPath ? target.parsed : null; // just uploaded: already read and checked
+    // a big file GitHub has only just stored can take a moment to be readable, so try a few times
+    for (let i = 0; !d && i < 4; i++) {
+      try { d = await (await raw(enc(p))).json(); } catch (e) { if (i < 3) await new Promise((ok) => setTimeout(ok, 800 * (i + 1))); }
+    }
+    if (!d) return say("Couldn't read " + p.split("/").pop() + " from GitHub. Try again in a moment.");
+    if (!lgValid(d)) return say(LG_BAD + " Choose another file.");
+    lgCache[p] = Promise.resolve(d);
+    o.data = "../" + enc(p);
+    lgSave(o);
+    redraw();
+    say("Imported " + (d.language.name || "the language") + ".");
+  };
+  target.kind = "json";
+  target.empty = "No JSON files here yet. Use Upload to add a file exported from Kronglang.";
+  target.check = async (file) => {
+    let d;
+    try { d = JSON.parse(await file.text()); } catch (e) {}
+    if (!lgValid(d)) return say(LG_BAD), false;
+    target.parsed = d;
+    return true;
+  };
+  lgBrowse(target);
+}
+async function lgUpload(file) {
+  const got = new Set();
+  await uploadFile(file, "images", got);
+  return [...got][0];
+}
+/* What the "..." menu items (Edit text and examples, Import, Add image, Switch) act on; set each time the profile is drawn */
+let lgNow = null;
+/* The fixed profile. Everything from Kronglang is read-only; description, overview, image and samples are edited here. */
+function lgProfile(root, o) {
+  const redraw = () => { root.replaceChildren(); lgProfile(root, o); };
+  lgNow = { root, o, redraw };
+  $("lgImport").textContent = o.data ? "Replace Kronglang file" : "Import Kronglang file";
+  $("lgImage").textContent = o.img ? "Change image" : "Add image";
+  const section = (title, ...kids) => { const s = lgEl("section"); s.append(lgEl("h2", "", title), ...kids); return s; };
+  const para = (t, empty) => lgEl("p", t ? "lg-pre" : "lg-en", t || empty);
+  const sample = (p) => {
+    const d = lgEl("article", "lg-sample");
+    d.append(lgEl("h3", "", p.title || "Untitled example"), lgEl("p", "lg-text", p.t), lgEl("p", "lg-en", p.en));
+    if (p.a) { const a = Object.assign(lgEl("audio"), { controls: true, preload: "none" }); a.dataset.audio = p.a; d.append(a); }
+    return d;
+  };
+  const samples = lgEl("div");
+  samples.append(...(o.ps.length ? o.ps.map(sample) : [lgEl("p", "lg-en", "No example sentences yet.")]));
+  loadImages(samples); // the audio players (the box is not on the page yet, so loadImages(root) would miss them)
+
+  // same markup as an infobox block on any other page, so it looks the same
+  const infobox = lgEl("figure", "wiki-block wb-custom wb-infobox"), facts = lgEl("div", "wb-rows");
+  infobox.append(lgEl("div", "wb-ititle", cur), facts);
+  if (o.img) {
+    const row = lgEl("div", "wb-row wb-img");
+    row.innerHTML = inline(`![${esc(cur)}](${o.img})`);
+    facts.append(row);
+  }
+
+  const intro = lgEl("div"), top = lgEl("div", "lg-top");
+  intro.append(para(o.desc, "No description yet."), section("Overview", para(o.over, "No overview yet.")));
+  top.append(intro, infobox);
+  const use = lgEl("div", "lg-two"), ref = lgEl("div", "lg-two"), dict = lgEl("div");
+  const sampleBox = section("Example sentences", samples);
+  root.append(top, use, ref, dict);
+  loadImages(root);
+  if (!o.data) {
+    const row = lgEl("div", "wb-row");
+    row.append(lgEl("strong", "", "Language file"), lgEl("div", "", "None yet"));
+    facts.append(row);
+    return void use.append(sampleBox, lgEl("p", "lg-en", "Use the ⋯ menu to import a Kronglang file and fill in the translator, sounds, grammar and dictionary."));
+  }
+  const wait = lgEl("p", "lg-en", "Loading language…");
+  use.append(wait);
+  lgLoad(lgPath(o.data)).then((d) => {
+    const x = lgImported(d, section);
+    wait.replaceWith(x.sounds, x.translator);
+    facts.append(x.facts);
+    ref.append(sampleBox, x.grammar);
+    dict.append(x.dictionary);
+  }).catch((e) => { wait.textContent = "Couldn't load the language file: " + e.message; ref.append(sampleBox); });
+}
+
+async function lgImportFile(file, o) {
+  let d;
+  try { d = JSON.parse(await file.text()); } catch (e) {}
+  if (!lgValid(d)) return say(LG_BAD);
+  const p = await lgUpload(file);
+  if (!p) return;
+  lgCache[p] = Promise.resolve(d);
+  o.data = "../" + enc(p);
+  return true;
+}
+
+function lgCommit(text) {
+  const name = cur, base = sha;
+  if (text === original) return;
+  original = text;
+  cache[name] = { sha: base, text };
+  pendingSaves++;
+  setSaveState("Saving…");
+  queue = queue.then(() => pushPage(name, text, base));
+}
+function lgSave(o) {
+  const page = parse(original), block = ":::language\n" + (lgWrite(o) ? lgWrite(o) + "\n" : "") + ":::";
+  lgCommit(compose({ ...page.meta, template: "language" }, page.body.replace(LG_BLOCK, () => block), page.rest));
+}
+/* Turning the template off only renames the block, so nothing is lost */
+function lgSwitch(on, text) {
+  const page = parse(text);
+  let body = on ? page.body.replace(/^:::language-off/m, ":::language") : page.body.replace(/^:::language(?=\s*$)/m, ":::language-off");
+  if (on && !LG_BLOCK.test(body)) body = body.trimEnd() + "\n\n:::language\n:::\n";
+  lgCommit(compose({ ...page.meta, template: on ? "language" : "" }, body, page.rest));
+  try { localStorage.removeItem(recoveryKey(cur)); } catch (e) {}
+  mode(false);
+}
+
+function lgImported(d, section) {
+  const g = d.grammar, ph = d.phonology, plain = (s) => String(s).replace(/-/g, " ");
+  const table = (heads, rows) => {
+    const wrap = lgEl("div", "lg-scroll"), t = lgEl("table");
+    for (const [i, r] of [heads, ...rows].entries()) {
+      const tr = lgEl("tr");
+      tr.append(...r.map((c) => lgEl(i ? "td" : "th", "", c)));
+      t.append(tr);
+    }
+    wrap.append(t);
+    return wrap;
+  };
+  // infobox rows: a missing value is simply left out
+  const facts = document.createDocumentFragment();
+  const fact = (k, v) => {
+    if (!v) return;
+    const item = lgEl("div", "wb-row");
+    item.append(lgEl("strong", "", k), lgEl("div", "", v));
+    facts.append(item);
+  };
+  const bar = (t) => { const item = lgEl("div", "wb-row wb-sec"); item.append(lgEl("strong", "", t)); facts.append(item); };
+  const order = [...String(g.wordOrder || "")].map((c) => ({ S: "subject", V: "verb", O: "object" })[c]).filter(Boolean).join(", ");
+  fact("Words", String(d.vocabulary.length));
+  fact("Sounds", `${ph.consonants?.length || 0} consonants, ${ph.vowels?.length || 0} vowels`);
+  fact("Stress", ph.stress && plain(ph.stress));
+  fact("Tone", ph.tone && plain(ph.tone));
+  bar("Grammar");
+  fact("Word order", order);
+  fact("Adjectives", g.adjectivePosition && plain(g.adjectivePosition));
+  fact("Possessors", g.possessorPosition && plain(g.possessorPosition));
+  fact("Adpositions", g.adpositionType && g.adpositionType + "s");
+  fact("Plurals", g.pluralMarking);
+  fact("Tense", g.tenseMarking);
+
+  const chips = (label, a) => {
+    const p = lgEl("p", "lg-chips");
+    p.append(lgEl("strong", "", label), ...a.map((s) => lgEl("span", "", s)));
+    return p;
+  };
+  const letters = (a = []) => a.map((s) => (s.spelling === s.ipa ? s.ipa : `${s.spelling} /${s.ipa}/`));
+  const shapes = [...(d.phonotactics?.syllablePatterns || [])].sort((a, b) => b.weight - a.weight).map((s) => s.pattern);
+
+  const q = lgEl("input"), kind = lgEl("select"), body = lgEl("div"), count = lgEl("span", "lg-en"), pager = lgEl("div", "lg-tools");
+  q.placeholder = "Search English or " + d.language.name;
+  q.setAttribute("aria-label", "Search the dictionary");
+  kind.setAttribute("aria-label", "Word type");
+  kind.append(new Option("All word types", ""), ...[...new Set(d.vocabulary.map((w) => w.partOfSpeech))].sort().map((p) => new Option(p, p)));
+  const prev = lgBtn("‹ Previous", () => { page = Math.max(0, page - 1); draw(); }), next = lgBtn("Next ›", () => { page = Math.min(last, page + 1); draw(); });
+  let page = 0, last = 0;
+  const draw = () => {
+    const s = q.value.trim().toLowerCase();
+    const hits = d.vocabulary.filter((w) => (!kind.value || w.partOfSpeech === kind.value) && (w.english.toLowerCase().includes(s) || w.word.toLowerCase().includes(s)))
+      .sort((a, b) => (b.english === s) - (a.english === s) || a.english.localeCompare(b.english));
+    last = Math.max(0, Math.ceil(hits.length / 15) - 1);
+    page = Math.min(page, last);
+    body.replaceChildren(hits.length ? table(["English", d.language.name, "Pronunciation", "Type"], hits.slice(page * 15, page * 15 + 15).map((w) => [w.english, w.word, w.ipa, w.partOfSpeech])) : lgEl("p", "lg-en", "No matching words."));
+    count.textContent = hits.length + " words, page " + (page + 1) + " of " + (last + 1);
+    prev.disabled = page === 0;
+    next.disabled = page >= last;
+  };
+  q.oninput = kind.onchange = () => { page = 0; draw(); };
+  pager.append(prev, count, next);
+  draw();
+
+  const input = lgEl("textarea"), result = lgEl("p", "lg-text"), note = lgEl("p", "lg-en");
+  input.placeholder = "Type a simple English sentence";
+  input.setAttribute("aria-label", "English sentence to translate");
+  result.setAttribute("aria-live", "polite");
+  input.oninput = () => {
+    const r = lgTranslate(d, input.value);
+    result.textContent = r.text;
+    note.textContent = r.missing.length ? "Not in the dictionary: " + r.missing.join(", ") : r.text ? "Rough translation." : "";
+  };
+  body.className = "lg-dict";
+
+  return { facts,
+    sounds: section("Sounds", chips("Consonants", letters(ph.consonants)), chips("Vowels", letters(ph.vowels)), ...(shapes.length ? [chips("Syllable shapes", shapes)] : [])),
+    grammar: section("Grammar", table(["Meaning", "Form", "Type"], (g.affixesAndParticles || []).map((a) => [a.meaning.toLowerCase(), a.text, a.type]))),
+    dictionary: section("Dictionary", q, kind, body, pager),
+    translator: section("Translator", input, result, note) };
+}
+
+function lgForm(root, saved, done) {
+  const o = { ...saved, ps: saved.ps.map((p) => ({ ...p })) }, form = lgEl("div", "lg-form");
+  const field = (obj, key, label, tag = "textarea") => {
+    const l = lgEl("label", "", label), i = Object.assign(lgEl(tag), { value: obj[key] || "", oninput: () => (obj[key] = i.value) });
+    l.append(i);
+    return l;
+  };
+  const list = lgEl("div");
+  const draw = () => list.replaceChildren(...o.ps.map((p, n) => {
+    const box = lgEl("fieldset");
+    box.append(field(p, "title", "Title", "input"), field(p, "t", "Original text"), field(p, "en", "English translation"),
+      lgChoose(p.a ? "Change audio (attached)" : "Add audio", "audio", (a) => { p.a = a; draw(); }),
+      lgBtn("Remove example", () => confirm("Remove this example sentence?") && (o.ps.splice(n, 1), draw())));
+    return box;
+  }));
+  const bar = lgEl("div", "lg-tools");
+  bar.append(lgBtn("Save", () => { Object.assign(saved, o); lgSave(saved); done(); }, "lg-save"), lgBtn("Cancel", done));
+  form.append(field(o, "desc", "Description"), field(o, "over", "Overview"), lgEl("h2", "", "Example sentences"), list, lgBtn("+ Add example sentence", () => { o.ps.push({ title: "", t: "", en: "" }); draw(); }), bar);
+  draw();
+  root.replaceChildren(form);
+}
+
+/* Shows the profile instead of the page; returns false for every other kind of page */
+function lgPage(body) {
+  const m = body.match(LG_BLOCK);
+  document.body.classList.toggle("lang-page", !!m);
+  if (!m) return false;
+  if ($("view").querySelector(`[data-lang="${CSS.escape(cur)}"] .lg-form`)) return true; // keep unsaved typing
+  const root = lgEl("div", "lg-view");
+  root.dataset.lang = cur;
+  $("view").replaceChildren(root);
+  lgProfile(root, lgRead(m[0]));
+  return true;
+}
+
+/* English → conlang, for simple sentences */
+const LG_SAME = { me: "i", my: "i", us: "we", our: "we", him: "he", his: "he", her: "she", them: "they", their: "they", your: "you", its: "it", an: "a" };
+const LG_PAST = { went: "go", saw: "see", ate: "eat", found: "find", made: "make", came: "come", took: "take", gave: "give", said: "say", had: "have", got: "get", knew: "know", thought: "think", ran: "run", spoke: "speak", was: "be", were: "be", did: "do", children: "child", men: "man", women: "woman", people: "person" };
+function lgTranslate(d, english) {
+  const g = d.grammar, words = new Map(d.vocabulary.map((w) => [w.english.toLowerCase(), w])), missing = [];
+  const aff = Object.fromEntries(g.affixesAndParticles.map((a) => [a.meaning, a]));
+  const add = (w, key) => { const a = aff[key]; return !a ? [w] : a.type === "prefix" ? [a.text + w] : a.type === "suffix" ? [w + a.text] : a.type === "reduplication" ? [w + w] : key === "PLURAL" ? [w, a.text] : [a.text, w]; };
+  const look = (en) => {
+    if (words.has(en)) return { w: words.get(en) };
+    if (LG_PAST[en] && words.has(LG_PAST[en])) return { w: words.get(LG_PAST[en]), past: !/^(children|men|women|people)$/.test(en), plural: /^(children|men|women|people)$/.test(en) };
+    for (const [end, to, key] of [["ies", "y", "plural"], ["es", "", "plural"], ["s", "", "plural"], ["ed", "", "past"], ["ed", "e", "past"]]) {
+      const base = en.endsWith(end) && en.slice(0, -end.length) + to;
+      if (base && words.has(base)) return { w: words.get(base), [key]: true };
+    }
+    missing.push(en);
+    return { w: { english: en, word: "[" + en + "]", partOfSpeech: "noun" } };
+  };
+  const sentence = (s) => {
+    const q = /\?\s*$/.test(s), x = /!\s*$/.test(s);
+    let not = false, fut = false, past = false;
+    const toks = (s.toLowerCase().replace(/n't\b/g, " not").match(/[a-z'-]+/g) || []).filter((t) => {
+      if (t === "not") return !(not = true);
+      if (t === "will") return !(fut = true);
+      if (t === "did") return !(past = true);
+      return !["a", "an", "the", "do", "does"].includes(t);
+    }).map((t) => {
+      if (/^(is|am|are|was|were)$/.test(t)) { past ||= /^(was|were)$/.test(t); return { be: true, pos: "verb" }; }
+      const own = /^(my|our|his|her|their|your|its)$/.test(t), r = look(LG_SAME[t] || t);
+      return { ...r, own, pos: r.w.partOfSpeech, adp: /^(in|on|at|to|with|from|under|over|near|for|of|by)$/.test(t), num: /^(one|two|three|four|five|six|seven|eight|nine|ten|many|some|all)$/.test(t) };
+    });
+    const isV = (t) => t.pos === "verb", isAdp = (t) => t.adp;
+    let v = toks.findIndex(isV);
+    const cut = toks.findIndex((t, i) => i > v && isAdp(t));
+    const main = cut < 0 ? toks : toks.slice(0, cut), tail = cut < 0 ? [] : toks.slice(cut);
+    const np = (list) => {
+      const isAdj = (t) => !t.num && t.pos === "adjective", own = list.filter((t) => t.own), adj = list.filter(isAdj), num = list.filter((t) => t.num).map((t) => t.w.word), rest = list.filter((t) => !t.own && !t.num && !isAdj(t));
+      const nouns = rest.flatMap((t) => (t.plural ? add(t.w.word, "PLURAL") : [t.w.word]));
+      const o = own.map((t) => t.w.word), a = adj.map((t) => t.w.word);
+      let out = g.adjectivePosition === "before-noun" ? [...num, ...a, ...nouns] : [...nouns, ...a, ...num];
+      return g.possessorPosition === "before-noun" ? [...o, ...out] : [...out, ...o];
+    };
+    const S = np(v < 0 ? main : main.slice(0, v)), O = v < 0 ? [] : np(main.slice(v + 1));
+    let V = [];
+    if (v >= 0) {
+      const t = main[v];
+      if (!t.be || g.usesWordForIs) V = [t.be ? look("be").w.word : t.w.word];
+      if ((past || t.past) && V.length) V = add(V[0], "PAST");
+      if (fut && V.length) V = add(V[0], "FUTURE");
+    }
+    if (not) V = [...(aff.NOT ? [aff.NOT.text] : []), ...V];
+    const parts = { S, V, O: O.length && g.marksObject && aff.OBJECT ? add(O.join(" "), "OBJECT") : O };
+    const out = [...g.wordOrder].flatMap((k) => parts[k]);
+    if (tail.length) {
+      const head = tail[0].w.word, rest = np(tail.slice(1));
+      out.push(...(g.adpositionType === "preposition" ? [head, ...rest] : [...rest, head]));
+    }
+    const end = g.sentenceEndings[q ? "question" : x ? "exclamation" : "statement"];
+    const key = q ? "QUESTION" : x ? "EXCLAMATION" : "STATEMENT";
+    if (end.usesEndingWord && aff[key]) out.push(aff[key].text);
+    const line = out.join(" ");
+    return line && line[0].toUpperCase() + line.slice(1) + end.punctuation;
+  };
+  return { text: (english.match(/[^.!?]+[.!?]*/g) || []).map(sentence).join(" "), missing };
+}
+
+$("newLanguage").onclick = async () => {
+  const n = (prompt("Language name") || "").trim();
+  if (!n) return;
+  if (!okName(n)) return say("Names cannot contain / \\ [ ] | or start with ~");
+  if (pages.includes(n)) return say("A page with that name already exists.");
+  try {
+    await api("/contents/" + path("pages", n), "PUT", { message: "Add language " + n, content: b64('---\ntemplate: "language"\n---\n\n:::language\n:::\n') });
+    pages.push(n);
+    drawList();
+    location.hash = encodeURIComponent(n);
+  } catch (e) { say("Page not created: " + e.message); }
+};
+
+/* ---- Import button: a .txt/.md file is added to the page, Kronglang files are imported on a language page ---- */
+$("importPage").onclick = () => $("importFile").click();
+$("importFile").onchange = async () => {
+  const file = $("importFile").files[0];
+  $("importFile").value = "";
+  if (!file) return;
+  if (/\.json$/i.test(file.name)) {
+    if (!confirm("Importing turns this into a Language page with a fixed layout. Text already on the page is kept but hidden. Continue?")) return;
+    const o = lgRead(""), text = editing ? value() : original;
+    if (await lgImportFile(file, o)) {
+      lgSwitch(true, text);
+      lgSave(o);
+      mode(false);
+    }
+    return;
+  }
+  if (!editing) mode(true);
+  const box = $("rich");
+  if (box.hidden) return say("Switch off Markdown mode, then import.");
+    const text = (await file.text()).replace(/\r/g, "").trim();
+    if (/\.md$/i.test(file.name)) box.insertAdjacentHTML("beforeend", md(text));
+    else for (const chunk of text.split(/\n{2,}/)) {
+      const lines = chunk.split("\n");
+      if (/^-{3,}$/.test(lines[1] || "")) box.append(lgEl("h3", "", lines.splice(0, 2)[0]));
+      if (!lines.length) continue;
+      const p = lgEl("p");
+      lines.forEach((l, i) => p.append(...(i ? [lgEl("br"), l] : [l])));
+      box.append(p);
+    }
+    upgradeBlocks(box);
+  edited_();
+  say("Imported. Check it over, then save.");
+};
+
+/* ---- The "..." menu items for a language page ---- */
+const lgBusy = () => lgNow?.root.querySelector(".lg-form") && (say("Save or cancel your edits first."), true);
+$("lgEdit").onclick = () => { if (lgNow && !lgBusy()) lgForm(lgNow.root, lgNow.o, lgNow.redraw); };
+$("lgImport").onclick = () => { if (lgNow && !lgBusy()) lgImportBrowse(lgNow.o, lgNow.redraw); };
+$("lgImage").onclick = () => {
+  if (!lgNow || lgBusy()) return;
+  const { o, redraw } = lgNow, target = (p) => { o.img = "../" + enc(p); lgSave(o); redraw(); };
+  target.kind = "image";
+  lgBrowse(target);
+};
+$("lgSwitch").onclick = () => {
+  if (lgNow && confirm("Switch off the Language template? The fixed profile will be hidden and this becomes an ordinary page. Your language data is kept.")) lgSwitch(false, original);
+};
 </script></body></html>
