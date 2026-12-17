@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(()=>{let t;try{t=localStorage.getItem('retrograde-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: blob:; media-src blob:; connect-src https://api.github.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: blob:; media-src blob:; font-src blob:; connect-src https://api.github.com">
 <link rel="icon" href="favicon.ico">
 <title>World Wiki</title>
 <style>
@@ -2711,10 +2711,10 @@ input.wb-label{font-weight:700}
 main:has(#page:not([hidden])){max-width:var(--set-width,1200px)}
 #list{zoom:var(--set-side,1)}
 /* language profiles */
-body.lang-page #importPage,body.lang-page label:has(>#templateProperty){display:none}
-/* "Switch to normal page" only shows on a language page */
+/* the language actions live in the ... menu, and only show on a language page */
 .lg-item{display:none}
 body.lang-page button.lg-item{display:block}
+body.lang-page hr.lg-item{display:block;width:100%;margin:4px 0;border:0;border-top:1px solid var(--line)}
 #pageMenu > div button{white-space:nowrap}
 /* upload progress in the file browser */
 #upBox{display:flex;flex-direction:column;gap:4px;margin:6px 0}
@@ -2735,6 +2735,9 @@ body.lang-page button.lg-item{display:block}
 .lg-en{color:var(--muted)}
 
 .lg-text{font-family:"Noto Serif","DejaVu Serif",Cambria,serif;font-style:normal;font-size:1.15em;line-height:1.8;white-space:pre-wrap}
+.lg-custom .lg-text{font-family:var(--lg-font),"Noto Serif","DejaVu Serif",Cambria,serif}
+.lg-scroll td.lg-text{font-size:1.15em;line-height:1.4;white-space:normal}
+.lg-custom .lg-text .lg-plain{font-family:"Noto Serif","DejaVu Serif",Cambria,serif}
 .lg-sample{margin-bottom:24px}
 .lg-sample audio{width:100%;max-width:360px}
 .lg-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
@@ -2750,7 +2753,7 @@ body.lang-page button.lg-item{display:block}
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
   <div class="nav-search-wrap"><input id="search" type="search" placeholder="Search…" aria-label="Search pages"></div>
-  <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="atlasButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Atlas</button><button id="glossaryButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button><details class="nav-more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" stroke-linecap="round"/></svg>More</summary><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="imagesButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Images</button><button id="templatesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/></svg>Templates</button><button id="typesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Categories</button></details></div>
+  <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="newLanguage"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>New language</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="atlasButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Atlas</button><button id="glossaryButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button><details class="nav-more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" stroke-linecap="round"/></svg>More</summary><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="imagesButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Images</button><button id="templatesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/></svg>Templates</button><button id="typesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Categories</button></details></div>
   <div class="nav-section-head">Pages <span id="navTotal"></span></div><div id="list"></div>
   <div class="nav-bottom"><button id="setup" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button></div>
 </nav>
@@ -2781,7 +2784,7 @@ body.lang-page button.lg-item{display:block}
 <section id="atlas" hidden><div class="at-top"><span id="atlasStatus" aria-live="polite"></span><button type="button" id="atlasAreaToggle" title="Show or hide areas">Areas</button><button type="button" id="atlasEdit">Edit map</button></div><div id="atlasVp"><div id="atlasWorld"><img id="atlasImg" alt="Map" draggable="false"><svg id="atlasAreas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="atlasPins"></div><div id="atlasHandles"></div></div><div id="atlasEmpty" class="at-ui" hidden><strong>This map is empty</strong><span>Choose an image from your uploads to use as the map.</span><button type="button" id="atlasPickEmpty">Add map</button></div><div id="atlasTools" class="at-ui" hidden><button type="button" id="toolSelect" title="Select and move (V)" class="on">Select</button><button type="button" id="toolPin" title="Place a pin (P)">Pin</button><button type="button" id="toolArea" title="Draw an area (A)">Area</button><span class="at-sep"></span><button type="button" id="atlasPick" title="Swap the map image">Map image</button></div><div id="atlasZoom" class="at-ui"><button type="button" id="atlasFit" title="Fit map" aria-label="Fit map">⛶</button><button type="button" id="atlasOut" aria-label="Zoom out">−</button><button type="button" id="atlasIn" aria-label="Zoom in">+</button></div><div id="atlasInspector" class="at-ui" hidden></div></div></section><section id="glossary" hidden><h1>Glossary</h1><p id="glStatus" aria-live="polite"></p><div class="gl-bar"><input type="search" id="glSearch" placeholder="Search words…" aria-label="Search glossary"><button type="button" id="glNew" hidden>+ New word</button><button type="button" id="glEdit">Edit</button></div><div id="glForm" hidden></div><div id="glList"></div></section><section id="notepad" hidden><h1>Notepad</h1><p>Temporary ideas. Shared with everyone. Saves as you type.</p><p id="notepadStatus" aria-live="polite"></p><textarea id="notepadText" aria-label="Notepad" placeholder="Write anything…"></textarea></section>
 <div id="pageHeader" hidden><img alt=""></div>
 <dialog id="typeDialog"></dialog><dialog id="historyDialog"></dialog><dialog id="lightbox" aria-label="Picture"><img alt=""></dialog>
-<section id="page" hidden><p id="presence" role="status" hidden></p><div class="title-row"><h1 id="title"></h1><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="importPage" type="button">Import</button><input id="importFile" type="file" accept=".txt,.md,.json" hidden><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><details class="menu" id="pageMenu"><summary aria-label="More page actions">⋯</summary><div><button id="historyButton" type="button">History</button><button id="exportText" type="button">Export text</button><button id="rename">Rename</button><button id="lgSwitch" class="lg-item" type="button">Switch to normal page</button><button id="trash">Move to trash</button></div></details></div></div><p id="editedAt"></p><div id="headerTools" hidden><input id="headerImage" type="hidden"><input id="iconImage" type="hidden"><button id="iconChoose" type="button">Add icon</button><button id="iconRemove" type="button" hidden>Remove icon</button><button id="headerChoose" type="button">Add header image</button><label id="headerPosRow">Move image up or down<input id="headerPos" type="range" min="0" max="100"></label><button id="headerRemove" type="button">Remove header</button></div><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
+<section id="page" hidden><p id="presence" role="status" hidden></p><div class="title-row"><h1 id="title"></h1><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="importPage" type="button">Import</button><input id="importFile" type="file" accept=".txt,.md,.json" hidden><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><details class="menu" id="pageMenu"><summary aria-label="More page actions">⋯</summary><div><button id="lgImage" class="lg-item" type="button">Add image</button><button id="lgFont" class="lg-item" type="button">Add custom font</button><button id="lgFontOff" class="lg-item" type="button" hidden>Remove custom font</button><hr class="lg-item"><button id="historyButton" type="button">History</button><button id="exportText" type="button">Export text</button><button id="rename">Rename</button><button id="lgSwitch" class="lg-item" type="button">Switch to normal page</button><button id="trash">Move to trash</button></div></details></div></div><p id="editedAt"></p><div id="headerTools" hidden><input id="headerImage" type="hidden"><input id="iconImage" type="hidden"><button id="iconChoose" type="button">Add icon</button><button id="iconRemove" type="button" hidden>Remove icon</button><button id="headerChoose" type="button">Add header image</button><label id="headerPosRow">Move image up or down<input id="headerPos" type="range" min="0" max="100"></label><button id="headerRemove" type="button">Remove header</button></div><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
 <details id="pageDetails" class="editor-details" hidden><summary>Page details</summary>
 <p><label id="catrow">Category <select id="cat"><option value="">None</option><option value="companies">Companies</option><option value="characters">Characters</option><option value="zones">Zones</option><option value="society">Society</option><option value="basics">Basics</option></select></label><span id="catname"></span></p>
 <div id="propGrid"><div id="catDetails"></div>
@@ -6301,7 +6304,6 @@ function show() {
   $("relationshipDetails").open = false;
   $("relationshipEditor").hidden = !editing || isTpl(cur);
   $("properties").hidden = !editing || isTpl(cur);
-  lgLabel();
   syncAdvanced();
   $("characterEditor").hidden = $("characterView").hidden = true;
   $("view").hidden = editing;
@@ -6926,14 +6928,16 @@ let dir = "images",
   listing = 0,
   files = [],
   picked = null;
+const isFont = (p) => /\.(ttf|otf|woff2?|ttc)$/i.test(p);
 const isImg = (p) => /\.(png|jpe?g|gif|webp|svg|avif)$/i.test(p);
-/* What the picker can show and upload. A pick target (portraitPickMode) can carry kind: "audio", "json" or "text";
+/* What the picker can show and upload. A pick target (portraitPickMode) can carry kind: "audio", "json", "font" or "text";
    without one it picks pictures. A target can also carry empty (text for an empty folder) and
    check(file), an async test run before an upload is stored. */
 const PICK = {
   image: { has: isImg, accept: "image/*", label: "Image", none: "No images here yet." },
   audio: { has: isAudio, accept: "audio/*", label: "Audio", none: "No audio files here yet." },
   json: { has: (p) => /\.json$/i.test(p), accept: ".json,application/json", label: "File", none: "No JSON files here yet." },
+  font: { has: (p) => isFont(p), accept: ".ttf,.otf,.woff,.woff2,.ttc,font/*", label: "Font", none: "No font files here yet. Use Upload to add a .ttf or .otf file." },
   text: { has: (p) => /\.(txt|md)$/i.test(p), accept: ".txt,.md,text/plain,text/markdown", label: "Text file", none: "No text files here yet." },
 };
 const pickKind = (t) => (PICK[t?.kind] ? t.kind : audioTarget(t) ? "audio" : "image");
@@ -7070,7 +7074,7 @@ function draw() {
     .sort();
   for (const p of shown) {
     const name = p.split("/").pop(),
-      b = isImg(p) ? tile(shortName(p), [p]) : tile((isAudio(p) ? "♪ " : "📄 ") + shortName(p) + (name.match(/\.[^.]*$/)?.[0] || ""), []);
+      b = isImg(p) ? tile(shortName(p), [p]) : tile((isAudio(p) ? "♪ " : isFont(p) ? "Aa " : "📄 ") + shortName(p) + (name.match(/\.[^.]*$/)?.[0] || ""), []);
     b.title = name;
     if (chosen?.has(p) || multi?.has(p)) b.classList.add("sel");
     b.onclick = () => pick(p, b);
@@ -7645,7 +7649,6 @@ $("new").onclick = (e, keep) => {
   location.hash = encodeURIComponent(n);
 };
 $("edit").onclick = () => {
-  if (document.body.classList.contains("lang-page")) return lgToggle();
   if (!editing) return mode(true);
   saveDraft(false);
 };
@@ -9244,7 +9247,6 @@ function showPresence() {
   $("edit").classList.toggle("locked-out", !!who && !editing);
   if (who && !editing) $("edit").textContent = "Edit anyway";
   else if (!editing) $("edit").textContent = "Edit";
-  lgLabel();
   for (const a of document.querySelectorAll('#list a, #collectionResults a[href^="#"]')) {
     const busy = others[decodeURIComponent(a.hash.slice(1))];
     a.classList.toggle("being-edited", !!busy);
@@ -9255,7 +9257,7 @@ async function presenceTick() {
   if (presenceBusy || !cfg.token || document.body.classList.contains("locked")) return;
   presenceBusy = true;
   try {
-    const want = (editing || lgEditing()) && cur && !$("page").hidden && Date.now() - lastInput < IDLE ? cur : null;
+    const want = editing && cur && !$("page").hidden && Date.now() - lastInput < IDLE ? cur : null;
     if (want !== myPage || (want && Date.now() - lastBeat > 45000)) {
       let next = "";
       if (want) {
@@ -9310,7 +9312,7 @@ window.addEventListener("pagehide", () => {
 $("edit").addEventListener(
   "click",
   (e) => {
-    if (editing || lgEditing() || !others[cur]) return;
+    if (editing || !others[cur]) return;
     if (!confirm(others[cur].join(" and ") + " is editing this page. Edit anyway?")) e.stopImmediatePropagation();
   },
   true,
@@ -10389,7 +10391,7 @@ function connectedNodes() {
       return show(e, [["New page here", () => newIn(cat)], ["Open collection", () => head.click()]]);
     }
     if (e.target.closest("#list, .nav-mode")) return show(e, [["New page", () => $("new").click()]]);
-    if (e.target.closest("#page") && cur && !editing && !lgEditing() && !isTpl(cur) && String(getSelection()) === "")
+    if (e.target.closest("#page") && cur && !editing && !isTpl(cur) && String(getSelection()) === "")
       return show(e, [["Edit page", () => $("edit").click()], ["New subpage", () => subpage(cur)], ["Copy [[link]]", () => copy(`[[${cur}]]`)]]);
   });
   document.addEventListener("click", close);
@@ -10436,16 +10438,17 @@ function connectedNodes() {
 }
 /* ---- Language pages: one :::language block. Lines: "data: ../images/x.json" and "p: {t,en,a}" ---- */
 const lgRead = (src) => {
-  const o = { data: "", img: "", desc: "", over: "", ps: [] };
+  const o = { data: "", img: "", font: "", desc: "", over: "", ps: [] };
   for (const l of src.split("\n")) {
     if (l.startsWith("data: ")) o.data = l.slice(6);
     else if (l.startsWith("img: ")) o.img = l.slice(5);
+    else if (l.startsWith("font: ")) o.font = l.slice(6);
     else if (/^(desc|over): /.test(l)) try { o[l.slice(0, 4)] = JSON.parse(l.slice(6)); } catch (e) {}
     else if (l.startsWith("p: ")) try { o.ps.push(JSON.parse(l.slice(3))); } catch (e) {}
   }
   return o;
 };
-const lgWrite = (o) => [o.data && "data: " + o.data, o.img && "img: " + o.img, o.desc && "desc: " + JSON.stringify(o.desc), o.over && "over: " + JSON.stringify(o.over), ...o.ps.map((p) => "p: " + JSON.stringify(p))].filter(Boolean).join("\n");
+const lgWrite = (o) => [o.data && "data: " + o.data, o.img && "img: " + o.img, o.font && "font: " + o.font, o.desc && "desc: " + JSON.stringify(o.desc), o.over && "over: " + JSON.stringify(o.over), ...o.ps.map((p) => "p: " + JSON.stringify(p))].filter(Boolean).join("\n");
 const lgEl = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || "", textContent: text || "" });
 const lgCache = {};
 const lgPath = (s) => dec(s.replace(/^(\.\.\/)+/, ""));
@@ -10466,6 +10469,63 @@ const lgChoose = (label, kind, fn) => lgBtn(label, () => {
   target.kind = kind;
   lgBrowse(target);
 });
+/* Custom font for the constructed language: an .otf/.ttf picked in the file browser. The same romanized text is shown,
+   just drawn in that font; the toggle on the profile (saved per device) switches back to plain letters. */
+const lgFonts = {};
+/* Fills a conlang text element; anything written [like this] stays in the normal font so notes like [sigh] are easy to read */
+function lgConText(el, text) {
+  el.replaceChildren(...String(text ?? "").split(/(\[[^\]]*\])/).filter(Boolean).map((s) => (s[0] === "[" && s.endsWith("]") ? lgEl("span", "lg-plain", s) : document.createTextNode(s))));
+  return el;
+}
+const lgFontOn = () => { try { return localStorage.getItem("wiki-lgfont") !== "off"; } catch (e) { return true; } };
+function lgFontLoad(p) {
+  return (lgFonts[p] ||= (async () => {
+    const q = dec(p.replace(/^(\.\.\/)+/, "")), name = "lgfont-" + [...q].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+    let url = blobs[q];
+    // a file GitHub has only just stored can take a moment to be readable, so try a few times
+    for (let i = 0; !url; i++) {
+      try { url = URL.createObjectURL(new Blob([await (await raw(enc(q))).arrayBuffer()], { type: "font/" + (q.split(".").pop().toLowerCase() === "otf" ? "otf" : "ttf") })); }
+      catch (e) { if (i >= 3) throw new Error(e.message || "couldn't download " + q.split("/").pop()); await new Promise((ok) => setTimeout(ok, 800 * (i + 1))); }
+    }
+    const face = new FontFace(name, `url("${url}")`);
+    await face.load();
+    document.fonts.add(face);
+    return name;
+  })().catch((e) => { delete lgFonts[p]; throw e; }));
+}
+/* Lets the profile's text use the font, and builds the show/hide button */
+function lgFontBar(root, o) {
+  if (!o.font) return null;
+  const toggle = () => {
+    const on = !root.classList.contains("lg-custom");
+    root.classList.toggle("lg-custom", on);
+    try { localStorage.setItem("wiki-lgfont", on ? "on" : "off"); } catch (e) {}
+    set();
+  };
+  const btn = lgBtn("", toggle, "lg-fontbtn");
+  const set = () => { const on = root.classList.contains("lg-custom"); btn.textContent = on ? "Hide custom font" : "Show custom font"; btn.setAttribute("aria-pressed", on); };
+  const bar = lgEl("div", "lg-tools"), why = lgEl("span", "lg-en");
+  const start = () => {
+    btn.disabled = true;
+    btn.textContent = "Loading font…";
+    why.textContent = "";
+    lgFontLoad(o.font).then((name) => {
+      root.style.setProperty("--lg-font", `"${name}"`);
+      root.classList.toggle("lg-custom", lgFontOn());
+      btn.onclick = toggle;
+      btn.disabled = false;
+      set();
+    }).catch((e) => {
+      btn.textContent = "Custom font unavailable. Try again";
+      btn.disabled = false;
+      btn.onclick = start;
+      why.textContent = "Couldn't load " + o.font.split("/").pop() + ": " + (e.message || "unknown error");
+    });
+  };
+  bar.append(btn, why);
+  start();
+  return bar;
+}
 /* True when the text is a single-language file from Kronglang that this page can read */
 const lgValid = (d) => d?.format === "kronglang-language" && d.language && d.phonology && d.grammar && Array.isArray(d.vocabulary);
 const LG_BAD = "That isn't a single-language file exported from Kronglang.";
@@ -10482,8 +10542,9 @@ function lgImportBrowse(o, redraw) {
     if (!lgValid(d)) return say(LG_BAD + " Choose another file.");
     lgCache[p] = Promise.resolve(d);
     o.data = "../" + enc(p);
+    lgSave(o);
     redraw();
-    say("Added " + (d.language.name || "the language") + ". It is kept when you save.");
+    say("Imported " + (d.language.name || "the language") + ".");
   };
   target.kind = "json";
   target.empty = "No JSON files here yet. Use Upload to add a file exported from Kronglang.";
@@ -10501,17 +10562,23 @@ async function lgUpload(file) {
   await uploadFile(file, "images", got);
   return [...got][0];
 }
-/* The profile that Edit acts on; set each time it is drawn */
+/* What the "..." menu items (Edit text and examples, Import, Add image, Switch) act on; set each time the profile is drawn */
 let lgNow = null;
-/* The fixed profile. Everything from Kronglang is read-only; the rest is edited in lgForm. */
+/* The fixed profile. Everything from Kronglang is read-only; description, overview, image and samples are edited here. */
 function lgProfile(root, o) {
   const redraw = () => { root.replaceChildren(); lgProfile(root, o); };
   lgNow = { root, o, redraw };
+  $("edit").textContent = "Edit";
+  $("edit").setAttribute("aria-label", "Edit text and examples");
+  $("importPage").title = o.data ? "Replace the Kronglang file" : "Import a Kronglang file";
+  $("lgImage").textContent = o.img ? "Change image" : "Add image";
+  $("lgFont").textContent = o.font ? "Change custom font" : "Add custom font";
+  $("lgFontOff").hidden = !o.font;
   const section = (title, ...kids) => { const s = lgEl("section"); s.append(lgEl("h2", "", title), ...kids); return s; };
   const para = (t, empty) => lgEl("p", t ? "lg-pre" : "lg-en", t || empty);
   const sample = (p) => {
     const d = lgEl("article", "lg-sample");
-    d.append(lgEl("h3", "", p.title || "Untitled example"), lgEl("p", "lg-text", p.t), lgEl("p", "lg-en", p.en));
+    d.append(lgEl("h3", "", p.title || "Untitled example"), lgConText(lgEl("p", "lg-text"), p.t), lgEl("p", "lg-en", p.en));
     if (p.a) { const a = Object.assign(lgEl("audio"), { controls: true, preload: "none" }); a.dataset.audio = p.a; d.append(a); }
     return d;
   };
@@ -10533,13 +10600,14 @@ function lgProfile(root, o) {
   top.append(intro, infobox);
   const use = lgEl("div", "lg-two"), ref = lgEl("div", "lg-two"), dict = lgEl("div");
   const sampleBox = section("Example sentences", samples);
-  root.append(top, use, ref, dict);
+  const fontBar = lgFontBar(root, o);
+  root.append(...(fontBar ? [fontBar] : []), top, use, ref, dict);
   loadImages(root);
   if (!o.data) {
     const row = lgEl("div", "wb-row");
     row.append(lgEl("strong", "", "Language file"), lgEl("div", "", "None yet"));
     facts.append(row);
-    return void use.append(sampleBox, lgEl("p", "lg-en", "Press Edit to import a Kronglang file and fill in the translator, sounds, grammar and dictionary."));
+    return void use.append(sampleBox, lgEl("p", "lg-en", "Use the ⋯ menu to import a Kronglang file and fill in the translator, sounds, grammar and dictionary."));
   }
   const wait = lgEl("p", "lg-en", "Loading language…");
   use.append(wait);
@@ -10572,9 +10640,9 @@ function lgCommit(text) {
   setSaveState("Saving…");
   queue = queue.then(() => pushPage(name, text, base));
 }
-function lgSave(o, meta) {
+function lgSave(o) {
   const page = parse(original), block = ":::language\n" + (lgWrite(o) ? lgWrite(o) + "\n" : "") + ":::";
-  lgCommit(compose({ ...page.meta, ...meta, template: "language" }, page.body.replace(LG_BLOCK, () => block), page.rest));
+  lgCommit(compose({ ...page.meta, template: "language" }, page.body.replace(LG_BLOCK, () => block), page.rest));
 }
 /* Turning the template off only renames the block, so nothing is lost */
 function lgSwitch(on, text) {
@@ -10588,11 +10656,11 @@ function lgSwitch(on, text) {
 
 function lgImported(d, section) {
   const g = d.grammar, ph = d.phonology, plain = (s) => String(s).replace(/-/g, " ");
-  const table = (heads, rows) => {
+  const table = (heads, rows, con = []) => { // con: columns written in the constructed language (they get the custom font)
     const wrap = lgEl("div", "lg-scroll"), t = lgEl("table");
     for (const [i, r] of [heads, ...rows].entries()) {
       const tr = lgEl("tr");
-      tr.append(...r.map((c) => lgEl(i ? "td" : "th", "", c)));
+      tr.append(...r.map((c, n) => (i && con.includes(n) ? lgConText(lgEl("td", "lg-text lg-cell"), c) : lgEl(i ? "td" : "th", "", c))));
       t.append(tr);
     }
     wrap.append(t);
@@ -10641,7 +10709,7 @@ function lgImported(d, section) {
       .sort((a, b) => (b.english === s) - (a.english === s) || a.english.localeCompare(b.english));
     last = Math.max(0, Math.ceil(hits.length / 15) - 1);
     page = Math.min(page, last);
-    body.replaceChildren(hits.length ? table(["English", d.language.name, "Pronunciation", "Type"], hits.slice(page * 15, page * 15 + 15).map((w) => [w.english, w.word, w.ipa, w.partOfSpeech])) : lgEl("p", "lg-en", "No matching words."));
+    body.replaceChildren(hits.length ? table(["English", d.language.name, "Pronunciation", "Type"], hits.slice(page * 15, page * 15 + 15).map((w) => [w.english, w.word, w.ipa, w.partOfSpeech]), [1]) : lgEl("p", "lg-en", "No matching words."));
     count.textContent = hits.length + " words, page " + (page + 1) + " of " + (last + 1);
     prev.disabled = page === 0;
     next.disabled = page >= last;
@@ -10656,32 +10724,20 @@ function lgImported(d, section) {
   result.setAttribute("aria-live", "polite");
   input.oninput = () => {
     const r = lgTranslate(d, input.value);
-    result.textContent = r.text;
+    lgConText(result, r.text);
     note.textContent = r.missing.length ? "Not in the dictionary: " + r.missing.join(", ") : r.text ? "Rough translation." : "";
   };
   body.className = "lg-dict";
 
   return { facts,
     sounds: section("Sounds", chips("Consonants", letters(ph.consonants)), chips("Vowels", letters(ph.vowels)), ...(shapes.length ? [chips("Syllable shapes", shapes)] : [])),
-    grammar: section("Grammar", table(["Meaning", "Form", "Type"], (g.affixesAndParticles || []).map((a) => [a.meaning.toLowerCase(), a.text, a.type]))),
+    grammar: section("Grammar", table(["Meaning", "Form", "Type"], (g.affixesAndParticles || []).map((a) => [a.meaning.toLowerCase(), a.text, a.type]), [1])),
     dictionary: section("Dictionary", q, kind, body, pager),
     translator: section("Translator", input, result, note) };
 }
 
-function lgForm(root, saved, redraw) {
+function lgForm(root, saved, done) {
   const o = { ...saved, ps: saved.ps.map((p) => ({ ...p })) }, form = lgEl("div", "lg-form");
-  const before = JSON.stringify(currentMeta()); // Page details and Relationships, as they were
-  const done = () => { root.replaceChildren(); mode(false); showPresence(); }; // mode() refills both panels
-  lgFinish = () => { Object.assign(saved, o); lgSave(saved, currentMeta()); drawList(); done(); };
-  // picture and language file: part of the draft, so Cancel undoes them too
-  const files = lgEl("div", "lg-tools");
-  const drawFiles = () => {
-    const image = lgChoose(o.img ? "Change image" : "Add image", "image", (p) => { o.img = p; drawFiles(); });
-    const data = lgBtn(o.data ? "Replace Kronglang file" : "Import Kronglang file", () => lgImportBrowse(o, drawFiles));
-    files.replaceChildren(image, data, lgEl("span", "lg-en", o.data ? lgPath(o.data).split("/").pop() : "No language file yet"));
-    if (o.img) image.after(lgBtn("Remove image", () => { o.img = ""; drawFiles(); }));
-  };
-  drawFiles();
   const field = (obj, key, label, tag = "textarea") => {
     const l = lgEl("label", "", label), i = Object.assign(lgEl(tag), { value: obj[key] || "", oninput: () => (obj[key] = i.value) });
     l.append(i);
@@ -10695,11 +10751,12 @@ function lgForm(root, saved, redraw) {
       lgBtn("Remove example", () => confirm("Remove this example sentence?") && (o.ps.splice(n, 1), draw())));
     return box;
   }));
-  const bar = lgEl("div", "lg-tools");
-  bar.append(lgBtn("Save", lgFinish, "lg-save"), lgBtn("Cancel", () => {
-    if ((lgWrite(o) === lgWrite(saved) && JSON.stringify(currentMeta()) === before) || confirm("Discard changes?")) done();
-  }));
-  form.append(files, field(o, "desc", "Description"), field(o, "over", "Overview"), lgEl("h2", "", "Example sentences"), list, lgBtn("+ Add example sentence", () => { o.ps.push({ title: "", t: "", en: "" }); draw(); }), bar);
+  const bar = lgEl("div", "lg-tools"), save = () => { Object.assign(saved, o); lgSave(saved); done(); };
+  lgNow.formSave = save;
+  $("edit").textContent = "Read";
+  $("edit").setAttribute("aria-label", "Save and switch to read mode");
+  bar.append(lgBtn("Save", save, "lg-save"), lgBtn("Cancel", done));
+  form.append(field(o, "desc", "Description"), field(o, "over", "Overview"), lgEl("h2", "", "Example sentences"), list, lgBtn("+ Add example sentence", () => { o.ps.push({ title: "", t: "", en: "" }); draw(); }), bar);
   draw();
   root.replaceChildren(form);
 }
@@ -10782,6 +10839,19 @@ function lgTranslate(d, english) {
   return { text: (english.match(/[^.!?]+[.!?]*/g) || []).map(sentence).join(" "), missing };
 }
 
+$("newLanguage").onclick = async () => {
+  const n = (prompt("Language name") || "").trim();
+  if (!n) return;
+  if (!okName(n)) return say("Names cannot contain / \\ [ ] | or start with ~");
+  if (pages.includes(n)) return say("A page with that name already exists.");
+  try {
+    await api("/contents/" + path("pages", n), "PUT", { message: "Add language " + n, content: b64('---\ntemplate: "language"\n---\n\n:::language\n:::\n') });
+    pages.push(n);
+    drawList();
+    location.hash = encodeURIComponent(n);
+  } catch (e) { say("Page not created: " + e.message); }
+};
+
 /* ---- Import button: a .txt/.md file is added to the page, Kronglang files are imported on a language page ---- */
 $("importPage").onclick = () => $("importFile").click();
 $("importFile").onchange = async () => {
@@ -10816,26 +10886,39 @@ $("importFile").onchange = async () => {
   say("Imported. Check it over, then save.");
 };
 
-/* ---- Edit / Read on a language page, and its one "..." menu item ---- */
-const lgEditing = () => !!(cur && $("view").querySelector(`[data-lang="${CSS.escape(cur)}"] .lg-form`));
-function lgLabel() {
-  if (!document.body.classList.contains("lang-page")) return;
-  const on = lgEditing();
-  if (on) $("edit").textContent = "Read";
-  // the same two panels other pages have while editing
-  for (const id of ["pageDetails", "relationshipDetails", "relationshipEditor", "properties"]) $(id).hidden = !on;
-  $("edit").setAttribute("aria-label", on ? "Save and switch to read mode" : "Switch to edit mode");
-}
-let lgFinish = null; // saves the open form and goes back to reading
-function lgToggle() {
-  if (lgEditing()) return lgFinish();
-  if (!lgNow) return;
-  lgForm(lgNow.root, lgNow.o, lgNow.redraw);
-  lgLabel();
-  showPresence();
-}
+/* ---- The "..." menu items for a language page ---- */
+const lgBusy = () => lgNow?.root.querySelector(".lg-form") && (say("Save or cancel your edits first."), true);
+/* On a language page the normal Edit and Import buttons do the language versions of the same jobs */
+const lgOnPage = () => document.body.classList.contains("lang-page") && lgNow;
+const editClick = $("edit").onclick, importClick = $("importPage").onclick;
+$("edit").onclick = (e) => {
+  if (!lgOnPage()) return editClick.call($("edit"), e);
+  if (lgNow.root.querySelector(".lg-form")) lgNow.formSave();
+  else lgForm(lgNow.root, lgNow.o, lgNow.redraw);
+};
+$("importPage").onclick = (e) => {
+  if (!lgOnPage()) return importClick.call($("importPage"), e);
+  if (!lgBusy()) lgImportBrowse(lgNow.o, lgNow.redraw);
+};
+$("lgImage").onclick = () => {
+  if (!lgNow || lgBusy()) return;
+  const { o, redraw } = lgNow, target = (p) => { o.img = "../" + enc(p); lgSave(o); redraw(); };
+  target.kind = "image";
+  lgBrowse(target);
+};
+$("lgFont").onclick = () => {
+  if (!lgNow || lgBusy()) return;
+  const { o, redraw } = lgNow, target = (p) => { o.font = "../" + enc(p); lgSave(o); redraw(); say("Custom font added."); };
+  target.kind = "font";
+  lgBrowse(target);
+};
+$("lgFontOff").onclick = () => {
+  if (!lgNow || lgBusy() || !confirm("Remove the custom font from this language? The font file stays in your images folder.")) return;
+  lgNow.o.font = "";
+  lgSave(lgNow.o);
+  lgNow.redraw();
+};
 $("lgSwitch").onclick = () => {
-  if (lgEditing()) return say("Save or cancel your edits first.");
   if (lgNow && confirm("Switch off the Language template? The fixed profile will be hidden and this becomes an ordinary page. Your language data is kept.")) lgSwitch(false, original);
 };
 </script></body></html>
