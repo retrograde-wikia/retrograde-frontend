@@ -2716,6 +2716,7 @@ main:has(#page:not([hidden])){max-width:var(--set-width,1200px)}
 body.lang-page button.lg-item{display:block}
 body.lang-page hr.lg-item{display:block;width:100%;margin:4px 0;border:0;border-top:1px solid var(--line)}
 #pageMenu > div button{white-space:nowrap}
+body.lang-page #moreDetails label:has(#templateProperty){display:none}
 /* upload progress in the file browser */
 #upBox{display:flex;flex-direction:column;gap:4px;margin:6px 0}
 #upBar{width:100%;accent-color:var(--accent)}
@@ -6294,16 +6295,17 @@ function show() {
   $("edit").hidden = false;
   $("edit").textContent = editing ? "Read" : "Edit";
   $("edit").setAttribute("aria-label", editing ? "Switch to read mode" : "Switch to edit mode");
-  $("pageDetails").hidden = !editing || isTpl(cur);
-  $("relationshipDetails").hidden = !editing || isTpl(cur);
+  const panels = editing || document.body.classList.contains("lg-editing"); // the language form shows them too
+  $("pageDetails").hidden = !panels || isTpl(cur);
+  $("relationshipDetails").hidden = !panels || isTpl(cur);
   renderPageProperties(original);
   drawSubpages();
   applyShared();
   hideRemoved();
   $("pageDetails").open = !sha;
   $("relationshipDetails").open = false;
-  $("relationshipEditor").hidden = !editing || isTpl(cur);
-  $("properties").hidden = !editing || isTpl(cur);
+  $("relationshipEditor").hidden = !panels || isTpl(cur);
+  $("properties").hidden = !panels || isTpl(cur);
   syncAdvanced();
   $("characterEditor").hidden = $("characterView").hidden = true;
   $("view").hidden = editing;
@@ -10472,6 +10474,12 @@ const lgChoose = (label, kind, fn) => lgBtn(label, () => {
 /* Custom font for the constructed language: an .otf/.ttf picked in the file browser. The same romanized text is shown,
    just drawn in that font; the toggle on the profile (saved per device) switches back to plain letters. */
 const lgFonts = {};
+/* Page details and Relationships panels, shown while the language form is open (read mode hides them) */
+function lgPanels(on) {
+  document.body.classList.toggle("lg-editing", on);
+  for (const id of ["pageDetails", "relationshipDetails"]) { $(id).hidden = !on; $(id).open = false; }
+  $("relationshipEditor").hidden = $("properties").hidden = !on;
+}
 /* Fills a conlang text element; anything written [like this] stays in the normal font so notes like [sigh] are easy to read */
 function lgConText(el, text) {
   el.replaceChildren(...String(text ?? "").split(/(\[[^\]]*\])/).filter(Boolean).map((s) => (s[0] === "[" && s.endsWith("]") ? lgEl("span", "lg-plain", s) : document.createTextNode(s))));
@@ -10568,6 +10576,7 @@ let lgNow = null;
 function lgProfile(root, o) {
   const redraw = () => { root.replaceChildren(); lgProfile(root, o); };
   lgNow = { root, o, redraw };
+  lgPanels(false);
   $("edit").textContent = "Edit";
   $("edit").setAttribute("aria-label", "Edit text and examples");
   $("importPage").title = o.data ? "Replace the Kronglang file" : "Import a Kronglang file";
@@ -10640,9 +10649,9 @@ function lgCommit(text) {
   setSaveState("Saving…");
   queue = queue.then(() => pushPage(name, text, base));
 }
-function lgSave(o) {
+function lgSave(o, panels) {
   const page = parse(original), block = ":::language\n" + (lgWrite(o) ? lgWrite(o) + "\n" : "") + ":::";
-  lgCommit(compose({ ...page.meta, template: "language" }, page.body.replace(LG_BLOCK, () => block), page.rest));
+  lgCommit(compose({ ...page.meta, ...panels, template: "language" }, page.body.replace(LG_BLOCK, () => block), page.rest));
 }
 /* Turning the template off only renames the block, so nothing is lost */
 function lgSwitch(on, text) {
@@ -10751,8 +10760,14 @@ function lgForm(root, saved, done) {
       lgBtn("Remove example", () => confirm("Remove this example sentence?") && (o.ps.splice(n, 1), draw())));
     return box;
   }));
-  const bar = lgEl("div", "lg-tools"), save = () => { Object.assign(saved, o); lgSave(saved); done(); };
+  const bar = lgEl("div", "lg-tools"), save = () => {
+    Object.assign(saved, o);
+    lgSave(saved, currentMeta()); // currentMeta() reads the Page details and Relationships panels
+    renderPageProperties(original);
+    done();
+  };
   lgNow.formSave = save;
+  lgPanels(true);
   $("edit").textContent = "Read";
   $("edit").setAttribute("aria-label", "Save and switch to read mode");
   bar.append(lgBtn("Save", save, "lg-save"), lgBtn("Cancel", done));
@@ -10765,7 +10780,7 @@ function lgForm(root, saved, done) {
 function lgPage(body) {
   const m = body.match(LG_BLOCK);
   document.body.classList.toggle("lang-page", !!m);
-  if (!m) return false;
+  if (!m) { lgPanels(false); return false; }
   if ($("view").querySelector(`[data-lang="${CSS.escape(cur)}"] .lg-form`)) return true; // keep unsaved typing
   const root = lgEl("div", "lg-view");
   root.dataset.lang = cur;
@@ -10890,6 +10905,8 @@ $("importFile").onchange = async () => {
 const lgBusy = () => lgNow?.root.querySelector(".lg-form") && (say("Save or cancel your edits first."), true);
 /* On a language page the normal Edit and Import buttons do the language versions of the same jobs */
 const lgOnPage = () => document.body.classList.contains("lang-page") && lgNow;
+const catChange = $("cat").onchange;
+$("cat").onchange = (e) => (lgOnPage() ? undefined : catChange.call($("cat"), e));
 const editClick = $("edit").onclick, importClick = $("importPage").onclick;
 $("edit").onclick = (e) => {
   if (!lgOnPage()) return editClick.call($("edit"), e);
