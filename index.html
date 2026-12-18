@@ -2749,11 +2749,97 @@ body.lang-page hr.lg-item{display:block;width:100%;margin:4px 0;border:0;border-
 .lg-view textarea{min-height:90px}
 .lg-form label{display:block}
 .lg-form fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}
+
+/* Timeline */
+#timeline .tl-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#timeline .tl-spacer{flex:1}
+#timeline .tl-bar button,#timeline .tl-mini{margin:0}
+#timeline .tl-switch{display:flex}
+#timeline .tl-switch button:first-child{border-radius:8px 0 0 8px}
+#timeline .tl-switch button:last-child{border-radius:0 8px 8px 0;border-left:0}
+#timeline .tl-switch button.on{background:var(--accent);color:var(--on-accent)}
+#timeline .tl-cal-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+#timeline .tl-cal-nav select,#timeline .tl-cal-nav input{margin:0;width:auto}
+#timeline .tl-cal-nav input{width:6rem}
+#timeline .tl-era-tag{color:var(--muted)}
+#timeline .tl-grid{display:grid;gap:4px}
+#timeline .tl-wd{font-weight:700;padding:4px;text-align:center;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+#timeline .tl-cell{min-height:6rem;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;overflow:hidden}
+#timeline .tl-cell.blank{background:none;border-color:transparent}
+#timeline .tl-cell.pick{cursor:pointer}
+#timeline .tl-cell.pick:hover{background:var(--hover)}
+#timeline .tl-day{display:block;color:var(--muted)}
+#timeline .tl-chip{display:block;width:100%;margin:2px 0;padding:2px 6px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;border-left:4px solid var(--accent);border-radius:4px;background:var(--hover)}
+.tl-form{display:flex;flex-direction:column;gap:10px;min-width:min(30rem,80vw)}
+.tl-field{display:flex;flex-direction:column;gap:4px}
+.tl-field input,.tl-field select,.tl-field textarea{width:100%;box-sizing:border-box;margin:0;font:inherit}
+.tl-rows{display:flex;flex-direction:column;gap:8px}
+.tl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tl-row input{flex:1;min-width:7rem;margin:0}
+.tl-row input[type=number]{flex:0 0 7rem}
+.tl-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tl-actions button,.tl-row button{margin:0}
+#timeline .tl-strip{display:flex;gap:3px;overflow-x:auto;margin:0 0 26px;padding-bottom:4px}
+#timeline .tl-seg{flex:1 0 auto;min-width:max-content;margin:0;border:0;border-radius:8px;padding:10px 18px;font-weight:700;white-space:nowrap;cursor:pointer}
+#timeline .tl-seg:hover{filter:brightness(1.12)}
+#timeline .tl-era{--era:var(--accent);margin:0 0 32px}
+#timeline .tl-era h2{display:inline-block;margin:0 0 14px;padding:4px 16px;border:0;border-radius:999px;background:var(--era);color:#1b1b22}
+#timeline .tl-era h3{margin:16px 0 8px 8px}
+#timeline .tl-era ul{list-style:none;margin:0 0 14px 10px;padding:4px 0 0 26px;border-left:3px solid var(--era)}
+#timeline .tl-era li{position:relative;margin:0 0 10px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+#timeline .tl-era li::before{content:"";position:absolute;left:-36px;top:14px;width:15px;height:15px;border-radius:50%;background:var(--ev,var(--era))}
+#timeline .tl-era li strong{display:block;color:var(--ev,var(--era))}
+#timeline .tl-cal li{margin:4px 0}
+#timeline .tl-era li .tl-mini,#timeline .tl-cal li .tl-mini{margin:0 0 0 8px;padding:2px 8px}
+#timeline .tl-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;color:var(--muted)}
+#timeline .tl-legend span{display:inline-flex;align-items:center;gap:6px}
+#timeline .tl-cell.today{outline:2px solid var(--accent);outline-offset:-2px}
+#timeline .tl-moons{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
+.tl-moon{display:block;color:var(--fg)}
+/* Time system editor: popup */
+dialog.tl-editor{padding:0;border:1px solid var(--line);border-radius:14px;margin:auto;width:min(1100px,calc(100vw - 48px));height:min(720px,calc(100vh - 48px));max-width:none;max-height:none;overflow:hidden;background:var(--bg);color:var(--fg)}
+dialog.tl-editor::backdrop{background:rgba(0,0,0,.6)}
+dialog.tl-editor[open]{display:grid;grid-template-columns:17rem minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.tl-ed-side{min-height:0;box-sizing:border-box;height:100%;display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--side);border-right:1px solid var(--line);overflow:auto}
+.tl-ed-side h2{margin:0 0 12px;font-size:1.2rem}
+.tl-ed-nav{margin:0;text-align:left;border-color:transparent;background:none}
+.tl-ed-nav:hover{background:var(--hover)}
+.tl-ed-nav.on{background:var(--active)}
+.tl-ed-foot{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+.tl-ed-foot button{flex:1;margin:0}
+.tl-ed-main{min-height:0;height:100%;box-sizing:border-box;overflow:auto;padding:24px clamp(16px,4vw,40px) 48px}
+.tl-ed-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
+.tl-ed-head h2{flex:1;margin:0}
+.tl-ed-head button,.tl-lrow button,.tl-card>button{margin:0}
+.tl-err{padding:8px 12px;border:1px solid var(--c-red);border-radius:8px;color:var(--c-red)}
+.tl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:12px;margin:0 0 20px}
+.tl-stats.two{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:16px 24px}
+.tl-stat{display:flex;flex-direction:column;gap:2px;padding:4px 2px}
+.tl-stat span{color:var(--muted)}
+.tl-stat strong{font-size:1.4rem}
+.tl-stat.big{padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tl-stat.big strong{font-size:1.8rem}
+.tl-list{display:flex;flex-direction:column;gap:6px;max-width:60rem}
+.tl-lrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.tl-lrow input{flex:1 1 9rem;min-width:7rem;margin:0}
+.tl-lrow input[type=number]{flex:0 0 8rem}
+.tl-handle{cursor:grab;color:var(--muted);user-select:none}
+.tl-idx{color:var(--muted);min-width:1.5rem}
+.tl-cols{display:flex;gap:8px;color:var(--muted);margin:0 0 4px;padding:0 10px}
+.tl-prev{display:inline-flex}
+.tl-form.narrow{max-width:26rem}
+.tl-form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));min-width:0}
+.tl-card{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:12px 14px;margin:0 0 10px;max-width:60rem;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tl-card .tl-form{width:100%}
+.tl-check{display:flex;flex-direction:row;gap:10px;align-items:center;justify-content:flex-start;width:100%;text-align:left;margin:0}
+.tl-check input{flex:0 0 auto;width:1.1rem;height:1.1rem;margin:0}
+.tl-check span{flex:1;margin:0;text-align:left}
+@media (max-width:700px){dialog.tl-editor{width:calc(100vw - 16px);height:calc(100vh - 16px)}dialog.tl-editor[open]{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.tl-ed-side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.tl-ed-side h2{width:100%;margin:0}.tl-ed-foot{margin:0;padding:0;width:100%}}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
   <div class="nav-search-wrap"><input id="search" type="search" placeholder="Search…" aria-label="Search pages"></div>
-  <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="atlasButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Atlas</button><button id="glossaryButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button><details class="nav-more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" stroke-linecap="round"/></svg>More</summary><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="imagesButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Images</button><button id="templatesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/></svg>Templates</button><button id="typesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Categories</button></details></div>
+  <div class="nav-actions"><button id="homeButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Home</button><button id="new"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New page</button><button id="graphButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.4 6.6 15.6 8.4M6.6 8.4 8.4 15.6M16.2 10.8 10.8 16.2"/></svg>Graph</button><button id="atlasButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Atlas</button><button id="timelineButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Timeline</button><button id="glossaryButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Glossary</button><button id="notepadButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></svg>Notepad</button><details class="nav-more"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" stroke-linecap="round"/></svg>More</summary><button id="browse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Collections</button><button id="imagesButton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Images</button><button id="templatesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/></svg>Templates</button><button id="typesButton" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Categories</button></details></div>
   <div class="nav-section-head">Pages <span id="navTotal"></span></div><div id="list"></div>
   <div class="nav-bottom"><button id="setup" class="nav-settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button></div>
 </nav>
@@ -2781,9 +2867,9 @@ body.lang-page hr.lg-item{display:block;width:100%;margin:4px 0;border:0;border-
     <div id="graphZoom" class="gr-ui"><button id="graphFit" type="button" title="Fit graph" aria-label="Fit graph">⛶</button><button id="graphOut" type="button" aria-label="Zoom out">−</button><button id="graphIn" type="button" aria-label="Zoom in">+</button></div>
   </div>
 </section>
-<section id="atlas" hidden><div class="at-top"><span id="atlasStatus" aria-live="polite"></span><button type="button" id="atlasAreaToggle" title="Show or hide areas">Areas</button><button type="button" id="atlasEdit">Edit map</button></div><div id="atlasVp"><div id="atlasWorld"><img id="atlasImg" alt="Map" draggable="false"><svg id="atlasAreas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="atlasPins"></div><div id="atlasHandles"></div></div><div id="atlasEmpty" class="at-ui" hidden><strong>This map is empty</strong><span>Choose an image from your uploads to use as the map.</span><button type="button" id="atlasPickEmpty">Add map</button></div><div id="atlasTools" class="at-ui" hidden><button type="button" id="toolSelect" title="Select and move (V)" class="on">Select</button><button type="button" id="toolPin" title="Place a pin (P)">Pin</button><button type="button" id="toolArea" title="Draw an area (A)">Area</button><span class="at-sep"></span><button type="button" id="atlasPick" title="Swap the map image">Map image</button></div><div id="atlasZoom" class="at-ui"><button type="button" id="atlasFit" title="Fit map" aria-label="Fit map">⛶</button><button type="button" id="atlasOut" aria-label="Zoom out">−</button><button type="button" id="atlasIn" aria-label="Zoom in">+</button></div><div id="atlasInspector" class="at-ui" hidden></div></div></section><section id="glossary" hidden><h1>Glossary</h1><p id="glStatus" aria-live="polite"></p><div class="gl-bar"><input type="search" id="glSearch" placeholder="Search words…" aria-label="Search glossary"><button type="button" id="glNew" hidden>+ New word</button><button type="button" id="glEdit">Edit</button></div><div id="glForm" hidden></div><div id="glList"></div></section><section id="notepad" hidden><h1>Notepad</h1><p>Temporary ideas. Shared with everyone. Saves as you type.</p><p id="notepadStatus" aria-live="polite"></p><textarea id="notepadText" aria-label="Notepad" placeholder="Write anything…"></textarea></section>
+<section id="atlas" hidden><div class="at-top"><span id="atlasStatus" aria-live="polite"></span><button type="button" id="atlasAreaToggle" title="Show or hide areas">Areas</button><button type="button" id="atlasEdit">Edit map</button></div><div id="atlasVp"><div id="atlasWorld"><img id="atlasImg" alt="Map" draggable="false"><svg id="atlasAreas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="atlasPins"></div><div id="atlasHandles"></div></div><div id="atlasEmpty" class="at-ui" hidden><strong>This map is empty</strong><span>Choose an image from your uploads to use as the map.</span><button type="button" id="atlasPickEmpty">Add map</button></div><div id="atlasTools" class="at-ui" hidden><button type="button" id="toolSelect" title="Select and move (V)" class="on">Select</button><button type="button" id="toolPin" title="Place a pin (P)">Pin</button><button type="button" id="toolArea" title="Draw an area (A)">Area</button><span class="at-sep"></span><button type="button" id="atlasPick" title="Swap the map image">Map image</button></div><div id="atlasZoom" class="at-ui"><button type="button" id="atlasFit" title="Fit map" aria-label="Fit map">⛶</button><button type="button" id="atlasOut" aria-label="Zoom out">−</button><button type="button" id="atlasIn" aria-label="Zoom in">+</button></div><div id="atlasInspector" class="at-ui" hidden></div></div></section><section id="timeline" hidden><h1>Timeline</h1><p id="tlStatus" aria-live="polite"></p><div class="tl-bar"><div class="tl-switch" role="group" aria-label="View"><button type="button" id="tlViewTimeline">Timeline</button><button type="button" id="tlViewCalendar">Calendar</button></div><span class="tl-spacer"></span><button type="button" id="tlNew" hidden>+ Event</button><button type="button" id="tlHoliday" hidden>+ Holiday</button><button type="button" id="tlSystem" hidden>Time system</button><button type="button" id="tlEdit">Edit</button></div><div id="tlBody"></div></section><section id="glossary" hidden><h1>Glossary</h1><p id="glStatus" aria-live="polite"></p><div class="gl-bar"><input type="search" id="glSearch" placeholder="Search words…" aria-label="Search glossary"><button type="button" id="glNew" hidden>+ New word</button><button type="button" id="glEdit">Edit</button></div><div id="glForm" hidden></div><div id="glList"></div></section><section id="notepad" hidden><h1>Notepad</h1><p>Temporary ideas. Shared with everyone. Saves as you type.</p><p id="notepadStatus" aria-live="polite"></p><textarea id="notepadText" aria-label="Notepad" placeholder="Write anything…"></textarea></section>
 <div id="pageHeader" hidden><img alt=""></div>
-<dialog id="typeDialog"></dialog><dialog id="historyDialog"></dialog><dialog id="lightbox" aria-label="Picture"><img alt=""></dialog>
+<dialog id="typeDialog"></dialog><dialog id="tlEditor" class="tl-editor" aria-label="Time system editor"></dialog><dialog id="historyDialog"></dialog><dialog id="lightbox" aria-label="Picture"><img alt=""></dialog>
 <section id="page" hidden><p id="presence" role="status" hidden></p><div class="title-row"><h1 id="title"></h1><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="importPage" type="button">Import</button><input id="importFile" type="file" accept=".txt,.md,.json" hidden><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><details class="menu" id="pageMenu"><summary aria-label="More page actions">⋯</summary><div><button id="lgImage" class="lg-item" type="button">Add image</button><button id="lgFont" class="lg-item" type="button">Add custom font</button><button id="lgFontOff" class="lg-item" type="button" hidden>Remove custom font</button><hr class="lg-item"><button id="historyButton" type="button">History</button><button id="exportText" type="button">Export text</button><button id="rename">Rename</button><button id="trash">Move to trash</button></div></details></div></div><p id="editedAt"></p><div id="headerTools" hidden><input id="headerImage" type="hidden"><input id="iconImage" type="hidden"><button id="iconChoose" type="button">Add icon</button><button id="iconRemove" type="button" hidden>Remove icon</button><button id="headerChoose" type="button">Add header image</button><label id="headerPosRow">Move image up or down<input id="headerPos" type="range" min="0" max="100"></label><button id="headerRemove" type="button">Remove header</button></div><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
 <details id="pageDetails" class="editor-details" hidden><summary>Page details</summary>
 <p><label id="catrow">Category <select id="cat"><option value="">None</option><option value="companies">Companies</option><option value="characters">Characters</option><option value="zones">Zones</option><option value="society">Society</option><option value="basics">Basics</option></select></label><span id="catname"></span></p>
@@ -10926,4 +11012,515 @@ $("lgFontOff").onclick = () => {
   lgSave(lgNow.o);
   lgNow.redraw();
 };
+/* Timeline: events on a custom calendar, grouped into eras. Two views of the same data: Timeline (outline) and Calendar (month grid).
+   Saved in shared/timeline.json as { calendar, eras, events, moons, holidays, settings }. Years are plain whole numbers (negatives allowed).
+   The "Time system" popup editor (months, week, days, eras, moons, holidays, settings) works on a draft copy and saves it all at once.
+   Holidays repeat every year; a birthday with a birth year also appears once on the timeline as "<name> is born".
+   Moons: phase = ((days since Year 0 day 1) + offset) mod cycle, divided by cycle (0 = new, 0.5 = full). Each change is applied to the newest copy on GitHub. */
+(() => {
+  const TL = "/contents/shared/timeline.json", VIEW_KEY = "retrograde-timeline-view";
+  const views = ["home", "page", "collections", "graph", "config", "notepad", "glossary", "atlas"];
+  const MONTHS = [["January", 31], ["February", 28], ["March", 31], ["April", 30], ["May", 31], ["June", 30], ["July", 31], ["August", 31], ["September", 30], ["October", 31], ["November", 30], ["December", 31]];
+  const defaults = () => ({
+    calendar: { yearLabel: "Year", weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], year0Weekday: 0, hoursPerDay: 24, minutesPerHour: 60, months: MONTHS.map(([name, days]) => ({ name, days })) },
+    eras: [], events: [], moons: [], holidays: [],
+    settings: { showMoons: true, showHolidays: true, today: null },
+  });
+  const clean = (d) => {
+    const base = defaults(), c = d?.calendar || {}, s = d?.settings || {}, t = s.today;
+    return {
+      calendar: {
+        yearLabel: typeof c.yearLabel === "string" ? c.yearLabel : base.calendar.yearLabel,
+        weekdays: Array.isArray(c.weekdays) && c.weekdays.length ? c.weekdays : base.calendar.weekdays,
+        year0Weekday: Number(c.year0Weekday) || 0,
+        hoursPerDay: Number(c.hoursPerDay) > 0 ? Number(c.hoursPerDay) : 24,
+        minutesPerHour: Number(c.minutesPerHour) > 0 ? Number(c.minutesPerHour) : 60,
+        months: Array.isArray(c.months) && c.months.length ? c.months : base.calendar.months,
+      },
+      eras: Array.isArray(d?.eras) ? d.eras : [],
+      events: Array.isArray(d?.events) ? d.events : [],
+      moons: Array.isArray(d?.moons) ? d.moons : [],
+      holidays: Array.isArray(d?.holidays) ? d.holidays : [],
+      settings: { showMoons: s.showMoons !== false, showHolidays: s.showHolidays !== false, today: t && Number.isFinite(t.year) && Number.isFinite(t.month) && Number.isFinite(t.day) ? { year: t.year, month: t.month, day: t.day } : null },
+    };
+  };
+  let tl = defaults(), view = localStorage.getItem(VIEW_KEY) === "calendar" ? "calendar" : "timeline", editMode = false;
+  let calYear = 0, calMonth = 0, q = Promise.resolve(), ed = null;
+  const st = (t) => ($("tlStatus").textContent = t);
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const mod = (a, n) => ((a % n) + n) % n;
+  const num = (v) => (String(v).trim() === "" || !Number.isFinite(Number(v)) ? null : Math.trunc(Number(v)));
+  const INK = "#1b1b22", PALETTE = ["blue", "green", "orange", "purple", "teal", "pink", "yellow", "coral", "indigo", "lime", "sky", "red"];
+  const eras = () => [...tl.eras].sort((a, b) => a.start - b.start);
+  // an era with no colour of its own gets one from the palette, in order, so the timeline is never plain
+  const colorOfEra = (e) => e.color || PALETTE[eras().findIndex((x) => x.id === e.id) % PALETTE.length];
+
+  /* ---- storage ---- */
+  async function fetchRemote() {
+    try {
+      const f = await api(TL);
+      return { sha: f.sha, data: clean(JSON.parse(unb64(f.content))) };
+    } catch (e) {
+      if (e.status === 404) return { sha: null, data: defaults() };
+      throw e;
+    }
+  }
+  async function push(fn, tries = 2) {
+    st("Saving…");
+    try {
+      const r = await fetchRemote(), next = clean(fn(r.data));
+      await api(TL, "PUT", { message: "Edit timeline", content: b64(JSON.stringify(next, null, 1)), ...(r.sha && { sha: r.sha }) });
+      tl = next;
+      st("Saved");
+    } catch (e) {
+      if ((e.status === 409 || e.status === 422) && tries > 1) return push(fn, tries - 1);
+      st("Not saved: " + e.message);
+    }
+    draw();
+  }
+  const change = (fn) => (q = q.then(() => push(fn)));
+  async function load() {
+    st("Loading…");
+    try { tl = (await fetchRemote()).data; st(""); } catch (e) { st("Could not load: " + e.message); }
+    draw();
+  }
+
+  /* ---- dates, weekdays, moons ---- */
+  const daysBefore = (cal, month) => cal.months.slice(0, month).reduce((n, m) => n + m.days, 0);
+  const daysPerYear = (cal = tl.calendar) => cal.months.reduce((n, m) => n + m.days, 0);
+  const dayIndex = (year, month, day, cal = tl.calendar) => year * daysPerYear(cal) + daysBefore(cal, month) + (day - 1);
+  const weekdayOfFirst = (year, month) => mod(dayIndex(year, month, 1) + (tl.calendar.year0Weekday || 0), tl.calendar.weekdays.length);
+  const monthOf = (e) => (e.month != null && tl.calendar.months[e.month] ? e.month : null);
+  const order = (a, b) => a.year - b.year || (monthOf(a) ?? -1) - (monthOf(b) ?? -1) || (a.day || 0) - (b.day || 0);
+  const eraOf = (year) => eras().filter((e) => e.start <= year).pop() || null;
+  function fmtDate(e) {
+    const yl = (tl.calendar.yearLabel || "").trim(), y = (n) => (yl ? yl + " " : "") + n, m = monthOf(e);
+    if (e.endYear != null && e.endYear > e.year) return `${y(e.year)} to ${e.endYear}`;
+    return y(e.year) + (m != null ? `, ${tl.calendar.months[m].name}${e.day ? " " + e.day : ""}` : "");
+  }
+  const plain = (t) => t.replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, "$1").replace(/[*~`]/g, "");
+  const phaseOf = (moon, idx) => (moon.cycle > 0 ? mod(idx + (Number(moon.offset) || 0), moon.cycle) / moon.cycle : 0);
+  const PHASES = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
+  const phaseName = (p) => PHASES[Math.floor(mod(p + 0.0625, 1) * 8)];
+  function moonSvg(p, color, size = 14, title = "") {
+    const r = 8, k = Math.cos(2 * Math.PI * p), rx = Math.max(Math.abs(k) * r, 0.01);
+    const lit = p < 0.5 ? `M10 2A8 8 0 0 1 10 18A${rx} 8 0 0 ${k > 0 ? 0 : 1} 10 2Z` : `M10 2A8 8 0 0 0 10 18A${rx} 8 0 0 ${k > 0 ? 1 : 0} 10 2Z`;
+    return `<svg class="tl-moon" viewBox="0 0 20 20" width="${size}" height="${size}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><circle cx="10" cy="10" r="8" style="fill:var(--bg)" stroke="currentColor" stroke-opacity=".45"/><path d="${lit}" style="fill:${cssColor(color) || "var(--c-gray-light)"}"/></svg>`;
+  }
+  const moonAt = (m, idx, size) => { const p = phaseOf(m, idx); return moonSvg(p, m.color, size, `${m.name || "Moon"}: ${phaseName(p)}`); };
+
+  /* ---- holidays and birthdays (repeat every year) ---- */
+  const newHoliday = (kind = "holiday") => ({ id: uid(), kind, name: "", month: 0, day: 1, year: null, link: "", text: "", color: "" });
+  function holidayText(h, year) {
+    const nm = h.name || h.link || "Holiday", who = h.link ? `[[${h.link}|${h.name || h.link}]]` : nm;
+    let t = h.kind === "birthday" ? `${who}'s birthday` : who;
+    if (h.kind === "birthday" && h.year != null && year != null && year > h.year) t += ` (turns ${year - h.year})`;
+    return h.text ? t + ": " + h.text : t;
+  }
+  const holidaysOn = (year, month, day) => tl.holidays.filter((h) => h.month === month && h.day === day && (h.kind !== "birthday" || h.year == null || year > h.year));
+  // a birthday with a birth year is also a one-off event on the timeline
+  const birthEvents = () => tl.holidays.filter((h) => h.kind === "birthday" && h.year != null).map((h) => ({ id: "b-" + h.id, holidayId: h.id, year: h.year, month: h.month, day: h.day, group: "", text: `${h.link ? `[[${h.link}|${h.name || h.link}]]` : h.name || "Someone"} is born.`, color: h.color }));
+  const allEvents = () => [...tl.events, ...birthEvents()];
+
+  /* ---- drawing ---- */
+  function draw() {
+    $("tlViewTimeline").classList.toggle("on", view === "timeline");
+    $("tlViewCalendar").classList.toggle("on", view === "calendar");
+    $("tlNew").hidden = $("tlHoliday").hidden = $("tlSystem").hidden = !editMode;
+    $("tlEdit").textContent = editMode ? "Done" : "Edit";
+    $("tlBody").replaceChildren(view === "calendar" ? drawCalendar() : drawTimeline());
+  }
+  function eventLine(e) {
+    const li = make("li"), when = make("strong", "", fmtDate(e) + ": ");
+    if (cssColor(e.color)) li.style.setProperty("--ev", cssColor(e.color));
+    const text = make("span");
+    text.innerHTML = inline(e.text || "");
+    li.append(when, text);
+    if (editMode) {
+      li.append(elButton("Edit", () => (e.holidayId ? openEditor("holidays") : openEvent(e)), "tl-mini"));
+      if (!e.holidayId) li.append(elButton("Delete", () => confirm("Delete this event?") && change((d) => ({ ...d, events: d.events.filter((x) => x.id !== e.id) })), "tl-mini"));
+    }
+    return li;
+  }
+  function eraStrip(list, events) {
+    if (!list.length) return null;
+    const years = events.flatMap((e) => [e.year, e.endYear ?? e.year]), lo = Math.min(list[0].start, ...years), hi = Math.max(list.at(-1).start + 1, ...years);
+    const segs = [];
+    if (lo < list[0].start) segs.push({ name: "Earlier", from: lo, to: list[0].start });
+    list.forEach((e, i) => segs.push({ ...e, from: e.start, to: i + 1 < list.length ? list[i + 1].start : hi + 1 }));
+    const bar = make("div", "tl-strip");
+    for (const s of segs) {
+      const b = make("button", "tl-seg", s.name);
+      b.type = "button";
+      b.style.flexGrow = Math.max(1, s.to - s.from);
+      b.style.background = cssColor(s.id ? colorOfEra(s) : "gray-light");
+      b.style.color = INK;
+      b.title = `${s.name}: ${fmtDate({ year: s.from, endYear: s.to - 1 })}`;
+      b.onclick = () => document.getElementById("tl-era-" + (s.id || "earlier"))?.scrollIntoView({ block: "start", behavior: "smooth" });
+      bar.append(b);
+    }
+    return bar;
+  }
+  function drawTimeline() {
+    const box = make("div", "tl-timeline"), list = eras(), events = allEvents().sort(order);
+    const strip = eraStrip(list, events);
+    if (strip) box.append(strip);
+    if (!events.length && !list.length && !tl.holidays.length) {
+      box.append(make("p", "", "Nothing here yet. Press Edit, then add an event or open the Time system."));
+      return box;
+    }
+    const buckets = new Map();
+    for (const e of events) {
+      const era = eraOf(e.year), key = era ? era.id : "";
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(e);
+    }
+    const sections = [...(buckets.has("") ? [{ id: "", name: list.length ? "Before " + list[0].name : "", events: buckets.get("") }] : []), ...list.map((e) => ({ ...e, events: buckets.get(e.id) || [] }))];
+    for (const s of sections) {
+      const sec = make("section", "tl-era");
+      sec.id = "tl-era-" + (s.id || "earlier");
+      sec.style.setProperty("--era", cssColor(s.id ? colorOfEra(s) : "gray"));
+      if (s.name) sec.append(make("h2", "", s.name));
+      const groups = new Map();
+      for (const e of s.events) {
+        const g = (e.group || "").trim();
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g).push(e);
+      }
+      if (!s.events.length) sec.append(make("p", "muted", "No events yet."));
+      for (const [g, items] of [...groups].sort((a, b) => (a[0] === "") - (b[0] === ""))) {
+        if (g) sec.append(make("h3", "", g));
+        const ul = make("ul");
+        ul.append(...items.map(eventLine));
+        sec.append(ul);
+      }
+      box.append(sec);
+    }
+    if (tl.holidays.length) {
+      const sec = make("section", "tl-era"), ul = make("ul");
+      sec.style.setProperty("--era", "var(--c-gray)");
+      sec.append(make("h2", "", "Every year"));
+      for (const h of [...tl.holidays].sort((a, b) => a.month - b.month || a.day - b.day)) {
+        const li = make("li"), text = make("span"), m = tl.calendar.months[h.month];
+        if (cssColor(h.color)) li.style.setProperty("--ev", cssColor(h.color));
+        text.innerHTML = inline(holidayText(h, null));
+        li.append(make("strong", "", `${m ? m.name : "?"} ${h.day}: `), text);
+        if (editMode) li.append(elButton("Edit", () => openEditor("holidays"), "tl-mini"), elButton("Delete", () => confirm("Delete this yearly date?") && change((d) => ({ ...d, holidays: d.holidays.filter((x) => x.id !== h.id) })), "tl-mini"));
+        ul.append(li);
+      }
+      sec.append(ul);
+      box.append(sec);
+    }
+    return box;
+  }
+  function drawCalendar() {
+    const cal = tl.calendar, set = tl.settings, box = make("div", "tl-cal");
+    if (calMonth >= cal.months.length) calMonth = 0;
+    const nav = make("div", "tl-cal-nav"), prev = elButton("‹", () => step(-1), "tl-mini"), next = elButton("›", () => step(1), "tl-mini");
+    prev.ariaLabel = "Previous month";
+    next.ariaLabel = "Next month";
+    const ms = make("select"), yr = make("input");
+    ms.ariaLabel = "Month";
+    cal.months.forEach((m, i) => ms.append(new Option(m.name, i)));
+    ms.value = calMonth;
+    ms.onchange = () => { calMonth = Number(ms.value); draw(); };
+    yr.type = "number"; yr.ariaLabel = "Year"; yr.value = calYear;
+    yr.onchange = () => { calYear = num(yr.value) ?? calYear; draw(); };
+    const era = eraOf(calYear);
+    nav.append(prev, ms, make("span", "", (cal.yearLabel || "").trim()), yr, next);
+    if (set.today) nav.append(elButton("Today", () => { calYear = set.today.year; calMonth = set.today.month; draw(); }, "tl-mini"));
+    if (era) nav.append(make("span", "tl-era-tag", era.name));
+    box.append(nav);
+    if (set.showMoons && tl.moons.length) {
+      const key = make("div", "tl-legend");
+      for (const m of tl.moons) { const s = make("span"); s.innerHTML = moonSvg(0.5, m.color, 16, m.name) + " " + esc(m.name || "Moon"); key.append(s); }
+      box.append(key);
+    }
+    const events = allEvents(), here = events.filter((e) => e.year === calYear && monthOf(e) === calMonth).sort(order);
+    const yearLevel = events.filter((e) => monthOf(e) == null && e.year <= calYear && (e.endYear ?? e.year) >= calYear).sort(order);
+    const grid = make("div", "tl-grid"), wl = cal.weekdays.length;
+    grid.style.gridTemplateColumns = `repeat(${wl}, minmax(0, 1fr))`;
+    cal.weekdays.forEach((w) => grid.append(make("div", "tl-wd", w)));
+    for (let i = weekdayOfFirst(calYear, calMonth); i > 0; i--) grid.append(make("div", "tl-cell blank"));
+    for (let d = 1; d <= cal.months[calMonth].days; d++) {
+      const cell = make("div", "tl-cell"), items = [];
+      for (const e of here.filter((x) => x.day === d)) items.push({ text: plain(e.text || ""), title: fmtDate(e) + ": " + plain(e.text || ""), color: e.color, open: () => (e.holidayId ? openEditor("holidays") : openEvent(e)) });
+      if (set.showHolidays) for (const h of holidaysOn(calYear, calMonth, d)) items.push({ text: (h.kind === "birthday" ? "" : "★ ") + plain(holidayText(h, calYear)), title: plain(holidayText(h, calYear)), color: h.color, open: () => openEditor("holidays") });
+      cell.append(make("span", "tl-day", d));
+      if (set.today && set.today.year === calYear && set.today.month === calMonth && set.today.day === d) cell.classList.add("today");
+      for (const it of items.slice(0, 3)) {
+        const chip = make("button", "tl-chip", it.text);
+        chip.type = "button";
+        chip.title = it.title;
+        if (cssColor(it.color)) chip.style.borderLeftColor = cssColor(it.color);
+        chip.onclick = (ev) => { ev.stopPropagation(); editMode ? it.open() : alert(it.title); };
+        cell.append(chip);
+      }
+      if (items.length > 3) cell.append(make("span", "muted", `+${items.length - 3} more`));
+      if (set.showMoons && tl.moons.length) {
+        const row = make("div", "tl-moons"), idx = dayIndex(calYear, calMonth, d);
+        row.innerHTML = tl.moons.map((m) => moonAt(m, idx, 14)).join("");
+        cell.append(row);
+      }
+      if (editMode) { cell.classList.add("pick"); cell.onclick = () => openEvent({ year: calYear, month: calMonth, day: d }); }
+      grid.append(cell);
+    }
+    box.append(grid);
+    const extra = (title, list) => {
+      if (!list.length) return;
+      box.append(make("h3", "", title));
+      const ul = make("ul");
+      ul.append(...list.map(eventLine));
+      box.append(ul);
+    };
+    extra("Elsewhere this month", here.filter((e) => !e.day));
+    extra("This year, no month set", yearLevel);
+    return box;
+  }
+  function step(n) {
+    calMonth += n;
+    const len = tl.calendar.months.length;
+    if (calMonth < 0) { calMonth = len - 1; calYear--; }
+    if (calMonth >= len) { calMonth = 0; calYear++; }
+    draw();
+  }
+
+  /* ---- event window ---- */
+  const field = (label, el) => { const l = make("label", "tl-field"); l.append(make("span", "", label), el); return l; };
+  const input = (value, attrs = {}) => { const i = make("input"); Object.assign(i, attrs); i.value = value ?? ""; return i; };
+  const actions = (...b) => { const r = make("div", "tl-actions"); r.append(...b); return r; };
+  function openEvent(e = {}) {
+    const cal = tl.calendar, note = make("p", "muted"), yr = input(e.year, { type: "number", placeholder: "0" }), end = input(e.endYear, { type: "number", placeholder: "Optional" }), day = input(e.day, { type: "number", min: 1, placeholder: "Optional" });
+    const mo = make("select"), text = make("textarea"), grp = input(e.group, { placeholder: "Optional heading, e.g. Growing Factionalism", autocomplete: "off" }), dl = make("datalist");
+    mo.append(new Option("Not set", ""));
+    cal.months.forEach((m, i) => mo.append(new Option(m.name, i)));
+    mo.value = monthOf(e) ?? "";
+    text.value = e.text || ""; text.placeholder = "What happened. Use [[Page]] to link and **bold** for emphasis."; text.rows = 4;
+    dl.id = "tlGroups";
+    [...new Set(tl.events.map((x) => (x.group || "").trim()).filter(Boolean))].forEach((g) => dl.append(new Option(g)));
+    grp.setAttribute("list", "tlGroups");
+    let color = e.color || "";
+    const save = elButton("Save", () => {
+      const year = num(yr.value), m = mo.value === "" ? null : Number(mo.value), d = num(day.value), ey = num(end.value);
+      if (year == null) return (note.textContent = "Enter a year.");
+      if (!text.value.trim()) return (note.textContent = "Describe the event.");
+      if (m != null && d != null && (d < 1 || d > cal.months[m].days)) return (note.textContent = `${cal.months[m].name} has ${cal.months[m].days} days.`);
+      const ev = { id: e.id || uid(), year, month: m, day: m != null ? d : null, endYear: ey != null && ey > year ? ey : null, group: grp.value.trim(), text: text.value.trim(), color };
+      $("typeDialog").close();
+      change((data) => ({ ...data, events: data.events.some((x) => x.id === ev.id) ? data.events.map((x) => (x.id === ev.id ? ev : x)) : [...data.events, ev] }));
+    });
+    const btns = [save, elButton("Cancel", () => $("typeDialog").close())];
+    if (e.id) btns.push(elButton("Delete", () => { if (!confirm("Delete this event?")) return; $("typeDialog").close(); change((data) => ({ ...data, events: data.events.filter((x) => x.id !== e.id) })); }));
+    const f = make("div", "tl-form");
+    f.append(field(cal.yearLabel || "Year", yr), field("Month", mo), field("Day", day), field("Ends in year", end), field("Group", grp), dl, field("Description", text), field("Colour", colorPicker(color, (c) => (color = c), "No colour")), note, actions(...btns));
+    windowFrame(e.id ? "Edit event" : "New event", [f]);
+    yr.focus();
+  }
+
+  /* ---- fullscreen Time system editor (works on a draft; Save writes everything at once) ---- */
+  const SECTIONS = [["overview", "Overview"], ["months", "Months"], ["week", "Week"], ["days", "Days"], ["years", "Years / Eras"], ["moons", "Moons"], ["holidays", "Holidays"], ["settings", "Settings"]];
+  function openEditor(section = "overview", addHoliday = false) {
+    const d = JSON.parse(JSON.stringify({ calendar: tl.calendar, eras: tl.eras, moons: tl.moons, holidays: tl.holidays, settings: tl.settings }));
+    d.eras.forEach((e) => (e.id = e.id || uid()));
+    if (addHoliday) d.holidays.push(newHoliday());
+    ed = { section, d, err: "" };
+    renderEditor();
+    if (!$("tlEditor").open) $("tlEditor").showModal();
+  }
+  const closeEditor = () => { $("tlEditor").close(); ed = null; };
+  const sel = (options, value, onchange) => {
+    const s = make("select");
+    options.forEach(([v, label]) => s.append(new Option(label, v)));
+    s.value = value;
+    s.onchange = () => onchange(s.value);
+    return s;
+  };
+  const numInput = (value, set, attrs = {}) => { const i = input(value, { type: "number", ...attrs }); i.oninput = () => set(i.value === "" ? null : Number(i.value)); return i; };
+  const textInput = (value, set, attrs = {}) => { const i = input(value, attrs); i.oninput = () => set(i.value); return i; };
+  // rows you can drag by the handle or move with the arrows; arr is changed in place
+  function rowList(arr, rowFn, redraw, { sortable = true } = {}) {
+    const box = make("div", "tl-list");
+    arr.forEach((item, i) => {
+      const row = make("div", "tl-lrow"), move = (to) => { if (to < 0 || to >= arr.length) return; arr.splice(to, 0, arr.splice(i, 1)[0]); redraw(); };
+      if (sortable) {
+        const h = make("span", "tl-handle", "⠿");
+        h.title = "Drag to reorder";
+        h.onpointerdown = () => (row.draggable = true);
+        row.ondragend = () => (row.draggable = false);
+        row.ondragstart = (e) => { e.dataTransfer.setData("text/plain", String(i)); e.dataTransfer.effectAllowed = "move"; };
+        row.ondragover = (e) => e.preventDefault();
+        row.ondrop = (e) => { e.preventDefault(); const from = Number(e.dataTransfer.getData("text/plain")); if (Number.isInteger(from) && from !== i) { arr.splice(i, 0, arr.splice(from, 1)[0]); redraw(); } };
+        row.append(h, make("span", "tl-idx", i + 1));
+      }
+      row.append(...rowFn(item, i));
+      if (sortable) { const up = elButton("↑", () => move(i - 1), "tl-mini"), dn = elButton("↓", () => move(i + 1), "tl-mini"); up.ariaLabel = "Move up"; dn.ariaLabel = "Move down"; row.append(up, dn); }
+      box.append(row);
+    });
+    return box;
+  }
+  const removeBtn = (arr, i, redraw, min = 0) => { const b = elButton("Remove", () => { if (arr.length > min) { arr.splice(i, 1); redraw(); } }, "tl-mini"); b.disabled = arr.length <= min; return b; };
+  const head = (title, ...right) => { const h = make("div", "tl-ed-head"); h.append(make("h2", "", title), ...right); return h; };
+  const stat = (label, value, big) => { const c = make("div", big ? "tl-stat big" : "tl-stat"); c.append(make("span", "", label), make("strong", "", String(value))); return c; };
+  const colLabels = (...labels) => { const r = make("div", "tl-cols"); labels.forEach((l) => r.append(make("span", "", l))); return r; };
+
+  const editorViews = {
+    overview(d) {
+      const cal = d.calendar, dpy = daysPerYear(cal), ds = cal.months.map((m) => m.days), lo = Math.min(...ds), hi = Math.max(...ds), same = lo === hi;
+      const box = make("div"), top = make("div", "tl-stats"), rest = make("div", "tl-stats two");
+      top.append(stat("Hours per day", cal.hoursPerDay, 1), stat("Days per week", cal.weekdays.length, 1), stat("Months per year", cal.months.length, 1));
+      rest.append(stat("Minutes per hour", cal.minutesPerHour), stat("Days per month", same ? lo : `${lo} to ${hi}`), stat("Hours per week", cal.hoursPerDay * cal.weekdays.length), stat("Days per year", dpy), stat("Hours per month", same ? cal.hoursPerDay * lo : `${cal.hoursPerDay * lo} to ${cal.hoursPerDay * hi}`), stat("Hours per year", cal.hoursPerDay * dpy), stat("Moons", d.moons.length), stat("Yearly dates", d.holidays.length));
+      box.append(head("Overview"), top, rest);
+      return box;
+    },
+    months(d) {
+      const box = make("div"), body = make("div"), cal = d.calendar;
+      const redraw = () => body.replaceChildren(colLabels("Month", "Length (days)"), rowList(cal.months, (m, i) => [textInput(m.name, (v) => (m.name = v), { placeholder: "Month name" }), numInput(m.days, (v) => (m.days = v), { min: 1 }), removeBtn(cal.months, i, redraw, 1)], redraw));
+      redraw();
+      box.append(head("Months", elButton("+ Month", () => { cal.months.push({ name: "", days: 30 }); redraw(); })), body, make("p", "muted", "Events remember their month by position, so reordering months moves them with it."));
+      return box;
+    },
+    week(d) {
+      const box = make("div"), body = make("div"), cal = d.calendar;
+      const redraw = () => {
+        body.replaceChildren(rowList(cal.weekdays, (w, i) => [textInput(w, (v) => (cal.weekdays[i] = v), { placeholder: "Weekday name" }), removeBtn(cal.weekdays, i, redraw, 1)], redraw));
+        const first = sel(cal.weekdays.map((w, i) => [i, w || "Day " + (i + 1)]), Math.min(cal.year0Weekday || 0, cal.weekdays.length - 1), (v) => (cal.year0Weekday = Number(v)));
+        body.append(field("Day 1 of Year 0 falls on", first));
+      };
+      redraw();
+      box.append(head("Week", elButton("+ Day", () => { cal.weekdays.push(""); redraw(); })), body);
+      return box;
+    },
+    days(d) {
+      const cal = d.calendar, box = make("div"), f = make("div", "tl-form narrow");
+      f.append(field("Hours in a day", numInput(cal.hoursPerDay, (v) => (cal.hoursPerDay = v), { min: 1 })), field("Minutes in an hour", numInput(cal.minutesPerHour, (v) => (cal.minutesPerHour = v), { min: 1 })));
+      box.append(head("Days"), f);
+      return box;
+    },
+    years(d) {
+      const box = make("div"), body = make("div"), cal = d.calendar, yl = textInput(cal.yearLabel, (v) => (cal.yearLabel = v), { placeholder: "Year" });
+      const redraw = () => body.replaceChildren(colLabels("Era", "Starts in year"), rowList(d.eras, (e, i) => [textInput(e.name, (v) => (e.name = v), { placeholder: "Era name" }), numInput(e.start, (v) => (e.start = v), { placeholder: "Start year" }), colorPicker(e.color || "", (c) => (e.color = c), "Automatic"), removeBtn(d.eras, i, redraw)], redraw, { sortable: false }));
+      redraw();
+      const f = make("div", "tl-form narrow");
+      f.append(field("Year label", yl));
+      box.append(head("Years / Eras", elButton("+ Era", () => { const last = d.eras.map((e) => e.start).filter((n) => n != null); d.eras.push({ id: uid(), name: "", start: last.length ? Math.max(...last) + 1 : 0, color: "" }); redraw(); })), f, body, make("p", "muted", "An era runs from its start year until the next era begins. Years are one running count."));
+      return box;
+    },
+    moons(d) {
+      const box = make("div"), body = make("div"), t = d.settings.today, ref = t ? dayIndex(t.year, t.month, t.day, d.calendar) : 0;
+      const redraw = () => body.replaceChildren(colLabels("", "Moon", "Colour", "Cycle (days)", "Phase offset (days)"), rowList(d.moons, (m, i) => {
+        const prev = make("span", "tl-prev"), draw = () => (prev.innerHTML = moonAt(m, ref, 24));
+        draw();
+        const name = textInput(m.name, (v) => (m.name = v), { placeholder: "Moon name" }), cyc = numInput(m.cycle, (v) => { m.cycle = v; draw(); }, { min: 1, step: "any" }), off = numInput(m.offset, (v) => { m.offset = v; draw(); }, { step: "any" });
+        return [prev, name, colorPicker(m.color || "", (c) => { m.color = c; draw(); }, "Default"), cyc, off, removeBtn(d.moons, i, redraw)];
+      }, redraw));
+      redraw();
+      box.append(head("Moons", elButton("+ Moon", () => { d.moons.push({ id: uid(), name: "", color: "", cycle: 30, offset: 0 }); redraw(); })), body, make("p", "muted", "Cycle is the days from one new moon to the next. Phase offset is how far into the cycle Day 1 of Year 0 is (0 is a new moon, half the cycle is a full moon). The small picture shows the phase on " + (t ? "your current date." : "Day 1 of Year 0.")));
+      return box;
+    },
+    holidays(d) {
+      const box = make("div"), body = make("div"), cal = d.calendar;
+      const redraw = () => {
+        body.replaceChildren();
+        if (!d.holidays.length) body.append(make("p", "muted", "Nothing yet. Holidays and birthdays repeat every year on the same date."));
+        d.holidays.forEach((h, i) => {
+          const card = make("div", "tl-card"), g = make("div", "tl-form grid");
+          const kind = sel([["holiday", "Holiday"], ["birthday", "Birthday"]], h.kind, (v) => { h.kind = v; redraw(); });
+          const month = sel(cal.months.map((m, k) => [k, m.name || "Month " + (k + 1)]), Math.min(h.month, cal.months.length - 1), (v) => (h.month = Number(v)));
+          const link = textInput(h.link, (v) => (h.link = v.trim()), { placeholder: h.kind === "birthday" ? "Character page" : "Optional page", autocomplete: "off" });
+          link.setAttribute("list", "pageNames");
+          g.append(field("Type", kind), field("Name", textInput(h.name, (v) => (h.name = v), { placeholder: h.kind === "birthday" ? "Defaults to the page name" : "e.g. Founders' Day" })), field("Month", month), field("Day", numInput(h.day, (v) => (h.day = v), { min: 1 })));
+          if (h.kind === "birthday") g.append(field("Birth year", numInput(h.year, (v) => (h.year = v), { placeholder: "Optional" })));
+          g.append(field(h.kind === "birthday" ? "Character" : "Linked page", link), field("Description", textInput(h.text, (v) => (h.text = v), { placeholder: "Optional" })), field("Colour", colorPicker(h.color || "", (c) => (h.color = c), "None")));
+          card.append(g, removeBtn(d.holidays, i, redraw));
+          body.append(card);
+        });
+      };
+      redraw();
+      const add = (kind) => () => { d.holidays.push(newHoliday(kind)); redraw(); };
+      box.append(head("Holidays", elButton("+ Birthday", add("birthday")), elButton("+ Holiday", add("holiday"))), body, make("p", "muted", "A birthday with a birth year also appears once on the timeline as “… is born”, and on the calendar it shows their age."));
+      return box;
+    },
+    settings(d) {
+      const s = d.settings, cal = d.calendar, box = make("div"), f = make("div", "tl-form narrow"), t = s.today || { year: null, month: 0, day: 1 };
+      const check = (label, key) => { const c = make("input"); c.type = "checkbox"; c.checked = s[key]; c.onchange = () => (s[key] = c.checked); const l = make("label", "tl-check"); l.append(c, make("span", "", label)); return l; };
+      const sync = () => (s.today = t.year == null ? null : { year: t.year, month: t.month, day: t.day });
+      f.append(check("Show moons on the calendar", "showMoons"), check("Show holidays and birthdays on the calendar", "showHolidays"), make("h3", "", "Current date in your world"),
+        field("Year (leave empty for none)", numInput(t.year, (v) => { t.year = v; sync(); })),
+        field("Month", sel(cal.months.map((m, k) => [k, m.name || "Month " + (k + 1)]), Math.min(t.month, cal.months.length - 1), (v) => { t.month = Number(v); sync(); })),
+        field("Day", numInput(t.day, (v) => { t.day = v ?? 1; sync(); }, { min: 1 })));
+      box.append(head("Settings"), f, make("p", "muted", "The current date is highlighted on the calendar and gives it a Today button."));
+      return box;
+    },
+  };
+  function renderEditor() {
+    const dlg = $("tlEditor"), side = make("nav", "tl-ed-side"), main = make("div", "tl-ed-main");
+    side.append(make("h2", "", "Time system"));
+    for (const [id, label] of SECTIONS) {
+      const b = make("button", "tl-ed-nav" + (ed.section === id ? " on" : ""), label);
+      b.type = "button";
+      b.onclick = () => { ed.section = id; ed.err = ""; renderEditor(); };
+      side.append(b);
+    }
+    const foot = make("div", "tl-ed-foot");
+    foot.append(elButton("Cancel", closeEditor), elButton("Save", saveEditor, "primary"));
+    side.append(foot);
+    if (ed.err) main.append(make("p", "tl-err", ed.err));
+    main.append(editorViews[ed.section](ed.d));
+    dlg.replaceChildren(side, main);
+  }
+  function validate(d) {
+    const cal = d.calendar, bad = (section, msg) => [section, msg];
+    if (cal.months.some((m) => !String(m.name).trim() || !Number.isInteger(m.days) || m.days < 1)) return bad("months", "Every month needs a name and a length of at least 1 day.");
+    if (cal.weekdays.some((w) => !String(w).trim())) return bad("week", "Every weekday needs a name.");
+    if (!(cal.hoursPerDay >= 1) || !(cal.minutesPerHour >= 1)) return bad("days", "Hours in a day and minutes in an hour must be at least 1.");
+    if (d.eras.some((e) => !String(e.name).trim() || !Number.isInteger(e.start))) return bad("years", "Every era needs a name and a whole-number start year.");
+    if (d.moons.some((m) => !String(m.name).trim() || !(m.cycle > 0))) return bad("moons", "Every moon needs a name and a cycle longer than 0 days.");
+    for (const h of d.holidays) {
+      if (!String(h.name).trim() && !h.link) return bad("holidays", "Every holiday or birthday needs a name or a page.");
+      const m = cal.months[h.month];
+      if (!m || !Number.isInteger(h.day) || h.day < 1 || h.day > m.days) return bad("holidays", `“${h.name || h.link}” needs a day between 1 and ${m ? m.days : "the month's length"}.`);
+    }
+    const t = d.settings.today;
+    if (t && (!Number.isInteger(t.year) || t.day < 1 || t.day > (cal.months[t.month]?.days || 0))) return bad("settings", "The current date is not a real day in this calendar.");
+    return null;
+  }
+  function saveEditor() {
+    const d = ed.d, problem = validate(d);
+    if (problem) { ed.section = problem[0]; ed.err = problem[1]; return renderEditor(); }
+    const cal = { ...d.calendar, weekdays: d.calendar.weekdays.map((w) => w.trim()), yearLabel: d.calendar.yearLabel.trim(), months: d.calendar.months.map((m) => ({ name: m.name.trim(), days: m.days })) };
+    cal.year0Weekday = Math.min(cal.year0Weekday || 0, cal.weekdays.length - 1);
+    const next = {
+      calendar: cal,
+      eras: d.eras.map((e) => ({ id: e.id, name: e.name.trim(), start: e.start, color: e.color || "" })),
+      moons: d.moons.map((m) => ({ id: m.id || uid(), name: m.name.trim(), color: m.color || "", cycle: m.cycle, offset: Number(m.offset) || 0 })),
+      holidays: d.holidays.map((h) => ({ ...h, name: h.name.trim(), year: h.kind === "birthday" ? h.year : null })),
+      settings: d.settings,
+    };
+    closeEditor();
+    change((data) => ({ ...data, ...next }));
+  }
+
+  /* ---- wiring ---- */
+  const setView = (v) => { view = v; localStorage.setItem(VIEW_KEY, v); draw(); };
+  $("tlViewTimeline").onclick = () => setView("timeline");
+  $("tlViewCalendar").onclick = () => setView("calendar");
+  $("tlNew").onclick = () => openEvent({ year: view === "calendar" ? calYear : undefined, month: view === "calendar" ? calMonth : undefined });
+  $("tlHoliday").onclick = () => openEditor("holidays", true);
+  $("tlSystem").onclick = () => openEditor("overview");
+  $("tlEdit").onclick = () => { editMode = !editMode; draw(); };
+  $("tlEditor").addEventListener("close", () => (ed = null));
+  $("timelineButton").onclick = async () => {
+    await saveDraft(true);
+    editing = false;
+    views.forEach((id) => ($(id).hidden = true));
+    editMode = false;
+    $("timeline").hidden = false;
+    say("");
+    draw();
+    load();
+  };
+  // opening any other view closes the timeline
+  const closer = new MutationObserver((m) => { if (!$("timeline").hidden && m.some((r) => !r.target.hidden)) $("timeline").hidden = true; });
+  views.forEach((id) => closer.observe($(id), { attributes: true, attributeFilter: ["hidden"] }));
+})();
 </script></body></html>
