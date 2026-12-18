@@ -8680,15 +8680,14 @@ for (const type of ["pointerup", "pointercancel"])
     tableDrag = null;
   });
 
-/* Right-click menu in the editor (Shift + right-click gives the browser's own menu) */
+/* Formatting menu in the editor: double-click a word to open it (right-click is left to the browser, so spelling suggestions and autocorrect work) */
 const editMenu = make("div", "edit-menu");
 editMenu.hidden = true;
 document.body.append(editMenu);
 const closeEditMenu = () => (editMenu.hidden = true);
 editMenu.onmousedown = (e) => e.preventDefault(); // keeps the selection
-$("rich").addEventListener("contextmenu", (e) => {
-  if (e.shiftKey || e.target.closest("input,textarea,select,figure.wiki-image,.wiki-gallery")) return closeEditMenu();
-  e.preventDefault();
+$("rich").addEventListener("dblclick", (e) => {
+  if (e.target.closest("input,textarea,select,figure.wiki-image,.wiki-gallery,img")) return closeEditMenu();
   const sel = getSelection();
   let at = sel.rangeCount ? sel.getRangeAt(0) : null;
   const inSelection = at && !at.collapsed && at.intersectsNode(e.target) && $("rich").contains(at.commonAncestorContainer);
@@ -8743,7 +8742,7 @@ $("rich").addEventListener("contextmenu", (e) => {
   }
   editMenu.hidden = false;
   editMenu.style.left = Math.max(8, Math.min(e.clientX, innerWidth - editMenu.offsetWidth - 8)) + "px";
-  editMenu.style.top = Math.max(8, Math.min(e.clientY, innerHeight - editMenu.offsetHeight - 8)) + "px";
+  editMenu.style.top = Math.max(8, Math.min(e.clientY + 14, innerHeight - editMenu.offsetHeight - 8)) + "px";
 });
 document.addEventListener("pointerdown", (e) => !editMenu.contains(e.target) && closeEditMenu());
 document.addEventListener("keydown", (e) => e.key === "Escape" && closeEditMenu(), true);
