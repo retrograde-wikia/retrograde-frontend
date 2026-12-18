@@ -2761,15 +2761,6 @@ body.lang-page hr.lg-item{display:block;width:100%;margin:4px 0;border:0;border-
 #timeline .tl-cal-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 #timeline .tl-cal-nav select,#timeline .tl-cal-nav input{margin:0;width:auto}
 #timeline .tl-cal-nav input{width:6rem}
-#timeline .tl-era-tag{color:var(--muted)}
-#timeline .tl-grid{display:grid;gap:4px}
-#timeline .tl-wd{font-weight:700;padding:4px;text-align:center;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
-#timeline .tl-cell{min-height:6rem;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;overflow:hidden}
-#timeline .tl-cell.blank{background:none;border-color:transparent}
-#timeline .tl-cell.pick{cursor:pointer}
-#timeline .tl-cell.pick:hover{background:var(--hover)}
-#timeline .tl-day{display:block;color:var(--muted)}
-#timeline .tl-chip{display:block;width:100%;margin:2px 0;padding:2px 6px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;border-left:4px solid var(--accent);border-radius:4px;background:var(--hover)}
 .tl-form{display:flex;flex-direction:column;gap:10px;min-width:min(30rem,80vw)}
 .tl-field{display:flex;flex-direction:column;gap:4px}
 .tl-field input,.tl-field select,.tl-field textarea{width:100%;box-sizing:border-box;margin:0;font:inherit}
@@ -2779,22 +2770,8 @@ body.lang-page hr.lg-item{display:block;width:100%;margin:4px 0;border:0;border-
 .tl-row input[type=number]{flex:0 0 7rem}
 .tl-actions{display:flex;gap:8px;flex-wrap:wrap}
 .tl-actions button,.tl-row button{margin:0}
-#timeline .tl-strip{display:flex;gap:3px;overflow-x:auto;margin:0 0 26px;padding-bottom:4px}
-#timeline .tl-seg{flex:1 0 auto;min-width:max-content;margin:0;border:0;border-radius:8px;padding:10px 18px;font-weight:700;white-space:nowrap;cursor:pointer}
-#timeline .tl-seg:hover{filter:brightness(1.12)}
-#timeline .tl-era{--era:var(--accent);margin:0 0 32px}
-#timeline .tl-era h2{display:inline-block;margin:0 0 14px;padding:4px 16px;border:0;border-radius:999px;background:var(--era);color:#1b1b22}
-#timeline .tl-era h3{margin:16px 0 8px 8px}
-#timeline .tl-era ul{list-style:none;margin:0 0 14px 10px;padding:4px 0 0 26px;border-left:3px solid var(--era)}
-#timeline .tl-era li{position:relative;margin:0 0 10px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-#timeline .tl-era li::before{content:"";position:absolute;left:-36px;top:14px;width:15px;height:15px;border-radius:50%;background:var(--ev,var(--era))}
-#timeline .tl-era li strong{display:block;color:var(--ev,var(--era))}
-#timeline .tl-cal li{margin:4px 0}
-#timeline .tl-era li .tl-mini,#timeline .tl-cal li .tl-mini{margin:0 0 0 8px;padding:2px 8px}
 #timeline .tl-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;color:var(--muted)}
 #timeline .tl-legend span{display:inline-flex;align-items:center;gap:6px}
-#timeline .tl-cell.today{outline:2px solid var(--accent);outline-offset:-2px}
-#timeline .tl-moons{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
 .tl-moon{display:block;color:var(--fg)}
 /* Time system editor: popup */
 dialog.tl-editor{padding:0;border:1px solid var(--line);border-radius:14px;margin:auto;width:min(1100px,calc(100vw - 48px));height:min(720px,calc(100vh - 48px));max-width:none;max-height:none;overflow:hidden;background:var(--bg);color:var(--fg)}
@@ -2835,6 +2812,104 @@ dialog.tl-editor[open]{display:grid;grid-template-columns:17rem minmax(0,1fr);gr
 .tl-check input{flex:0 0 auto;width:1.1rem;height:1.1rem;margin:0}
 .tl-check span{flex:1;margin:0;text-align:left}
 @media (max-width:700px){dialog.tl-editor{width:calc(100vw - 16px);height:calc(100vh - 16px)}dialog.tl-editor[open]{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.tl-ed-side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.tl-ed-side h2{width:100%;margin:0}.tl-ed-foot{margin:0;padding:0;width:100%}}
+
+/* ===== Timeline: a full-width tool view like Atlas and Graph ===== */
+main:has(> #timeline:not([hidden])){max-width:none;padding:0}
+main:has(> #timeline:not([hidden])) > .topbar{margin:0;padding:0 16px}
+#timeline{display:flex;flex-direction:column;height:calc(100dvh - 56px);min-height:460px}
+#timeline .tl-bar{margin:0;padding:8px 12px;border-bottom:1px solid var(--line)}
+#timeline .tl-switch button{border-radius:0}
+#timeline .tl-switch button+button{border-left:0}
+#timeline .tl-switch button:first-child{border-radius:8px 0 0 8px}
+#timeline .tl-switch button:last-child{border-radius:0 8px 8px 0}
+#tlStatus{color:var(--muted)}
+#tlStage{position:relative;flex:1;min-height:0}
+#tlBody{position:absolute;inset:0}
+#tlBody > *{height:100%;box-sizing:border-box;overflow:auto}
+.tl-empty{margin:0;padding:24px 16px;color:var(--muted)}
+#timeline .tl-era-tag{color:var(--muted)}
+#timeline .tl-wd{padding:6px 4px;font-weight:700;text-align:center;color:var(--muted)}
+#tlZoom,#tlInspector{position:absolute;z-index:8;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px #0005;cursor:default}
+#tlZoom{right:12px;bottom:14px;display:flex;gap:4px;padding:4px;border-radius:10px}
+#tlZoom button{margin:0}
+#tlZoom[hidden],#tlInspector[hidden]{display:none}
+#tlInspector{top:12px;right:12px;width:min(340px,calc(100% - 24px));max-height:calc(100% - 80px);overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;user-select:text}
+.tl-ins-head{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.tl-ins-head h2{margin:0;font-size:1.25rem;line-height:1.3}
+.tl-ins-head button{margin:0;padding:0 8px;flex:none}
+#tlInspector p{margin:0}
+.tl-ins-when{color:var(--muted)}
+.tl-ins-eras{display:flex;flex-wrap:wrap;gap:4px 12px}
+.tl-ins-eras span{display:inline-flex;align-items:center;gap:6px}
+.tl-ins-eras i{width:10px;height:10px;border-radius:2px;background:var(--era)}
+.tl-ins-text{line-height:1.5}
+
+/* Timeline view */
+.tv-vp{--eh:36px;--rh:28px;position:relative;cursor:grab;background:var(--bg);overscroll-behavior:contain}
+.tv-vp.panning{cursor:grabbing;user-select:none}
+.tv-canvas{position:relative;min-height:100%}
+.tv-head{position:sticky;top:0;z-index:6;height:calc(var(--eh) + var(--rh));background:var(--bg);border-bottom:1px solid var(--line)}
+.tv-corner{position:sticky;left:0;z-index:3;width:var(--g);height:100%;box-sizing:border-box;padding:0 10px;display:flex;align-items:flex-end;padding-bottom:4px;background:var(--bg);border-right:1px solid var(--line);color:var(--muted)}
+.tv-eraband{position:absolute;top:0;height:var(--eh);box-sizing:border-box;padding:0 10px;display:flex;align-items:center;background:color-mix(in srgb,var(--era) 38%,var(--bg));border-right:2px solid var(--bg);font-weight:700;cursor:pointer}
+.tv-eraband:hover{background:color-mix(in srgb,var(--era) 52%,var(--bg))}
+.tv-eraband .lbl{position:sticky;left:calc(var(--g) + 10px);max-width:calc(100% - 4px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tv-ruler{position:absolute;left:0;right:0;top:var(--eh);height:var(--rh)}
+.tv-tick{position:absolute;top:0;bottom:0;padding-left:5px;border-left:1px solid var(--line);line-height:var(--rh);color:var(--muted);white-space:nowrap}
+.tv-todaytag{position:absolute;top:2px;height:calc(var(--rh) - 4px);padding:0 8px;line-height:calc(var(--rh) - 4px);background:var(--accent);color:var(--on-accent);border-radius:6px;transform:translateX(-50%);white-space:nowrap}
+.tv-eracol{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--era) 8%,transparent);border-left:1px solid color-mix(in srgb,var(--era) 50%,transparent)}
+.tv-gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.45}
+.tv-today{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent);z-index:3;pointer-events:none}
+.tv-row{position:relative;z-index:1;border-bottom:1px solid var(--line)}
+.tv-rowlabel{position:sticky;left:0;z-index:4;width:var(--g);height:100%;box-sizing:border-box;padding:8px 10px;overflow:hidden;background:var(--bg);border-right:1px solid var(--line);font-weight:700;overflow-wrap:anywhere}
+.tv-ev{position:absolute;z-index:2;height:28px;box-sizing:border-box;display:flex;align-items:center;gap:6px;max-width:300px;padding:0 10px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;white-space:nowrap;cursor:pointer}
+.tv-ev:hover{border-color:var(--ev)}
+.tv-ev .dot{flex:none;width:12px;height:12px;margin-left:6px;border-radius:50%;background:var(--ev)}
+.tv-ev .lbl{overflow:hidden;text-overflow:ellipsis}
+.tv-ev.has-link .lbl::after{content:" ↗";color:var(--accent)}
+.tv-ev.bar{max-width:none;padding:0 8px;border-radius:6px;border-color:var(--ev);background:color-mix(in srgb,var(--ev) 30%,var(--panel))}
+.tv-ev.bar:not(.out) .lbl{position:sticky;left:calc(var(--g) + 10px)}
+.tv-ev.bar.out{padding:0;overflow:visible}
+.tv-ev.bar.out .lbl{position:absolute;left:100%;margin-left:8px;max-width:280px}
+.tv-ev.on,.cv-item.on,.cv-yb.on,.tl-listview li.on{outline:2px solid var(--accent);outline-offset:1px}
+
+/* Calendar view */
+.cv-cal{padding:12px 16px 32px}
+.cv-inner{max-width:1500px;margin:0 auto}
+.cv-yearband{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.cv-yb{display:flex;gap:10px;align-items:center;padding:4px 10px;border:1px solid var(--ev);border-left-width:6px;border-radius:6px;background:color-mix(in srgb,var(--ev) 18%,var(--panel));cursor:pointer}
+.cv-wdrow{display:grid}
+.cv-weeks{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cv-week{display:grid;min-height:6.5rem}
+.cv-week+.cv-week{border-top:1px solid var(--line)}
+.cv-cell{background:var(--panel);border-right:1px solid var(--line)}
+.cv-cell.last{border-right:0}
+.cv-cell.blank{background:var(--bg)}
+.cv-cell.pick{cursor:pointer}
+.cv-cell.pick:hover{background:linear-gradient(var(--hover),var(--hover)),var(--panel)}
+.cv-cell.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.cv-day{padding:2px 8px;color:var(--muted);pointer-events:none}
+.cv-item{height:26px;min-width:0;margin:1px 3px;box-sizing:border-box;display:flex;align-items:center;padding:0 8px;border:1px solid var(--ev);border-left-width:4px;border-radius:6px;background:color-mix(in srgb,var(--ev) 28%,var(--panel));cursor:pointer;z-index:1}
+.cv-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-item.cl{margin-left:0;border-left-width:1px;border-radius:0 6px 6px 0}
+.cv-item.cr{margin-right:0;border-right-width:0;border-radius:6px 0 0 6px}
+.cv-item.cl.cr{border-radius:0}
+.cv-item.hol{background:transparent;border-style:dashed;border-left-style:solid}
+#timeline .tl-moons{align-self:end;display:flex;flex-wrap:wrap;gap:2px;padding:0 6px 4px;pointer-events:none}
+
+/* List view */
+.tl-listview{padding:8px clamp(16px,4vw,48px) 48px}
+.tl-listview > section{max-width:56rem}
+.tl-era h2{margin:1.4em 0 .2em;padding-left:12px;border-left:6px solid var(--era)}
+.tl-era h3{margin:1em 0 .3em}
+.tl-era ul{list-style:none;margin:0;padding:0}
+.tl-era li{margin:0;padding:8px 0 8px 12px;border-bottom:1px solid var(--line);border-left:3px solid var(--ev,var(--era))}
+.tl-li-head{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.tl-li-head .when{color:var(--ev,var(--accent))}
+.tl-li-title{font-weight:700}
+.tl-li-head button{margin:0}
+.tl-li-text{margin-top:2px}
+.tl-li-link{display:inline-block;margin-top:2px}
+.tl-form.grid.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
 </style></head><body class="locked">
 <nav id="sidebar">
   <div class="nav-top"><span class="nav-logo">R</span><div class="nav-brand">Retrograde</div><label class="theme-pick" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v7H5zM5 10v2h5v2h4v-2h5v-2M10 14v6a2 2 0 0 0 4 0v-6"/></svg><select id="themeSelect" aria-label="Theme"><option value="dark">Default dark</option><option value="light">Default light</option><option value="maroon">Cherry dark</option><option value="pink">Cherry light</option><option value="mocha">Catppuccin dark</option><option value="latte">Catppuccin light</option><option value="cocoa">Warm dark</option><option value="paper">Warm light</option></select></label></div>
@@ -2867,7 +2942,7 @@ dialog.tl-editor[open]{display:grid;grid-template-columns:17rem minmax(0,1fr);gr
     <div id="graphZoom" class="gr-ui"><button id="graphFit" type="button" title="Fit graph" aria-label="Fit graph">⛶</button><button id="graphOut" type="button" aria-label="Zoom out">−</button><button id="graphIn" type="button" aria-label="Zoom in">+</button></div>
   </div>
 </section>
-<section id="atlas" hidden><div class="at-top"><span id="atlasStatus" aria-live="polite"></span><button type="button" id="atlasAreaToggle" title="Show or hide areas">Areas</button><button type="button" id="atlasEdit">Edit map</button></div><div id="atlasVp"><div id="atlasWorld"><img id="atlasImg" alt="Map" draggable="false"><svg id="atlasAreas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="atlasPins"></div><div id="atlasHandles"></div></div><div id="atlasEmpty" class="at-ui" hidden><strong>This map is empty</strong><span>Choose an image from your uploads to use as the map.</span><button type="button" id="atlasPickEmpty">Add map</button></div><div id="atlasTools" class="at-ui" hidden><button type="button" id="toolSelect" title="Select and move (V)" class="on">Select</button><button type="button" id="toolPin" title="Place a pin (P)">Pin</button><button type="button" id="toolArea" title="Draw an area (A)">Area</button><span class="at-sep"></span><button type="button" id="atlasPick" title="Swap the map image">Map image</button></div><div id="atlasZoom" class="at-ui"><button type="button" id="atlasFit" title="Fit map" aria-label="Fit map">⛶</button><button type="button" id="atlasOut" aria-label="Zoom out">−</button><button type="button" id="atlasIn" aria-label="Zoom in">+</button></div><div id="atlasInspector" class="at-ui" hidden></div></div></section><section id="timeline" hidden><h1>Timeline</h1><p id="tlStatus" aria-live="polite"></p><div class="tl-bar"><div class="tl-switch" role="group" aria-label="View"><button type="button" id="tlViewTimeline">Timeline</button><button type="button" id="tlViewCalendar">Calendar</button></div><span class="tl-spacer"></span><button type="button" id="tlNew" hidden>+ Event</button><button type="button" id="tlHoliday" hidden>+ Holiday</button><button type="button" id="tlSystem" hidden>Time system</button><button type="button" id="tlEdit">Edit</button></div><div id="tlBody"></div></section><section id="glossary" hidden><h1>Glossary</h1><p id="glStatus" aria-live="polite"></p><div class="gl-bar"><input type="search" id="glSearch" placeholder="Search words…" aria-label="Search glossary"><button type="button" id="glNew" hidden>+ New word</button><button type="button" id="glEdit">Edit</button></div><div id="glForm" hidden></div><div id="glList"></div></section><section id="notepad" hidden><h1>Notepad</h1><p>Temporary ideas. Shared with everyone. Saves as you type.</p><p id="notepadStatus" aria-live="polite"></p><textarea id="notepadText" aria-label="Notepad" placeholder="Write anything…"></textarea></section>
+<section id="atlas" hidden><div class="at-top"><span id="atlasStatus" aria-live="polite"></span><button type="button" id="atlasAreaToggle" title="Show or hide areas">Areas</button><button type="button" id="atlasEdit">Edit map</button></div><div id="atlasVp"><div id="atlasWorld"><img id="atlasImg" alt="Map" draggable="false"><svg id="atlasAreas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="atlasPins"></div><div id="atlasHandles"></div></div><div id="atlasEmpty" class="at-ui" hidden><strong>This map is empty</strong><span>Choose an image from your uploads to use as the map.</span><button type="button" id="atlasPickEmpty">Add map</button></div><div id="atlasTools" class="at-ui" hidden><button type="button" id="toolSelect" title="Select and move (V)" class="on">Select</button><button type="button" id="toolPin" title="Place a pin (P)">Pin</button><button type="button" id="toolArea" title="Draw an area (A)">Area</button><span class="at-sep"></span><button type="button" id="atlasPick" title="Swap the map image">Map image</button></div><div id="atlasZoom" class="at-ui"><button type="button" id="atlasFit" title="Fit map" aria-label="Fit map">⛶</button><button type="button" id="atlasOut" aria-label="Zoom out">−</button><button type="button" id="atlasIn" aria-label="Zoom in">+</button></div><div id="atlasInspector" class="at-ui" hidden></div></div></section><section id="timeline" hidden aria-label="Timeline"><div class="tl-bar"><div class="tl-switch" role="group" aria-label="View"><button type="button" id="tlViewTimeline">Timeline</button><button type="button" id="tlViewCalendar">Calendar</button><button type="button" id="tlViewList">List</button></div><span id="tlStatus" aria-live="polite"></span><span class="tl-spacer"></span><button type="button" id="tlNew" hidden>+ Event</button><button type="button" id="tlHoliday" hidden>+ Holiday</button><button type="button" id="tlSystem" hidden>Time system</button><button type="button" id="tlEdit">Edit</button></div><div id="tlStage"><div id="tlBody"></div><div id="tlZoom"><button type="button" id="tlToday" hidden>Today</button><button type="button" id="tlFit" title="Fit everything" aria-label="Fit everything">⛶</button><button type="button" id="tlOut" aria-label="Zoom out">−</button><button type="button" id="tlIn" aria-label="Zoom in">+</button></div><aside id="tlInspector" hidden></aside></div></section><section id="glossary" hidden><h1>Glossary</h1><p id="glStatus" aria-live="polite"></p><div class="gl-bar"><input type="search" id="glSearch" placeholder="Search words…" aria-label="Search glossary"><button type="button" id="glNew" hidden>+ New word</button><button type="button" id="glEdit">Edit</button></div><div id="glForm" hidden></div><div id="glList"></div></section><section id="notepad" hidden><h1>Notepad</h1><p>Temporary ideas. Shared with everyone. Saves as you type.</p><p id="notepadStatus" aria-live="polite"></p><textarea id="notepadText" aria-label="Notepad" placeholder="Write anything…"></textarea></section>
 <div id="pageHeader" hidden><img alt=""></div>
 <dialog id="typeDialog"></dialog><dialog id="tlEditor" class="tl-editor" aria-label="Time system editor"></dialog><dialog id="historyDialog"></dialog><dialog id="lightbox" aria-label="Picture"><img alt=""></dialog>
 <section id="page" hidden><p id="presence" role="status" hidden></p><div class="title-row"><h1 id="title"></h1><div class="page-actions"><span id="saveState" aria-live="polite" hidden></span><button id="importPage" type="button">Import</button><input id="importFile" type="file" accept=".txt,.md,.json" hidden><button id="edit" type="button">✎ Edit page</button><button id="save" hidden>Save</button><button id="cancel" hidden>Cancel</button><details class="menu" id="pageMenu"><summary aria-label="More page actions">⋯</summary><div><button id="lgImage" class="lg-item" type="button">Add image</button><button id="lgFont" class="lg-item" type="button">Add custom font</button><button id="lgFontOff" class="lg-item" type="button" hidden>Remove custom font</button><hr class="lg-item"><button id="historyButton" type="button">History</button><button id="exportText" type="button">Export text</button><button id="rename">Rename</button><button id="trash">Move to trash</button></div></details></div></div><p id="editedAt"></p><div id="headerTools" hidden><input id="headerImage" type="hidden"><input id="iconImage" type="hidden"><button id="iconChoose" type="button">Add icon</button><button id="iconRemove" type="button" hidden>Remove icon</button><button id="headerChoose" type="button">Add header image</button><label id="headerPosRow">Move image up or down<input id="headerPos" type="range" min="0" max="100"></label><button id="headerRemove" type="button">Remove header</button></div><div id="pagePropertyView" class="page-property-view" hidden aria-label="Page properties"></div>
@@ -11044,13 +11119,13 @@ $("lgFontOff").onclick = () => {
       settings: { showMoons: s.showMoons !== false, showHolidays: s.showHolidays !== false, today: t && Number.isFinite(t.year) && Number.isFinite(t.month) && Number.isFinite(t.day) ? { year: t.year, month: t.month, day: t.day } : null },
     };
   };
-  let tl = defaults(), view = localStorage.getItem(VIEW_KEY) === "calendar" ? "calendar" : "timeline", editMode = false;
+  let tl = defaults(), view = ["calendar", "list"].includes(localStorage.getItem(VIEW_KEY)) ? localStorage.getItem(VIEW_KEY) : "timeline", editMode = false;
   let calYear = 0, calMonth = 0, q = Promise.resolve(), ed = null;
   const st = (t) => ($("tlStatus").textContent = t);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const mod = (a, n) => ((a % n) + n) % n;
   const num = (v) => (String(v).trim() === "" || !Number.isFinite(Number(v)) ? null : Math.trunc(Number(v)));
-  const INK = "#1b1b22", PALETTE = ["blue", "green", "orange", "purple", "teal", "pink", "yellow", "coral", "indigo", "lime", "sky", "red"];
+  const PALETTE = ["blue", "green", "orange", "purple", "teal", "pink", "yellow", "coral", "indigo", "lime", "sky", "red"];
   const eras = () => [...tl.eras].sort((a, b) => a.start - b.start);
   // an era with no colour of its own gets one from the palette, in order, so the timeline is never plain
   const colorOfEra = (e) => e.color || PALETTE[eras().findIndex((x) => x.id === e.id) % PALETTE.length];
@@ -11093,10 +11168,25 @@ $("lgFontOff").onclick = () => {
   const monthOf = (e) => (e.month != null && tl.calendar.months[e.month] ? e.month : null);
   const order = (a, b) => a.year - b.year || (monthOf(a) ?? -1) - (monthOf(b) ?? -1) || (a.day || 0) - (b.day || 0);
   const eraOf = (year) => eras().filter((e) => e.start <= year).pop() || null;
+  const endMonthOf = (e) => (e.endMonth != null && tl.calendar.months[e.endMonth] ? e.endMonth : null);
   function fmtDate(e) {
-    const yl = (tl.calendar.yearLabel || "").trim(), y = (n) => (yl ? yl + " " : "") + n, m = monthOf(e);
-    if (e.endYear != null && e.endYear > e.year) return `${y(e.year)} to ${e.endYear}`;
-    return y(e.year) + (m != null ? `, ${tl.calendar.months[m].name}${e.day ? " " + e.day : ""}` : "");
+    const cal = tl.calendar, yl = (cal.yearLabel || "").trim(), y = (n) => (yl ? yl + " " : "") + n, m = monthOf(e), em = endMonthOf(e), ey = e.endYear != null && e.endYear > e.year ? e.endYear : em != null ? e.year : null;
+    const from = y(e.year) + (m != null ? `, ${cal.months[m].name}${e.day ? " " + e.day : ""}` : "");
+    if (ey == null) return from;
+    if (em == null) return `${y(e.year)} to ${ey}`;
+    return `${from} to ${ey !== e.year ? y(ey) + ", " : ""}${cal.months[em].name}${e.endDay ? " " + e.endDay : ""}`;
+  }
+  /* first and last day (as day numbers) an event covers; raw = leave an end before the start alone */
+  function daySpan(e, raw = false) {
+    const cal = tl.calendar, m = monthOf(e), em = endMonthOf(e);
+    const s = m == null ? dayIndex(e.year, 0, 1) : dayIndex(e.year, m, Math.min(e.day || 1, cal.months[m].days));
+    let t;
+    if (e.endYear == null && em == null) t = m == null ? dayIndex(e.year + 1, 0, 1) - 1 : e.day ? s : s + cal.months[m].days - 1;
+    else {
+      const ey = e.endYear ?? e.year;
+      t = em != null ? dayIndex(ey, em, Math.min(e.endDay || cal.months[em].days, cal.months[em].days)) : dayIndex(ey + 1, 0, 1) - 1;
+    }
+    return [s, raw ? t : Math.max(s, t)];
   }
   const plain = (t) => t.replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, "$1").replace(/[*~`]/g, "");
   const phaseOf = (moon, idx) => (moon.cycle > 0 ? mod(idx + (Number(moon.offset) || 0), moon.cycle) / moon.cycle : 0);
@@ -11123,99 +11213,202 @@ $("lgFontOff").onclick = () => {
   const allEvents = () => [...tl.events, ...birthEvents()];
 
   /* ---- drawing ---- */
+  const LH = 34, G = 176; // lane height, and width of the group-label gutter, on the Timeline view
+  let picked = null, pickedGet = null, after = null, ppy = null, tlLo = 0;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const shorten = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
+  const evLabel = (e) => (e.title || "").trim() || shorten(plain(e.text || "").replace(/\s+/g, " ").replace(/\.+$/, "").trim(), 70) || e.link || "Event";
+  const evColor = (e) => cssColor(e.color) || (eraOf(e.year) && cssColor(colorOfEra(eraOf(e.year)))) || "var(--accent)";
+  /* an event as a stretch of fractional years: a point (one moment) or a span */
+  function extent(e) {
+    const [s, t] = daySpan(e), d = daysPerYear();
+    return e.endYear == null && endMonthOf(e) == null ? { a: (s + t + 1) / 2 / d, b: (s + t + 1) / 2 / d, point: true } : { a: s / d, b: (t + 1) / d, point: false };
+  }
+  function erasSpanned(e) {
+    const [s, t] = daySpan(e), d = daysPerYear(), y1 = Math.floor(s / d), y2 = Math.floor(t / d), list = eras();
+    return list.filter((x, i) => x.start <= y2 && (i + 1 >= list.length || list[i + 1].start > y1));
+  }
+  const chip = (cls, onclick) => {
+    const d = make("div", cls);
+    d.tabIndex = 0;
+    d.setAttribute("role", "button");
+    d.onclick = onclick;
+    d.onkeydown = (k) => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); onclick(k); } };
+    return d;
+  };
+  /* ---- the side panel: one place to read an event, whichever view it was clicked in ---- */
+  function evItem(e) {
+    const t = (e.title || "").trim();
+    return {
+      id: e.id, title: t || fmtDate(e), when: t ? fmtDate(e) : "", group: (e.group || "").trim(), text: e.text || "", link: e.link || "",
+      eras: erasSpanned(e).map((x) => ({ name: x.name, color: cssColor(colorOfEra(x)) })),
+      edit: () => (e.holidayId ? openEditor("holidays") : openEvent(e)),
+      del: e.holidayId ? null : () => confirm("Delete this event?") && (hideInspector(), change((d) => ({ ...d, events: d.events.filter((x) => x.id !== e.id) }))),
+    };
+  }
+  const evGet = (id) => () => { const f = allEvents().find((x) => x.id === id); return f ? evItem(f) : null; };
+  function holItem(h, year) {
+    const m = tl.calendar.months[h.month];
+    return {
+      id: "h-" + h.id, title: plain(holidayText({ ...h, text: "" }, year)), when: `Every year, ${m ? m.name : "?"} ${h.day}`, group: "", eras: [], text: h.text || "", link: h.link || "",
+      edit: () => openEditor("holidays"),
+      del: () => confirm("Delete this yearly date?") && (hideInspector(), change((d) => ({ ...d, holidays: d.holidays.filter((x) => x.id !== h.id) }))),
+    };
+  }
+  const holGet = (id, year) => () => { const h = tl.holidays.find((x) => x.id === id); return h ? holItem(h, year) : null; };
+  const mark = () => document.querySelectorAll("#tlBody [data-id]").forEach((el) => el.classList.toggle("on", el.dataset.id === picked));
+  function hideInspector() { picked = pickedGet = null; $("tlInspector").hidden = true; mark(); }
+  function inspect(it, get) {
+    const box = $("tlInspector"), close = elButton("×", hideInspector, "x");
+    picked = it.id; pickedGet = get;
+    close.ariaLabel = "Close";
+    const top = make("div", "tl-ins-head");
+    top.append(make("h2", "", it.title), close);
+    box.replaceChildren(top);
+    if (it.when) box.append(make("p", "tl-ins-when", it.when));
+    if (it.eras.length) {
+      const row = make("div", "tl-ins-eras");
+      it.eras.forEach((x, i) => { const s = make("span"); s.style.setProperty("--era", x.color || "var(--accent)"); s.append(make("i"), (i ? "→ " : "") + x.name); row.append(s); });
+      box.append(row);
+    }
+    if (it.group) box.append(make("p", "tl-ins-when", "Group: " + it.group));
+    if (it.text) { const t = make("div", "tl-ins-text"); t.innerHTML = inline(it.text); box.append(t); }
+    const act = make("div", "tl-actions");
+    if (it.link) act.append(elButton("Read the full page →", () => { location.hash = encodeURIComponent(it.link); }, "primary"));
+    if (editMode) { act.append(elButton("Edit", it.edit)); if (it.del) act.append(elButton("Delete", it.del)); }
+    if (act.children.length) box.append(act);
+    box.hidden = false;
+    mark();
+  }
+  const pick = (get) => { const it = get(); if (it) inspect(it, get); };
+
   function draw() {
-    $("tlViewTimeline").classList.toggle("on", view === "timeline");
-    $("tlViewCalendar").classList.toggle("on", view === "calendar");
+    for (const [id, v] of [["tlViewTimeline", "timeline"], ["tlViewCalendar", "calendar"], ["tlViewList", "list"]]) $(id).classList.toggle("on", view === v);
     $("tlNew").hidden = $("tlHoliday").hidden = $("tlSystem").hidden = !editMode;
     $("tlEdit").textContent = editMode ? "Done" : "Edit";
-    $("tlBody").replaceChildren(view === "calendar" ? drawCalendar() : drawTimeline());
+    $("tlZoom").hidden = view !== "timeline";
+    $("tlToday").hidden = !tl.settings.today;
+    const old = $("tlBody").firstElementChild, same = old && old.dataset.view === view, sl = old ? old.scrollLeft : 0, stp = old ? old.scrollTop : 0;
+    const node = view === "calendar" ? drawCalendar() : view === "list" ? drawList() : drawTimeline();
+    node.dataset.view = view;
+    $("tlBody").replaceChildren(node);
+    if (after) { after(node); after = null; } else if (same && view !== "calendar") { node.scrollLeft = sl; node.scrollTop = stp; }
+    if (pickedGet) { const it = pickedGet(); if (it) inspect(it, pickedGet); else hideInspector(); }
   }
-  function eventLine(e) {
-    const li = make("li"), when = make("strong", "", fmtDate(e) + ": ");
-    if (cssColor(e.color)) li.style.setProperty("--ev", cssColor(e.color));
-    const text = make("span");
-    text.innerHTML = inline(e.text || "");
-    li.append(when, text);
-    if (editMode) {
-      li.append(elButton("Edit", () => (e.holidayId ? openEditor("holidays") : openEvent(e)), "tl-mini"));
-      if (!e.holidayId) li.append(elButton("Delete", () => confirm("Delete this event?") && change((d) => ({ ...d, events: d.events.filter((x) => x.id !== e.id) })), "tl-mini"));
-    }
-    return li;
-  }
-  function eraStrip(list, events) {
-    if (!list.length) return null;
-    const years = events.flatMap((e) => [e.year, e.endYear ?? e.year]), lo = Math.min(list[0].start, ...years), hi = Math.max(list.at(-1).start + 1, ...years);
-    const segs = [];
-    if (lo < list[0].start) segs.push({ name: "Earlier", from: lo, to: list[0].start });
-    list.forEach((e, i) => segs.push({ ...e, from: e.start, to: i + 1 < list.length ? list[i + 1].start : hi + 1 }));
-    const bar = make("div", "tl-strip");
-    for (const s of segs) {
-      const b = make("button", "tl-seg", s.name);
-      b.type = "button";
-      b.style.flexGrow = Math.max(1, s.to - s.from);
-      b.style.background = cssColor(s.id ? colorOfEra(s) : "gray-light");
-      b.style.color = INK;
-      b.title = `${s.name}: ${fmtDate({ year: s.from, endYear: s.to - 1 })}`;
-      b.onclick = () => document.getElementById("tl-era-" + (s.id || "earlier"))?.scrollIntoView({ block: "start", behavior: "smooth" });
-      bar.append(b);
-    }
-    return bar;
-  }
+  const emptyNote = () => make("p", "tl-empty", "Nothing here yet. Press Edit, then add an event or open the Time system.");
+
+  /* ---- Timeline view: eras across the top, one row per group, events placed by date ---- */
   function drawTimeline() {
-    const box = make("div", "tl-timeline"), list = eras(), events = allEvents().sort(order);
-    const strip = eraStrip(list, events);
-    if (strip) box.append(strip);
-    if (!events.length && !list.length && !tl.holidays.length) {
-      box.append(make("p", "", "Nothing here yet. Press Edit, then add an event or open the Time system."));
-      return box;
+    const vp = make("div", "tv-vp"), events = allEvents().sort(order), list = eras(), dpy = daysPerYear(), t = tl.settings.today;
+    vp.style.setProperty("--g", G + "px");
+    if (!events.length && !list.length) { vp.append(emptyNote()); return vp; }
+    const ex = new Map(events.map((e) => [e.id, extent(e)])), yrs = [...ex.values()].flatMap((x) => [x.a, x.b]);
+    const todayX = t ? dayIndex(t.year, t.month, t.day) / dpy : null;
+    if (list.length) yrs.push(list[0].start, events.length ? list[0].start : list.at(-1).start + 10);
+    if (todayX != null) yrs.push(todayX);
+    const lo = Math.floor(Math.min(...yrs)), hi = Math.max(Math.ceil(Math.max(...yrs)) + 1, lo + 5);
+    tlLo = lo;
+    if (ppy == null) ppy = clamp((($("tlStage").clientWidth || 1000) - G - 90) / (hi - lo), 0.02, 300);
+    const W = G + (hi - lo) * ppy + 90, X = (y) => G + (y - lo) * ppy;
+    const canvas = make("div", "tv-canvas"), head = make("div", "tv-head"), ruler = make("div", "tv-ruler");
+    canvas.style.width = head.style.width = W + "px";
+    head.append(make("div", "tv-corner", (tl.calendar.yearLabel || "").trim() || "Year"));
+    const segs = [];
+    if (list.length && lo < list[0].start) segs.push({ name: "Earlier", from: lo, to: list[0].start, color: cssColor("gray") || "var(--muted)" });
+    list.forEach((e, i) => segs.push({ name: e.name, from: e.start, to: i + 1 < list.length ? list[i + 1].start : hi, color: cssColor(colorOfEra(e)) }));
+    for (const s of segs) {
+      const from = Math.max(s.from, lo), to = Math.min(s.to, hi);
+      if (to <= from) continue;
+      const place = (el) => { el.style.left = X(from) + "px"; el.style.width = (to - from) * ppy + "px"; el.style.setProperty("--era", s.color); };
+      const col = make("div", "tv-eracol");
+      place(col);
+      canvas.append(col);
+      const band = chip("tv-eraband", () => vp.scrollTo({ left: Math.max(0, (from - lo) * ppy), behavior: "smooth" }));
+      band.title = `${s.name}: ${fmtDate({ year: from, endYear: to - 1 })}`;
+      place(band);
+      band.append(make("span", "lbl", s.name));
+      head.append(band);
     }
-    const buckets = new Map();
-    for (const e of events) {
-      const era = eraOf(e.year), key = era ? era.id : "";
-      if (!buckets.has(key)) buckets.set(key, []);
-      buckets.get(key).push(e);
+    const step_ = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000, 100000].find((s) => s * ppy >= 90) || 1000000;
+    for (let y = Math.ceil(lo / step_) * step_; y <= hi; y += step_) {
+      const gl = make("div", "tv-gl"), tk = make("div", "tv-tick", String(y));
+      gl.style.left = tk.style.left = X(y) + "px";
+      canvas.append(gl);
+      ruler.append(tk);
     }
-    const sections = [...(buckets.has("") ? [{ id: "", name: list.length ? "Before " + list[0].name : "", events: buckets.get("") }] : []), ...list.map((e) => ({ ...e, events: buckets.get(e.id) || [] }))];
-    for (const s of sections) {
-      const sec = make("section", "tl-era");
-      sec.id = "tl-era-" + (s.id || "earlier");
-      sec.style.setProperty("--era", cssColor(s.id ? colorOfEra(s) : "gray"));
-      if (s.name) sec.append(make("h2", "", s.name));
-      const groups = new Map();
-      for (const e of s.events) {
-        const g = (e.group || "").trim();
-        if (!groups.has(g)) groups.set(g, []);
-        groups.get(g).push(e);
+    if (todayX != null) {
+      const line = make("div", "tv-today"), tag = make("div", "tv-todaytag", "Today");
+      line.style.left = tag.style.left = X(todayX) + "px";
+      canvas.append(line);
+      ruler.append(tag);
+    }
+    head.append(ruler);
+    canvas.append(head);
+    const groups = new Map();
+    for (const e of events) { const g = (e.group || "").trim(); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(e); }
+    if (!groups.size) groups.set("", []);
+    for (const [g, items] of [...groups].sort((a, b) => (b[0] === "") - (a[0] === ""))) {
+      const row = make("div", "tv-row"), lanes = [];
+      row.dataset.group = g;
+      row.style.width = W + "px";
+      row.append(make("div", "tv-rowlabel", g || "Events"));
+      for (const e of items) {
+        const x = ex.get(e.id), text = evLabel(e), lw = Math.min(280, 24 + text.length * 8.4), x1 = X(x.a), w = Math.max((x.b - x.a) * ppy, 8), inside = !x.point && w >= lw + 12;
+        const from = x.point ? x1 - 13 : x1, to = x.point ? x1 + 14 + lw : inside ? x1 + w : x1 + w + 10 + lw;
+        let l = lanes.findIndex((end) => end + 10 <= from);
+        if (l < 0) { l = lanes.length; lanes.push(0); }
+        lanes[l] = to;
+        const el = chip("tv-ev " + (x.point ? "point" : "bar" + (inside ? "" : " out")) + (e.link ? " has-link" : ""), () => pick(evGet(e.id)));
+        el.dataset.id = e.id;
+        el.style.setProperty("--ev", evColor(e));
+        el.style.top = 10 + l * LH + "px";
+        el.style.left = from + "px";
+        if (!x.point) el.style.width = w + "px";
+        el.title = fmtDate(e) + ": " + text;
+        if (x.point) el.append(make("span", "dot"));
+        el.append(make("span", "lbl", text));
+        row.append(el);
       }
-      if (!s.events.length) sec.append(make("p", "muted", "No events yet."));
-      for (const [g, items] of [...groups].sort((a, b) => (a[0] === "") - (b[0] === ""))) {
-        if (g) sec.append(make("h3", "", g));
-        const ul = make("ul");
-        ul.append(...items.map(eventLine));
-        sec.append(ul);
-      }
-      box.append(sec);
+      row.style.height = Math.max(64, 20 + lanes.length * LH) + "px";
+      canvas.append(row);
     }
-    if (tl.holidays.length) {
-      const sec = make("section", "tl-era"), ul = make("ul");
-      sec.style.setProperty("--era", "var(--c-gray)");
-      sec.append(make("h2", "", "Every year"));
-      for (const h of [...tl.holidays].sort((a, b) => a.month - b.month || a.day - b.day)) {
-        const li = make("li"), text = make("span"), m = tl.calendar.months[h.month];
-        if (cssColor(h.color)) li.style.setProperty("--ev", cssColor(h.color));
-        text.innerHTML = inline(holidayText(h, null));
-        li.append(make("strong", "", `${m ? m.name : "?"} ${h.day}: `), text);
-        if (editMode) li.append(elButton("Edit", () => openEditor("holidays"), "tl-mini"), elButton("Delete", () => confirm("Delete this yearly date?") && change((d) => ({ ...d, holidays: d.holidays.filter((x) => x.id !== h.id) })), "tl-mini"));
-        ul.append(li);
-      }
-      sec.append(ul);
-      box.append(sec);
-    }
-    return box;
+    vp.append(canvas);
+    /* drag to pan, ctrl+wheel to zoom, wheel to scroll sideways */
+    let pan = null;
+    vp.onpointerdown = (ev) => {
+      if (ev.button || ev.target.closest(".tv-ev,.tv-eraband,.tv-rowlabel")) return;
+      pan = { x: ev.clientX, y: ev.clientY, l: vp.scrollLeft, t: vp.scrollTop };
+      vp.classList.add("panning");
+      const move = (m) => { vp.scrollLeft = pan.l - (m.clientX - pan.x); vp.scrollTop = pan.t - (m.clientY - pan.y); };
+      const up = () => { pan = null; vp.classList.remove("panning"); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+    };
+    vp.addEventListener("wheel", (ev) => {
+      if (ev.ctrlKey || ev.metaKey) { ev.preventDefault(); zoom(ev.deltaY < 0 ? 1.2 : 1 / 1.2, ev.clientX - vp.getBoundingClientRect().left); }
+      else if (vp.scrollHeight <= vp.clientHeight + 1 && ev.deltaY) { ev.preventDefault(); vp.scrollLeft += ev.deltaY; }
+    }, { passive: false });
+    vp.ondblclick = (ev) => {
+      const row = ev.target.closest(".tv-row");
+      if (!editMode || !row || ev.target.closest(".tv-ev,.tv-rowlabel")) return;
+      openEvent({ year: Math.floor(lo + (ev.clientX - vp.getBoundingClientRect().left + vp.scrollLeft - G) / ppy), group: row.dataset.group });
+    };
+    return vp;
   }
+  function zoom(f, anchor) {
+    const vp = $("tlBody").firstElementChild;
+    if (!vp || !vp.classList.contains("tv-vp") || ppy == null) return;
+    const a = anchor ?? vp.clientWidth / 2, yr = (vp.scrollLeft + a - G) / ppy + tlLo, top = vp.scrollTop;
+    ppy = clamp(ppy * f, 0.02, 400);
+    after = (n) => { n.scrollLeft = (yr - tlLo) * ppy + G - a; n.scrollTop = top; };
+    draw();
+  }
+
+  /* ---- Calendar view: a month grid where spans run across the days they cover ---- */
   function drawCalendar() {
-    const cal = tl.calendar, set = tl.settings, box = make("div", "tl-cal");
+    const cal = tl.calendar, set = tl.settings, box = make("div", "cv-cal");
     if (calMonth >= cal.months.length) calMonth = 0;
+    const n = cal.months[calMonth].days, wl = cal.weekdays.length, wrap = make("div", "cv-inner");
     const nav = make("div", "tl-cal-nav"), prev = elButton("‹", () => step(-1), "tl-mini"), next = elButton("›", () => step(1), "tl-mini");
     prev.ariaLabel = "Previous month";
     next.ariaLabel = "Next month";
@@ -11230,51 +11423,98 @@ $("lgFontOff").onclick = () => {
     nav.append(prev, ms, make("span", "", (cal.yearLabel || "").trim()), yr, next);
     if (set.today) nav.append(elButton("Today", () => { calYear = set.today.year; calMonth = set.today.month; draw(); }, "tl-mini"));
     if (era) nav.append(make("span", "tl-era-tag", era.name));
-    box.append(nav);
+    wrap.append(nav);
     if (set.showMoons && tl.moons.length) {
       const key = make("div", "tl-legend");
       for (const m of tl.moons) { const s = make("span"); s.innerHTML = moonSvg(0.5, m.color, 16, m.name) + " " + esc(m.name || "Moon"); key.append(s); }
-      box.append(key);
+      wrap.append(key);
     }
-    const events = allEvents(), here = events.filter((e) => e.year === calYear && monthOf(e) === calMonth).sort(order);
-    const yearLevel = events.filter((e) => monthOf(e) == null && e.year <= calYear && (e.endYear ?? e.year) >= calYear).sort(order);
-    const grid = make("div", "tl-grid"), wl = cal.weekdays.length;
-    grid.style.gridTemplateColumns = `repeat(${wl}, minmax(0, 1fr))`;
-    cal.weekdays.forEach((w) => grid.append(make("div", "tl-wd", w)));
-    for (let i = weekdayOfFirst(calYear, calMonth); i > 0; i--) grid.append(make("div", "tl-cell blank"));
-    for (let d = 1; d <= cal.months[calMonth].days; d++) {
-      const cell = make("div", "tl-cell"), items = [];
-      for (const e of here.filter((x) => x.day === d)) items.push({ text: plain(e.text || ""), title: fmtDate(e) + ": " + plain(e.text || ""), color: e.color, open: () => (e.holidayId ? openEditor("holidays") : openEvent(e)) });
-      if (set.showHolidays) for (const h of holidaysOn(calYear, calMonth, d)) items.push({ text: (h.kind === "birthday" ? "" : "★ ") + plain(holidayText(h, calYear)), title: plain(holidayText(h, calYear)), color: h.color, open: () => openEditor("holidays") });
-      cell.append(make("span", "tl-day", d));
-      if (set.today && set.today.year === calYear && set.today.month === calMonth && set.today.day === d) cell.classList.add("today");
-      for (const it of items.slice(0, 3)) {
-        const chip = make("button", "tl-chip", it.text);
-        chip.type = "button";
-        chip.title = it.title;
-        if (cssColor(it.color)) chip.style.borderLeftColor = cssColor(it.color);
-        chip.onclick = (ev) => { ev.stopPropagation(); editMode ? it.open() : alert(it.title); };
-        cell.append(chip);
-      }
-      if (items.length > 3) cell.append(make("span", "muted", `+${items.length - 3} more`));
-      if (set.showMoons && tl.moons.length) {
-        const row = make("div", "tl-moons"), idx = dayIndex(calYear, calMonth, d);
-        row.innerHTML = tl.moons.map((m) => moonAt(m, idx, 14)).join("");
-        cell.append(row);
-      }
-      if (editMode) { cell.classList.add("pick"); cell.onclick = () => openEvent({ year: calYear, month: calMonth, day: d }); }
-      grid.append(cell);
+    const ms0 = dayIndex(calYear, calMonth, 1), me = ms0 + n - 1, y0 = dayIndex(calYear, 0, 1), y1 = dayIndex(calYear + 1, 0, 1) - 1, yearLevel = [], inMonth = [];
+    for (const e of allEvents().sort(order)) {
+      const [s, t] = daySpan(e);
+      if (monthOf(e) == null) { if (s <= y1 && t >= y0) yearLevel.push(e); }
+      else if (s <= me && t >= ms0) inMonth.push({ e, d1: Math.max(1, s - ms0 + 1), d2: Math.min(n, t - ms0 + 1) });
     }
-    box.append(grid);
-    const extra = (title, list) => {
-      if (!list.length) return;
-      box.append(make("h3", "", title));
-      const ul = make("ul");
-      ul.append(...list.map(eventLine));
-      box.append(ul);
-    };
-    extra("Elsewhere this month", here.filter((e) => !e.day));
-    extra("This year, no month set", yearLevel);
+    if (yearLevel.length) {
+      const band = make("div", "cv-yearband");
+      for (const e of yearLevel) {
+        const b = chip("cv-yb", () => pick(evGet(e.id)));
+        b.dataset.id = e.id;
+        b.style.setProperty("--ev", evColor(e));
+        b.append(make("strong", "", fmtDate(e)), make("span", "", evLabel(e)));
+        band.append(b);
+      }
+      wrap.append(band);
+    }
+    const wd = make("div", "cv-wdrow"), weeks = make("div", "cv-weeks"), off = weekdayOfFirst(calYear, calMonth);
+    wd.style.gridTemplateColumns = `repeat(${wl}, minmax(0, 1fr))`;
+    cal.weekdays.forEach((w) => wd.append(make("div", "tl-wd", w)));
+    wrap.append(wd);
+    for (let w = 0; w < Math.ceil((off + n) / wl); w++) {
+      const d0 = w * wl - off + 1, items = [], week = make("div", "cv-week"), occ = [];
+      week.style.gridTemplateColumns = `repeat(${wl}, minmax(0, 1fr))`;
+      if (set.showHolidays) for (let c = 0; c < wl; c++) { const d = d0 + c; if (d >= 1 && d <= n) for (const h of holidaysOn(calYear, calMonth, d)) items.push({ c1: c, c2: c, k: 0, h }); }
+      for (const x of inMonth) {
+        const a = Math.max(x.d1, d0), b = Math.min(x.d2, d0 + wl - 1);
+        if (a <= b) items.push({ c1: a - d0, c2: b - d0, k: x.d1 === x.d2 ? 2 : 1, e: x.e, cl: x.d1 < a, cr: x.d2 > b });
+      }
+      items.sort((p, q) => p.k - q.k || p.c1 - q.c1 || q.c2 - q.c1 - (p.c2 - p.c1));
+      for (const it of items) {
+        let l = occ.findIndex((r) => { for (let c = it.c1; c <= it.c2; c++) if (r[c]) return false; return true; });
+        if (l < 0) { l = occ.length; occ.push([]); }
+        for (let c = it.c1; c <= it.c2; c++) occ[l][c] = true;
+        it.lane = l;
+      }
+      const L = occ.length;
+      week.style.gridTemplateRows = "auto" + " auto".repeat(L) + " 1fr";
+      for (let c = 0; c < wl; c++) {
+        const d = d0 + c, ok = d >= 1 && d <= n, cell = make("div", "cv-cell" + (ok ? "" : " blank") + (c === wl - 1 ? " last" : ""));
+        cell.style.gridColumn = c + 1;
+        cell.style.gridRow = `1 / span ${L + 2}`;
+        if (ok && set.today && set.today.year === calYear && set.today.month === calMonth && set.today.day === d) cell.classList.add("today");
+        if (ok && editMode) { cell.classList.add("pick"); cell.onclick = () => openEvent({ year: calYear, month: calMonth, day: d }); }
+        week.append(cell);
+      }
+      for (let c = 0; c < wl; c++) {
+        const d = d0 + c;
+        if (d < 1 || d > n) continue;
+        const dn = make("span", "cv-day", String(d));
+        dn.style.gridColumn = c + 1;
+        dn.style.gridRow = 1;
+        week.append(dn);
+        if (set.showMoons && tl.moons.length) {
+          const mo = make("div", "tl-moons");
+          mo.style.gridColumn = c + 1;
+          mo.style.gridRow = L + 2;
+          mo.innerHTML = tl.moons.map((m) => moonAt(m, dayIndex(calYear, calMonth, d), 14)).join("");
+          week.append(mo);
+        }
+      }
+      for (const it of items) {
+        let el;
+        if (it.h) {
+          const h = it.h, name = plain(holidayText(h, calYear));
+          el = chip("cv-item hol", (ev) => { ev.stopPropagation(); pick(holGet(h.id, calYear)); });
+          el.dataset.id = "h-" + h.id;
+          el.style.setProperty("--ev", cssColor(h.color) || "var(--muted)");
+          el.append(make("span", "", (h.kind === "birthday" ? "" : "★ ") + name));
+          el.title = name;
+        } else {
+          const e = it.e;
+          el = chip("cv-item" + (it.cl ? " cl" : "") + (it.cr ? " cr" : ""), (ev) => { ev.stopPropagation(); pick(evGet(e.id)); });
+          el.dataset.id = e.id;
+          el.style.setProperty("--ev", evColor(e));
+          el.append(make("span", "", evLabel(e)));
+          el.title = fmtDate(e) + ": " + evLabel(e);
+        }
+        el.style.gridColumn = `${it.c1 + 1} / ${it.c2 + 2}`;
+        el.style.gridRow = it.lane + 2;
+        week.append(el);
+      }
+      weeks.append(week);
+    }
+    wrap.append(weeks);
+    box.append(wrap);
     return box;
   }
   function step(n) {
@@ -11285,36 +11525,104 @@ $("lgFontOff").onclick = () => {
     draw();
   }
 
+  /* ---- List view: the plain read-through, era by era ---- */
+  function eventLine(e) {
+    const li = make("li"), top = make("div", "tl-li-head"), t = (e.title || "").trim();
+    li.dataset.id = e.id;
+    li.style.setProperty("--ev", evColor(e));
+    top.append(make("strong", "when", fmtDate(e) + (t ? "" : ":")));
+    if (t) top.append(make("span", "tl-li-title", t));
+    if (editMode) {
+      top.append(elButton("Edit", () => (e.holidayId ? openEditor("holidays") : openEvent(e)), "tl-mini"));
+      if (!e.holidayId) top.append(elButton("Delete", () => confirm("Delete this event?") && change((d) => ({ ...d, events: d.events.filter((x) => x.id !== e.id) })), "tl-mini"));
+    }
+    li.append(top);
+    if (e.text) { const b = make("div", "tl-li-text"); b.innerHTML = inline(e.text); li.append(b); }
+    if (e.link) { const a = make("a", "tl-li-link", "Read the full page →"); a.href = "#" + encodeURIComponent(e.link); li.append(a); }
+    return li;
+  }
+  function drawList() {
+    const box = make("div", "tl-listview"), list = eras(), events = allEvents().sort(order);
+    if (!events.length && !list.length && !tl.holidays.length) { box.append(emptyNote()); return box; }
+    const buckets = list.map(() => []), before = [];
+    for (const e of events) { const i = list.findIndex((x, k) => x.start <= e.year && (k + 1 >= list.length || list[k + 1].start > e.year)); (i < 0 ? before : buckets[i]).push(e); }
+    const section = (name, color, es, range) => {
+      const s = make("section", "tl-era");
+      s.style.setProperty("--era", color);
+      s.append(make("h2", "", name));
+      if (range) s.append(make("p", "muted", range));
+      const groups = new Map();
+      for (const e of es) { const g = (e.group || "").trim(); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(e); }
+      if (!es.length) s.append(make("p", "muted", "No events yet."));
+      for (const [g, items] of [...groups].sort((a, b) => (b[0] === "") - (a[0] === ""))) {
+        if (g) s.append(make("h3", "", g));
+        const ul = make("ul");
+        items.forEach((e) => ul.append(eventLine(e)));
+        s.append(ul);
+      }
+      return s;
+    };
+    if (before.length) box.append(section("Earlier", cssColor("gray") || "var(--muted)", before));
+    list.forEach((e, i) => box.append(section(e.name, cssColor(colorOfEra(e)), buckets[i], fmtDate({ year: e.start, endYear: i + 1 < list.length ? list[i + 1].start - 1 : null }) + (i + 1 < list.length ? "" : " onward"))));
+    if (tl.holidays.length) {
+      const s = make("section", "tl-era"), ul = make("ul");
+      s.append(make("h2", "", "Every year"));
+      for (const h of [...tl.holidays].sort((a, b) => a.month - b.month || a.day - b.day)) {
+        const li = make("li"), m = tl.calendar.months[h.month];
+        li.style.setProperty("--ev", cssColor(h.color) || "var(--muted)");
+        li.append(make("strong", "when", `${m ? m.name : "?"} ${h.day}:`), " ");
+        const sp = make("span");
+        sp.innerHTML = inline(holidayText(h, tl.settings.today ? tl.settings.today.year : 0));
+        li.append(sp);
+        if (editMode) li.append(" ", elButton("Edit", () => openEditor("holidays"), "tl-mini"));
+        ul.append(li);
+      }
+      s.append(ul);
+      box.append(s);
+    }
+    return box;
+  }
+
   /* ---- event window ---- */
   const field = (label, el) => { const l = make("label", "tl-field"); l.append(make("span", "", label), el); return l; };
   const input = (value, attrs = {}) => { const i = make("input"); Object.assign(i, attrs); i.value = value ?? ""; return i; };
   const actions = (...b) => { const r = make("div", "tl-actions"); r.append(...b); return r; };
   function openEvent(e = {}) {
-    const cal = tl.calendar, note = make("p", "muted"), yr = input(e.year, { type: "number", placeholder: "0" }), end = input(e.endYear, { type: "number", placeholder: "Optional" }), day = input(e.day, { type: "number", min: 1, placeholder: "Optional" });
-    const mo = make("select"), text = make("textarea"), grp = input(e.group, { placeholder: "Optional heading, e.g. Growing Factionalism", autocomplete: "off" }), dl = make("datalist");
-    mo.append(new Option("Not set", ""));
-    cal.months.forEach((m, i) => mo.append(new Option(m.name, i)));
+    const cal = tl.calendar, note = make("p", "muted"), months = () => { const s = make("select"); s.append(new Option("Not set", "")); cal.months.forEach((m, i) => s.append(new Option(m.name, i))); return s; };
+    const ttl = input(e.title, { placeholder: "Short name shown on the timeline", autocomplete: "off" });
+    const yr = input(e.year, { type: "number", placeholder: "0" }), day = input(e.day, { type: "number", min: 1, placeholder: "Optional" });
+    const eyr = input(e.endYear, { type: "number", placeholder: "Optional" }), eday = input(e.endDay, { type: "number", min: 1, placeholder: "Optional" });
+    const mo = months(), emo = months(), text = make("textarea"), pg = input(e.link, { placeholder: "Optional: a page with the full story", autocomplete: "off" });
+    const grp = input(e.group, { placeholder: "Optional: a row on the timeline, e.g. Wars", autocomplete: "off" }), dl = make("datalist");
     mo.value = monthOf(e) ?? "";
-    text.value = e.text || ""; text.placeholder = "What happened. Use [[Page]] to link and **bold** for emphasis."; text.rows = 4;
+    emo.value = endMonthOf(e) ?? "";
+    pg.setAttribute("list", "pageNames");
+    text.rows = 4;
+    text.placeholder = "A short blurb. Use [[Page]] to link and **bold** for emphasis.";
+    text.value = e.text || "";
     dl.id = "tlGroups";
-    [...new Set(tl.events.map((x) => (x.group || "").trim()).filter(Boolean))].forEach((g) => dl.append(new Option(g)));
     grp.setAttribute("list", "tlGroups");
+    [...new Set(tl.events.map((x) => (x.group || "").trim()).filter(Boolean))].forEach((g) => dl.append(new Option(g)));
     let color = e.color || "";
+    const swatch = colorPicker(color, (c) => (color = c), () => (color = ""));
+    const dates = make("div", "tl-form grid three"), ends = make("div", "tl-form grid three");
+    dates.append(field((cal.yearLabel || "").trim() || "Year", yr), field("Month", mo), field("Day", day));
+    ends.append(field("Ends in year", eyr), field("Ends in month", emo), field("Ends on day", eday));
     const save = elButton("Save", () => {
-      const year = num(yr.value), m = mo.value === "" ? null : Number(mo.value), d = num(day.value), ey = num(end.value);
+      const year = num(yr.value), m = mo.value === "" ? null : Number(mo.value), d = num(day.value), ey = num(eyr.value), em = emo.value === "" ? null : Number(emo.value), ed2 = num(eday.value);
       if (year == null) return (note.textContent = "Enter a year.");
-      if (!text.value.trim()) return (note.textContent = "Describe the event.");
+      if (!text.value.trim() && !ttl.value.trim()) return (note.textContent = "Add a title or a blurb.");
       if (m != null && d != null && (d < 1 || d > cal.months[m].days)) return (note.textContent = `${cal.months[m].name} has ${cal.months[m].days} days.`);
-      const ev = { id: e.id || uid(), year, month: m, day: m != null ? d : null, endYear: ey != null && ey > year ? ey : null, group: grp.value.trim(), text: text.value.trim(), color };
+      if (em != null && ed2 != null && (ed2 < 1 || ed2 > cal.months[em].days)) return (note.textContent = `${cal.months[em].name} has ${cal.months[em].days} days.`);
+      if (ey != null && ey < year) return (note.textContent = "The end year is before the start.");
+      const ev = { id: e.id || uid(), year, month: m, day: m != null ? d : null, endYear: ey != null && ey > year ? ey : null, endMonth: em, endDay: em != null ? ed2 : null, title: ttl.value.trim(), group: grp.value.trim(), text: text.value.trim(), link: pg.value.trim(), color };
+      if ((ev.endYear != null || em != null) && daySpan(ev, true)[1] < daySpan(ev, true)[0]) return (note.textContent = "The end is before the start.");
       $("typeDialog").close();
-      change((data) => ({ ...data, events: data.events.some((x) => x.id === ev.id) ? data.events.map((x) => (x.id === ev.id ? ev : x)) : [...data.events, ev] }));
-    });
-    const btns = [save, elButton("Cancel", () => $("typeDialog").close())];
-    if (e.id) btns.push(elButton("Delete", () => { if (!confirm("Delete this event?")) return; $("typeDialog").close(); change((data) => ({ ...data, events: data.events.filter((x) => x.id !== e.id) })); }));
+      change((data) => ({ ...data, events: e.id ? data.events.map((x) => (x.id === e.id ? ev : x)) : [...data.events, ev] }));
+    }, "primary");
     const f = make("div", "tl-form");
-    f.append(field(cal.yearLabel || "Year", yr), field("Month", mo), field("Day", day), field("Ends in year", end), field("Group", grp), dl, field("Description", text), field("Colour", colorPicker(color, (c) => (color = c), "No colour")), note, actions(...btns));
+    f.append(field("Title", ttl), dates, ends, make("p", "muted", "Leave the end fields empty for a single moment. Any end turns the event into a span across the calendar and timeline."), field("Group", grp), dl, field("Blurb", text), field("Full page", pg), field("Colour (optional)", swatch), note, actions(save, elButton("Cancel", () => $("typeDialog").close())));
     windowFrame(e.id ? "Edit event" : "New event", [f]);
-    yr.focus();
   }
 
   /* ---- fullscreen Time system editor (works on a draft; Save writes everything at once) ---- */
@@ -11504,6 +11812,15 @@ $("lgFontOff").onclick = () => {
   const setView = (v) => { view = v; localStorage.setItem(VIEW_KEY, v); draw(); };
   $("tlViewTimeline").onclick = () => setView("timeline");
   $("tlViewCalendar").onclick = () => setView("calendar");
+  $("tlViewList").onclick = () => setView("list");
+  $("tlIn").onclick = () => zoom(1.4);
+  $("tlOut").onclick = () => zoom(1 / 1.4);
+  $("tlFit").onclick = () => { ppy = null; after = (n) => { n.scrollLeft = 0; }; draw(); };
+  $("tlToday").onclick = () => {
+    const t = tl.settings.today, vp = $("tlBody").firstElementChild;
+    if (t && view === "timeline" && vp && ppy != null) vp.scrollTo({ left: (dayIndex(t.year, t.month, t.day) / daysPerYear() - tlLo) * ppy + G - vp.clientWidth / 2, behavior: "smooth" });
+    else if (t) { calYear = t.year; calMonth = t.month; setView("calendar"); }
+  };
   $("tlNew").onclick = () => openEvent({ year: view === "calendar" ? calYear : undefined, month: view === "calendar" ? calMonth : undefined });
   $("tlHoliday").onclick = () => openEditor("holidays", true);
   $("tlSystem").onclick = () => openEditor("overview");
@@ -11514,6 +11831,7 @@ $("lgFontOff").onclick = () => {
     editing = false;
     views.forEach((id) => ($(id).hidden = true));
     editMode = false;
+    hideInspector();
     $("timeline").hidden = false;
     say("");
     draw();
